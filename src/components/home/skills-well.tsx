@@ -6,23 +6,12 @@ import {
   useReducedMotion,
   useScroll,
 } from "motion/react"
-import { useRef, useState, useSyncExternalStore } from "react"
+import { useRef, useState } from "react"
 import type { SkillGroup } from "@/content/profile"
+import { useMediaQuery } from "@/lib/use-media-query"
 import { cn } from "@/lib/utils"
 
 type Skill = { label: string; group: SkillGroup }
-
-function useMediaQuery(query: string) {
-  return useSyncExternalStore(
-    (onChange) => {
-      const mq = window.matchMedia(query)
-      mq.addEventListener("change", onChange)
-      return () => mq.removeEventListener("change", onChange)
-    },
-    () => window.matchMedia(query).matches,
-    () => false
-  )
-}
 
 // Deterministic "random" tilt per chip so SSR and client agree.
 const tilt = (r: number, i: number) => (((r * 7 + i * 13) % 11) - 5) * 0.9
