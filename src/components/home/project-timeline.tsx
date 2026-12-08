@@ -7,10 +7,25 @@ import { Chip, GlassCard } from "@/components/site/primitives"
 import { type Project, projectHref } from "@/content/projects"
 import { cn } from "@/lib/utils"
 
-function TimelineCard({ p }: { p: Project }) {
+export function TimelineCard({
+  p,
+  className,
+  tabIndex,
+}: {
+  p: Project
+  className?: string
+  tabIndex?: number
+}) {
   return (
-    <Link href={projectHref(p)} className="group pointer-events-auto block cursor-pointer rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-ring">
-      <GlassCard className="flex flex-col gap-[18px] rounded-[24px] px-3 pt-3 pb-6 shadow-[0_30px_70px_rgba(0,0,0,0.55)] md:rounded-[28px] md:px-3.5 md:pt-3.5 md:pb-[26px]">
+    <Link
+      href={projectHref(p)}
+      tabIndex={tabIndex}
+      className={cn(
+        "group pointer-events-auto block cursor-pointer rounded-[28px] outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        className
+      )}
+    >
+      <GlassCard className="flex h-full flex-col gap-[18px] rounded-[24px] px-3 pt-3 pb-6 shadow-[0_30px_70px_rgba(0,0,0,0.55)] md:rounded-[28px] md:px-3.5 md:pt-3.5 md:pb-[26px]">
         <div
           className="h-[200px] w-full rounded-[14px] border border-white/6 md:h-[260px] md:rounded-[18px] lg:h-[340px]"
           style={{
@@ -48,7 +63,8 @@ function TimelineCard({ p }: { p: Project }) {
 
 /**
  * "03 Projects — zig-zag timeline (latest first)": the centre line draws with
- * scroll; each card slides in from its own side.
+ * scroll; each card slides in from its own side. Desktop only: below lg the
+ * same cards are shown in `ProjectCarousel`.
  */
 export function ProjectTimeline({ items }: { items: Project[] }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -60,11 +76,11 @@ export function ProjectTimeline({ items }: { items: Project[] }) {
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
   return (
-    <div ref={ref} className="relative w-full max-lg:-mx-5 max-lg:w-[calc(100%+2.5rem)] max-lg:max-w-none max-lg:overflow-x-clip max-lg:px-5">
+    <div ref={ref} className="relative hidden w-full lg:block">
       {/* Ink band under the line: hides the background grid around it, fading out sideways and at both ends */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -top-10 -bottom-10 left-[29px] w-[72px] -translate-x-1/2 lg:left-1/2 lg:w-[160px]"
+        className="pointer-events-none absolute -top-10 -bottom-10 -translate-x-1/2 lg:left-1/2 lg:w-[160px]"
         style={{
           background:
             "linear-gradient(90deg, transparent, var(--color-ink) 30%, var(--color-ink) 70%, transparent)",
@@ -75,11 +91,11 @@ export function ProjectTimeline({ items }: { items: Project[] }) {
       {/* Track + drawn line */}
       <span
         aria-hidden
-        className="absolute top-0 bottom-0 left-[28px] w-[2px] bg-gradient-to-b from-white/20 to-white/[0.02] lg:left-1/2 lg:-translate-x-1/2"
+        className="absolute top-0 bottom-0 w-[2px] bg-gradient-to-b from-white/20 to-white/[0.02] lg:left-1/2 lg:-translate-x-1/2"
       />
       <motion.span
         aria-hidden
-        className="absolute top-0 bottom-0 left-[28px] w-[2px] origin-top bg-gradient-to-b from-white/60 to-white/[0.02] lg:left-1/2 lg:-translate-x-1/2"
+        className="absolute top-0 bottom-0 w-[2px] origin-top bg-gradient-to-b from-white/60 to-white/[0.02] lg:left-1/2 lg:-translate-x-1/2"
         style={{ scaleY: reduce ? 1 : scaleY }}
       />
 

@@ -1,5 +1,6 @@
 import { CountUp } from "@/components/home/count-up"
 import { HeroTitle } from "@/components/home/hero-title"
+import { ProjectCarousel } from "@/components/home/project-carousel"
 import { ProjectTimeline } from "@/components/home/project-timeline"
 import { SkillChip, SkillsWell } from "@/components/home/skills-well"
 import {
@@ -113,9 +114,11 @@ export default function HomePage() {
             The path
           </DisplayHeading>
           <p className="text-[16px] text-dim md:text-[18px]">
-            Latest first — scroll to travel back in time.
+            Latest first — <span className="lg:hidden">swipe</span>
+            <span className="hidden lg:inline">scroll</span> to travel back in time.
           </p>
         </div>
+        <ProjectCarousel items={featuredProjects} />
         <ProjectTimeline items={featuredProjects} />
         <div className="flex flex-col items-center gap-3.5 pt-10">
           <PillLink href="/work" variant="ghost">
