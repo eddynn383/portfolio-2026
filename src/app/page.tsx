@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { Suspense } from "react"
 import { CountUp } from "@/components/home/count-up"
 import { HeroTitle } from "@/components/home/hero-title"
 import { ProjectCarousel } from "@/components/home/project-carousel"
@@ -119,7 +120,10 @@ export default function HomePage() {
             <span className="hidden lg:inline">scroll</span> to travel back in time.
           </p>
         </div>
-        <ProjectCarousel items={featuredProjects} />
+        {/* Swiper reads the clock on render: keep it out of the prerender */}
+        <Suspense fallback={null}>
+          <ProjectCarousel items={featuredProjects} />
+        </Suspense>
         <ProjectTimeline items={featuredProjects} />
         <div className="flex flex-col items-center gap-3.5 pt-10">
           <PillLink href="/work" variant="ghost">
