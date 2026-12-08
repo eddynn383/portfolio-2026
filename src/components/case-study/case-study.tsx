@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import type { CSSProperties } from "react"
@@ -27,7 +28,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
               href="/work"
               className="w-fit text-[14px] font-medium text-dim transition-colors hover:text-fg"
             >
-              ← Back to Project Path
+              <ArrowLeft aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" /> Back to Project Path
             </Link>
           }
           eyebrow="Case study"
@@ -47,7 +48,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
                   aria-hidden
                   className="size-2 animate-[soft-pulse_2s_ease-in-out_infinite] rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--accent)]"
                 />
-                {cs.live.label} ↗
+                {cs.live.label} <ArrowUpRight aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" />
               </a>
             ) : null
           }
@@ -278,7 +279,7 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
           >
             {cs.next.title}{" "}
             <span className="inline-block transition-transform duration-300 group-hover:translate-x-3">
-              →
+              <ArrowRight aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" />
             </span>
           </Link>
         </section>

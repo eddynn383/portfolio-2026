@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowRight } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
@@ -50,7 +51,7 @@ function AionCaseStudy() {
               href="/work"
               className="w-fit text-[14px] font-medium text-dim transition-colors hover:text-fg"
             >
-              ← Back to Project Path
+              <ArrowLeft aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" /> Back to Project Path
             </Link>
           }
           eyebrow="Case study"
@@ -437,7 +438,7 @@ function AionCaseStudy() {
           >
             {aion.next.title}{" "}
             <span className="inline-block transition-transform duration-300 group-hover:translate-x-3">
-              →
+              <ArrowRight aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" />
             </span>
           </Link>
         </section>

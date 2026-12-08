@@ -11,10 +11,13 @@ export function TimelineCard({
   p,
   className,
   tabIndex,
+  flat,
 }: {
   p: Project
   className?: string
   tabIndex?: number
+  /** Solid background, no backdrop blur: cheaper to animate and nothing shows through (carousel) */
+  flat?: boolean
 }) {
   return (
     <Link
@@ -25,7 +28,12 @@ export function TimelineCard({
         className
       )}
     >
-      <GlassCard className="flex h-full flex-col gap-[18px] rounded-[24px] px-3 pt-3 pb-6 shadow-[0_30px_70px_rgba(0,0,0,0.55)] md:rounded-[28px] md:px-3.5 md:pt-3.5 md:pb-[26px]">
+      <GlassCard
+        className={cn(
+          "flex h-full flex-col gap-[18px] rounded-[24px] px-3 pt-3 pb-6 shadow-[0_30px_70px_rgba(0,0,0,0.55)] md:rounded-[28px] md:px-3.5 md:pt-3.5 md:pb-[26px]",
+          flat && "!bg-[#151515] ![backdrop-filter:none] ![-webkit-backdrop-filter:none]"
+        )}
+      >
         <div
           className="h-[200px] w-full rounded-[14px] border border-white/6 md:h-[260px] md:rounded-[18px] lg:h-[340px]"
           style={{

@@ -1,5 +1,6 @@
 "use client"
 
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { motion, type PanInfo, useReducedMotion } from "motion/react"
 import { useRef, useState } from "react"
 import { TimelineCard } from "@/components/home/project-timeline"
@@ -48,7 +49,7 @@ export function ProjectCarousel({ items }: { items: Project[] }) {
       }}
     >
       <motion.div
-        className="mx-auto grid w-[78%] max-w-[380px] py-8"
+        className="grid w-full pt-12 pb-6"
         style={{ touchAction: "pan-y" }}
         onPanStart={() => (panned.current = true)}
         onPanEnd={onPanEnd}
@@ -67,17 +68,22 @@ export function ProjectCarousel({ items }: { items: Project[] }) {
               aria-label={`${i + 1} of ${n}: ${p.title}`}
               aria-hidden={!isActive}
               className={cn("relative [grid-area:1/1]", !isActive && "cursor-pointer")}
-              style={{ transformOrigin: "50% 100%", zIndex: 10 - abs }}
+              style={{ transformOrigin: "50% 100%", zIndex: 10 - abs, willChange: "transform, opacity" }}
               initial={false}
               animate={{
-                x: abs === 0 ? "0%" : `${side * (abs === 1 ? 50 : 110)}%`,
-                y: abs === 0 ? 0 : -6,
-                rotate: side * (abs === 1 ? 8 : 16),
-                scale: abs === 0 ? 1 : 0.9,
-                opacity: abs === 0 ? 1 : abs === 1 ? 0.55 : 0,
+                // Neighbours sit behind the focused card, tilted around the
+                // bottom so their top corners fan out past its edges.
+                x: abs === 0 ? "0%" : `${side * (abs === 1 ? 7 : 40)}%`,
+                y: abs === 0 ? 0 : -34,
+                rotate: side * (abs === 1 ? 7 : 14),
+                scale: abs === 0 ? 1 : 0.94,
+                opacity: abs === 0 ? 1 : abs === 1 ? 0.6 : 0,
+                visibility: abs <= 1 ? "visible" : "hidden",
               }}
               transition={
-                reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 30, mass: 0.9 }
+                reduce
+                  ? { duration: 0 }
+                  : { duration: 0.55, ease: [0.22, 1, 0.36, 1], visibility: { delay: abs <= 1 ? 0 : 0.55 } }
               }
               onClickCapture={(e) => {
                 // A swipe or a tap on a side card only moves the carousel.
@@ -91,6 +97,7 @@ export function ProjectCarousel({ items }: { items: Project[] }) {
               <TimelineCard
                 p={p}
                 tabIndex={isActive ? 0 : -1}
+                flat
                 className={cn("h-full select-none", !isActive && "pointer-events-none")}
               />
             </motion.div>
@@ -105,7 +112,7 @@ export function ProjectCarousel({ items }: { items: Project[] }) {
           onClick={() => go(active - 1)}
           className="flex size-10 items-center justify-center rounded-full border border-white/12 bg-white/6 text-fg outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          ←
+          <ChevronLeft aria-hidden className="size-5" />
         </button>
         <div className="flex items-center gap-1.5">
           {items.map((p, i) => (
@@ -132,7 +139,7 @@ export function ProjectCarousel({ items }: { items: Project[] }) {
           onClick={() => go(active + 1)}
           className="flex size-10 items-center justify-center rounded-full border border-white/12 bg-white/6 text-fg outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          →
+          <ChevronRight aria-hidden className="size-5" />
         </button>
       </div>
     </div>

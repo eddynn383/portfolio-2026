@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react"
 import type { Metadata } from "next"
 import { cn } from "@/lib/utils"
 import { SystemsDiagram } from "@/components/hobbies/systems-diagram"
@@ -45,7 +46,7 @@ export default function HobbiesPage() {
                   </p>
                 </div>
                 <a href="#" className="text-[15px] font-medium text-fg hover:underline">
-                  Read the devlog  →
+                  Read the devlog <ArrowRight aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" />
                 </a>
               </div>
               <div className="min-w-0 flex-1">

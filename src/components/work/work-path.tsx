@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowUpRight } from "lucide-react"
 import {
   AnimatePresence,
   LayoutGroup,
@@ -75,7 +76,7 @@ function PathRow({ p }: { p: Project }) {
           aria-hidden
           className="text-[24px] text-fg transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
         >
-          ↗
+          <ArrowUpRight className="size-6" strokeWidth={1.75} />
         </span>
       </GlassCard>
 
@@ -85,7 +86,7 @@ function PathRow({ p }: { p: Project }) {
         <div className="flex flex-col gap-2 px-2">
           <div className="flex items-center justify-between">
             <span className="text-[12px] font-medium text-dim">{p.number}</span>
-            <span aria-hidden className="text-[20px] text-fg">↗</span>
+            <ArrowUpRight aria-hidden className="size-5 text-fg" strokeWidth={1.75} />
           </div>
           <p className="text-[22px] leading-tight font-medium tracking-[-0.02em] text-fg">{p.title}</p>
           <p className="text-[15px] leading-[1.5] text-dim">{p.description}</p>

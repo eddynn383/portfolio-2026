@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react"
 import type { ReactNode } from "react"
 import { Eyebrow, Section } from "@/components/site/primitives"
 import { Reveal } from "@/components/site/reveal"
@@ -10,9 +11,7 @@ export function ScrollCue({ href, label }: { href: string; label: string }) {
       href={href}
       className="group flex flex-col items-center gap-2 self-center rounded-xl text-center outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <span aria-hidden className="animate-bounce text-[32px] text-fg">
-        ↓
-      </span>
+      <ArrowDown aria-hidden className="size-8 animate-bounce text-fg" strokeWidth={1.5} />
       <span className="text-[13px] text-dim transition-colors group-hover:text-fg">{label}</span>
     </a>
   )

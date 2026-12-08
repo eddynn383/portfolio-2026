@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { motion } from "motion/react"
@@ -83,7 +84,7 @@ export function SiteNav() {
             rel="noreferrer"
             className="text-[14px] font-medium text-fg transition-opacity hover:opacity-70"
           >
-            {l.label} ↗
+            {l.label} <ArrowUpRight aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" />
           </a>
         ))}
       </div>
@@ -136,7 +137,7 @@ export function SiteNav() {
                 rel="noreferrer"
                 className="text-[14px] font-medium text-fg"
               >
-                {l.label} ↗
+                {l.label} <ArrowUpRight aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" />
               </a>
             ))}
           </div>
