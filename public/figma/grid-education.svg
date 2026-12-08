@@ -1,0 +1,48 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="3953" viewBox="0 0 1440 3953" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Luminous grid &#226;&#128;&#148; 80px" clip-path="url(#clip0_0_33)">
+<ellipse id="Light pool" cx="400" cy="380" rx="650" ry="400" fill="url(#paint0_radial_0_33)"/>
+<ellipse id="Light pool_2" cx="720" cy="1000" rx="600" ry="350" fill="url(#paint1_radial_0_33)"/>
+<ellipse id="Light pool_3" cx="1000" cy="2600" rx="500" ry="400" fill="url(#paint2_radial_0_33)"/>
+<ellipse id="Light pool_4" cx="720" cy="3653" rx="650" ry="350" fill="url(#paint3_radial_0_33)"/>
+<g id="Grid lines" clip-path="url(#clip1_0_33)">
+<path id="Vector" d="M40 0V3953M120 0V3953M200 0V3953M280 0V3953M360 0V3953M440 0V3953M520 0V3953M600 0V3953M680 0V3953M760 0V3953M840 0V3953M920 0V3953M1000 0V3953M1080 0V3953M1160 0V3953M1240 0V3953M1320 0V3953M1400 0V3953M0 0H1440M0 80H1440M0 160H1440M0 240H1440M0 320H1440M0 400H1440M0 480H1440M0 560H1440M0 640H1440M0 720H1440M0 800H1440M0 880H1440M0 960H1440M0 1040H1440M0 1120H1440M0 1200H1440M0 1280H1440M0 1360H1440M0 1440H1440M0 1520H1440M0 1600H1440M0 1680H1440M0 1760H1440M0 1840H1440M0 1920H1440M0 2000H1440M0 2080H1440M0 2160H1440M0 2240H1440M0 2320H1440M0 2400H1440M0 2480H1440M0 2560H1440M0 2640H1440M0 2720H1440M0 2800H1440M0 2880H1440M0 2960H1440M0 3040H1440M0 3120H1440M0 3200H1440M0 3280H1440M0 3360H1440M0 3440H1440M0 3520H1440M0 3600H1440M0 3680H1440M0 3760H1440M0 3840H1440M0 3920H1440" stroke="white" stroke-opacity="0.055"/>
+</g>
+<g id="Grid glow" opacity="0.5" filter="url(#filter0_f_0_33)">
+<g clip-path="url(#clip2_0_33)">
+<path id="Vector_2" d="M40 0V3953M120 0V3953M200 0V3953M280 0V3953M360 0V3953M440 0V3953M520 0V3953M600 0V3953M680 0V3953M760 0V3953M840 0V3953M920 0V3953M1000 0V3953M1080 0V3953M1160 0V3953M1240 0V3953M1320 0V3953M1400 0V3953M0 0H1440M0 80H1440M0 160H1440M0 240H1440M0 320H1440M0 400H1440M0 480H1440M0 560H1440M0 640H1440M0 720H1440M0 800H1440M0 880H1440M0 960H1440M0 1040H1440M0 1120H1440M0 1200H1440M0 1280H1440M0 1360H1440M0 1440H1440M0 1520H1440M0 1600H1440M0 1680H1440M0 1760H1440M0 1840H1440M0 1920H1440M0 2000H1440M0 2080H1440M0 2160H1440M0 2240H1440M0 2320H1440M0 2400H1440M0 2480H1440M0 2560H1440M0 2640H1440M0 2720H1440M0 2800H1440M0 2880H1440M0 2960H1440M0 3040H1440M0 3120H1440M0 3200H1440M0 3280H1440M0 3360H1440M0 3440H1440M0 3520H1440M0 3600H1440M0 3680H1440M0 3760H1440M0 3840H1440M0 3920H1440" stroke="white" stroke-opacity="0.12"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_33" x="-3" y="-3" width="1446" height="3959" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.5" result="effect1_foregroundBlur_0_33"/>
+</filter>
+<radialGradient id="paint0_radial_0_33" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 380) scale(650 400)">
+<stop stop-color="white" stop-opacity="0.1"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint1_radial_0_33" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(720 1000) scale(600 350)">
+<stop stop-color="white" stop-opacity="0.06"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint2_radial_0_33" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1000 2600) scale(500 400)">
+<stop stop-color="white" stop-opacity="0.05"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint3_radial_0_33" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(720 3653) scale(650 350)">
+<stop stop-color="white" stop-opacity="0.07"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="clip0_0_33">
+<rect width="1440" height="3953" fill="white"/>
+</clipPath>
+<clipPath id="clip1_0_33">
+<rect width="1440" height="3953" fill="white"/>
+</clipPath>
+<clipPath id="clip2_0_33">
+<rect width="1440" height="3953" fill="white"/>
+</clipPath>
+</defs>
+</svg>
