@@ -59,7 +59,7 @@ export function ProjectCarousel({ items }: { items: Project[] }) {
       }}
     >
       <motion.div
-        className="grid w-full pt-12 pb-6"
+        className="relative z-0 grid w-full pt-12 pb-10"
         style={{ touchAction: "pan-y", x: dragX }}
         onPanStart={() => (panned.current = true)}
         onPan={onPan}
@@ -129,7 +129,7 @@ export function ProjectCarousel({ items }: { items: Project[] }) {
         })}
       </motion.div>
 
-      <div className="flex items-center justify-center gap-4">
+      <div className="relative z-20 flex items-center justify-center gap-4 pt-2">
         <button
           type="button"
           aria-label="Previous project"
