@@ -71,7 +71,31 @@ export function Ribbon({
     return d
   }
 
-  const line = build(0)
+  /**
+   * Phones / tablets: the chapters are stacked and span the full width, so a
+   * line through the middle would cut across headings and text. Run it down the
+   * side gutter instead and switch sides only in the empty gap between chapters.
+   */
+  const buildNarrow = () => {
+    const gutter = 10
+    const sides = [gutter, w - gutter]
+    const pad = 36 // stays inside the chapters' vertical padding
+    let y = Math.max(0, boxes[0].top - 24)
+    let d = `M ${cx} ${y}`
+    boxes.forEach((b, i) => {
+      const side = sides[i % 2]
+      const top = b.top + pad
+      const dy = top - y
+      d += ` C ${i === 0 ? cx : sides[(i + 1) % 2]} ${y + dy * 0.5}, ${side} ${top - dy * 0.5}, ${side} ${top}`
+      y = b.bottom - pad
+      d += ` L ${side} ${y}`
+    })
+    const end = Math.min(h, boxes[boxes.length - 1].bottom + 24)
+    d += ` C ${sides[(boxes.length - 1) % 2]} ${y + (end - y) * 0.5}, ${cx} ${end - (end - y) * 0.5}, ${cx} ${end}`
+    return d
+  }
+
+  const line = w < 1024 ? buildNarrow() : build(0)
   const draw = reduce ? undefined : { pathLength: progress }
 
   return (

@@ -6,11 +6,23 @@ import {
   useReducedMotion,
   useScroll,
 } from "motion/react"
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState, useSyncExternalStore } from "react"
 import type { SkillGroup } from "@/content/profile"
 import { cn } from "@/lib/utils"
 
 type Skill = { label: string; group: SkillGroup }
+
+function useMediaQuery(query: string) {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(query)
+      mq.addEventListener("change", onChange)
+      return () => mq.removeEventListener("change", onChange)
+    },
+    () => window.matchMedia(query).matches,
+    () => false
+  )
+}
 
 // Deterministic "random" tilt per chip so SSR and client agree.
 const tilt = (r: number, i: number) => (((r * 7 + i * 13) % 11) - 5) * 0.9
@@ -45,10 +57,11 @@ export function SkillsWell({ rows }: { rows: Skill[][] }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const [landed, setLanded] = useState(reduce ? rows.length : 0)
-  const [canDrag, setCanDrag] = useState(false)
-  useEffect(() => {
-    setCanDrag(window.matchMedia("(pointer: fine)").matches)
-  }, [])
+  const canDrag = useMediaQuery("(pointer: fine)")
+  // On phones the rows wrap onto several lines: keep the chips straighter there
+  // so the wrapped lines don't collide.
+  const narrow = useMediaQuery("(max-width: 767px)")
+  const tiltScale = narrow ? 0.4 : 1
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 80%", "end 70%"],
@@ -63,21 +76,21 @@ export function SkillsWell({ rows }: { rows: Skill[][] }) {
   return (
     <div
       ref={ref}
-      className="glass relative h-[520px] w-full rounded-[24px] shadow-[0_30px_70px_rgba(0,0,0,0.55)] md:h-[640px] md:rounded-[32px]"
+      className="glass relative w-full rounded-[24px] shadow-[0_30px_70px_rgba(0,0,0,0.55)] md:h-[640px] md:rounded-[32px]"
     >
       <span aria-hidden className="etched pointer-events-none absolute inset-0 -z-10" />
       <span aria-hidden className="sheen pointer-events-none absolute inset-0 -z-10" />
-      <p className="absolute top-4 left-4 right-4 text-[13px] text-dim md:top-[27px] md:left-[31px] md:text-[14px]">
+      <p className="px-5 pt-5 text-[13px] text-dim md:absolute md:top-[27px] md:left-[31px] md:right-4 md:p-0 md:text-[14px]">
         ↓  Keep scrolling — the skills drop in row by row.
         <span className="hidden md:inline"> You can drag them around.</span>
       </p>
 
       <ul
         aria-label="Skills"
-        className="absolute inset-x-3 bottom-3 flex flex-col-reverse items-center md:inset-x-7 md:bottom-4"
+        className="flex flex-col-reverse items-center gap-2 px-3 pt-6 pb-5 md:absolute md:inset-x-7 md:bottom-4 md:gap-0 md:p-0"
       >
         {rows.map((row, r) => (
-          <li key={r} className="-mb-1.5 flex flex-wrap justify-center md:-mb-2">
+          <li key={r} className="flex flex-wrap justify-center gap-x-1.5 gap-y-2 md:-mb-2 md:gap-0">
             {row.map((skill, i) => {
               const down = r < landed
               return (
@@ -90,8 +103,8 @@ export function SkillsWell({ rows }: { rows: Skill[][] }) {
                   initial={false}
                   animate={
                     down
-                      ? { y: 0, opacity: 1, rotate: tilt(r, i) }
-                      : { y: -720, opacity: 0, rotate: tilt(r, i) * 3 }
+                      ? { y: 0, opacity: 1, rotate: tilt(r, i) * tiltScale }
+                      : { y: -720, opacity: 0, rotate: tilt(r, i) * 3 * tiltScale }
                   }
                   transition={
                     down
@@ -104,7 +117,7 @@ export function SkillsWell({ rows }: { rows: Skill[][] }) {
                         }
                       : { duration: 0 }
                   }
-                  className="-mx-0.5 mb-0 inline-block select-none md:cursor-grab md:mx-0.5"
+                  className="inline-block select-none md:mx-0.5 md:cursor-grab"
                 >
                   <SkillChip skill={skill} />
                 </motion.span>
