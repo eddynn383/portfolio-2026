@@ -81,11 +81,14 @@ export function ProjectCarousel({ items }: { items: Project[] }) {
               aria-label={`${i + 1} of ${n}: ${p.title}`}
               aria-hidden={!isActive}
               className={cn(
-                "relative [grid-area:1/1] [backface-visibility:hidden]",
+                "relative [grid-area:1/1]",
                 !isActive && "cursor-pointer",
-                abs > 1 && "pointer-events-none"
+                abs > 1 && "pointer-events-none",
+                // Cards further out are not painted at all: fewer big layers
+                // for the GPU, which is what made other elements flicker on phones.
+                abs > 2 && "hidden"
               )}
-              style={{ transformOrigin: "50% 100%", willChange: "transform" }}
+              style={{ transformOrigin: "50% 100%" }}
               initial={false}
               animate={{
                 // Neighbours sit behind the focused card, a bit smaller and
@@ -129,7 +132,7 @@ export function ProjectCarousel({ items }: { items: Project[] }) {
         })}
       </motion.div>
 
-      <div className="relative z-20 flex items-center justify-center gap-4 pt-2">
+      <div className="relative z-20 flex items-center justify-center gap-4 pt-2 [transform:translateZ(0)]">
         <button
           type="button"
           aria-label="Previous project"
@@ -150,7 +153,7 @@ export function ProjectCarousel({ items }: { items: Project[] }) {
             >
               <span
                 className={cn(
-                  "block h-1.5 rounded-full transition-all duration-300",
+                  "block h-1.5 rounded-full transition-[width,background-color] duration-300",
                   i === active ? "w-5 bg-fg" : "w-1.5 bg-white/25"
                 )}
               />

@@ -29,6 +29,7 @@ export function TimelineCard({
       )}
     >
       <GlassCard
+        tilt={!flat}
         className={cn(
           "flex h-full flex-col gap-[18px] rounded-[24px] px-3 pt-3 pb-6 shadow-[0_30px_70px_rgba(0,0,0,0.55)] md:rounded-[28px] md:px-3.5 md:pt-3.5 md:pb-[26px]",
           flat &&

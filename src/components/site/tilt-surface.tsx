@@ -30,10 +30,13 @@ export function TiltSurface({
   as = "div",
   className,
   children,
+  tilt = true,
 }: {
   as?: "div" | "article"
   className?: string
   children: ReactNode
+  /** false: no 3D tilt (no perspective transform at all), e.g. inside an animated carousel */
+  tilt?: boolean
 }) {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLElement>(null)
@@ -45,7 +48,7 @@ export function TiltSurface({
     <Tag
       ref={ref as never}
       className={cn("group/tilt", className)}
-      style={reduce ? undefined : { rotateX: rx, rotateY: ry, transformPerspective: 1100 }}
+      style={reduce || !tilt ? undefined : { rotateX: rx, rotateY: ry, transformPerspective: 1100 }}
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse") return
         const el = e.currentTarget as HTMLElement
@@ -59,7 +62,7 @@ export function TiltSurface({
         el.style.setProperty("--tr", near(1, 0).toFixed(3))
         el.style.setProperty("--bl", near(0, 1).toFixed(3))
         el.style.setProperty("--br", near(1, 1).toFixed(3))
-        if (reduce) return
+        if (reduce || !tilt) return
         const max = Math.min(7, 2600 / Math.max(r.width, r.height))
         ry.set((px - 0.5) * 2 * max)
         rx.set(-(py - 0.5) * 2 * max)
