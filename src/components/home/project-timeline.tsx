@@ -60,11 +60,11 @@ export function ProjectTimeline({ items }: { items: Project[] }) {
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
   return (
-    <div ref={ref} className="relative w-full max-lg:overflow-x-clip">
+    <div ref={ref} className="relative w-full max-lg:-mx-5 max-lg:w-[calc(100%+2.5rem)] max-lg:max-w-none max-lg:overflow-x-clip max-lg:px-5">
       {/* Ink band under the line: hides the background grid around it, fading out sideways and at both ends */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -top-10 -bottom-10 left-[9px] w-[72px] -translate-x-1/2 lg:left-1/2 lg:w-[160px]"
+        className="pointer-events-none absolute -top-10 -bottom-10 left-[29px] w-[72px] -translate-x-1/2 lg:left-1/2 lg:w-[160px]"
         style={{
           background:
             "linear-gradient(90deg, transparent, var(--color-ink) 30%, var(--color-ink) 70%, transparent)",
@@ -75,11 +75,11 @@ export function ProjectTimeline({ items }: { items: Project[] }) {
       {/* Track + drawn line */}
       <span
         aria-hidden
-        className="absolute top-0 bottom-0 left-[8px] w-[2px] bg-gradient-to-b from-white/20 to-white/[0.02] lg:left-1/2 lg:-translate-x-1/2"
+        className="absolute top-0 bottom-0 left-[28px] w-[2px] bg-gradient-to-b from-white/20 to-white/[0.02] lg:left-1/2 lg:-translate-x-1/2"
       />
       <motion.span
         aria-hidden
-        className="absolute top-0 bottom-0 left-[8px] w-[2px] origin-top bg-gradient-to-b from-white/60 to-white/[0.02] lg:left-1/2 lg:-translate-x-1/2"
+        className="absolute top-0 bottom-0 left-[28px] w-[2px] origin-top bg-gradient-to-b from-white/60 to-white/[0.02] lg:left-1/2 lg:-translate-x-1/2"
         style={{ scaleY: reduce ? 1 : scaleY }}
       />
 

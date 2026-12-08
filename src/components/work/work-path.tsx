@@ -109,13 +109,13 @@ export function WorkFilter({
       value={[value]}
       onValueChange={(v: string[]) => v[0] && onChange(v[0] as Filter)}
       spacing={2}
-      className="flex-wrap"
+      className="flex-nowrap"
     >
       {filters.map((f) => (
         <ToggleGroupItem
           key={f.value}
           value={f.value}
-          className="relative h-auto rounded-full border border-[#2e2e2e] bg-transparent px-5 py-[11px] text-[14px] font-medium text-fg hover:bg-white/8 hover:text-fg aria-pressed:border-transparent aria-pressed:bg-transparent aria-pressed:text-[#0a0a0a] data-[pressed]:text-[#0a0a0a]"
+          className="relative h-auto shrink-0 rounded-full border border-[#2e2e2e] bg-transparent px-3.5 py-2 text-[13px] whitespace-nowrap sm:px-5 sm:py-[11px] sm:text-[14px] font-medium text-fg hover:bg-white/8 hover:text-fg aria-pressed:border-transparent aria-pressed:bg-transparent aria-pressed:text-[#0a0a0a] data-[pressed]:text-[#0a0a0a]"
         >
           {value === f.value ? (
             <motion.span

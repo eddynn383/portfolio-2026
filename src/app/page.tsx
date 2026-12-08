@@ -40,12 +40,12 @@ export default function HomePage() {
         <Eyebrow>01 — Experience &amp; skills</Eyebrow>
 
         <div className="flex flex-col gap-10 lg:flex-row lg:gap-20">
-          <div className="flex shrink-0 items-end gap-6 text-fg lg:flex-col lg:items-start lg:gap-0">
+          <div className="flex shrink-0 items-end gap-4 text-fg sm:gap-6 lg:flex-col lg:items-start lg:gap-0">
             <CountUp
               to={profile.yearsOfExperience}
               className="text-[200px] leading-[0.8] font-medium tracking-[-0.06em] [text-shadow:0_0_60px_rgba(255,255,255,0.35)] lg:text-[380px]"
             />
-            <p className="pb-2 font-display-serif text-[48px] leading-[0.95] md:text-[56px] lg:pb-0 lg:text-[72px]">
+            <p className="pb-2 font-display-serif text-[40px] leading-[0.95] sm:text-[48px] md:text-[56px] lg:pb-0 lg:text-[72px]">
               years of work
               <br />
               experience

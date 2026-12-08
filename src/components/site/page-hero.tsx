@@ -20,7 +20,8 @@ export function ScrollCue({ href, label }: { href: string; label: string }) {
 
 /**
  * First section of every page — same structure everywhere:
- * title at the top, description on the right, scroll cue at the bottom.
+ * title at the top, description on the right, scroll cue at the bottom
+ * (on phones the title and description are grouped in the middle).
  * Fills the screen under the nav.
  */
 export function PageHero({
@@ -57,20 +58,25 @@ export function PageHero({
         className
       )}
     >
-      <div className="flex flex-col gap-8 md:gap-12">
-        {top}
-        <div className="flex flex-col gap-5 md:gap-7">
-          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-          {title}
+      {/* Phones: title + description stay together, left-aligned and centred
+          vertically. From md up the wrapper dissolves (`contents`) and the
+          pieces spread out over the screen as before. */}
+      <div className="flex flex-1 flex-col justify-center gap-6 md:contents">
+        <div className="flex flex-col gap-8 md:gap-12">
+          {top}
+          <div className="flex flex-col gap-5 md:gap-7">
+            {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+            {title}
+          </div>
         </div>
+        {visual}
+        <Reveal delay={0.5} className={cn("flex justify-start md:justify-end", descriptionClassName)}>
+          <div className="flex max-w-[560px] flex-col gap-4 text-[15px] leading-[1.5] text-dim md:text-[18px]">
+            {description}
+            {extra}
+          </div>
+        </Reveal>
       </div>
-      {visual}
-      <Reveal delay={0.5} className={cn("flex justify-start md:justify-end", descriptionClassName)}>
-        <div className="flex max-w-[560px] flex-col gap-4 text-[15px] leading-[1.5] text-dim md:text-[18px]">
-          {description}
-          {extra}
-        </div>
-      </Reveal>
       <ScrollCue href={`#${scrollTo}`} label={scrollLabel} />
     </Section>
   )
