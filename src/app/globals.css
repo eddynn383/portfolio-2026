@@ -280,3 +280,13 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
+
+/* Side fade of the ground under case-study accordions: none on phones */
+:root {
+  --fade-x: 0px;
+}
+@media (min-width: 768px) {
+  :root {
+    --fade-x: 72px;
+  }
+}

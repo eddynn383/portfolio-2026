@@ -46,15 +46,16 @@ export type ChapterDef = { id: string; label: string; title: string; body: (n: n
 function Chapters({ items }: { items: ChapterDef[] }) {
   return (
     <div className="relative isolate border-b border-white/10">
-      {/* Solid ground under the accordion: hides the page grid, fades out at the edges */}
+      {/* Solid ground under the accordion: hides the page grid, fades out at the edges.
+          One mask only (vertical); the side fade is a gradient — mask-composite isn't reliable on Android. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-x-5 -inset-y-20 -z-10 bg-ink md:-inset-x-24 md:-inset-y-28"
+        className="pointer-events-none absolute -inset-x-5 -inset-y-20 -z-10 md:-inset-x-24 md:-inset-y-28"
         style={{
-          maskImage:
-            "linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent), linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent)",
-          maskComposite: "intersect",
-          WebkitMaskComposite: "source-in",
+          backgroundImage:
+            "linear-gradient(to right, transparent, #080808 var(--fade-x), #080808 calc(100% - var(--fade-x)), transparent)",
+          maskImage: "linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent)",
         }}
       />
       {items.map((c, i) => (
