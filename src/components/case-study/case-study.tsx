@@ -10,7 +10,7 @@ import { AnimatedTitle } from "@/components/site/animated-title"
 import { PageHero } from "@/components/site/page-hero"
 import { headingSizes } from "@/components/site/primitives"
 import { Reveal } from "@/components/site/reveal"
-import { List, Marker } from "@/components/site/list"
+import { List } from "@/components/site/list"
 import { type CaseStudy, type Shot } from "@/content/case-studies"
 import { cn } from "@/lib/utils"
 
@@ -189,7 +189,6 @@ export function CaseStudyPage({
               {cs.approach.steps.map((s, i) => (
                 <li key={s.title} className="h-full">
                   <Reveal delay={(i % 2) * 0.06} className="panel flex h-full flex-col gap-2.5 rounded-[20px] p-6">
-                    <Marker n={i + 1} size="md" className="mb-1" />
                     <span className="text-[18px] font-medium text-fg">{s.title}</span>
                     <span className="text-[15px] leading-[1.55] text-dim">{s.text}</span>
                   </Reveal>
@@ -273,7 +272,6 @@ export function CaseStudyPage({
               {cs.flow.steps.map((s, i) => (
                 <li key={s.title} className="h-full">
                   <Reveal delay={i * 0.08} className="panel flex h-full flex-col gap-2.5 rounded-[20px] p-6">
-                    <Marker n={i + 1} size="md" className="mb-1" />
                     <span className="text-[18px] font-medium text-fg">{s.title}</span>
                     <span className="text-[15px] leading-[1.55] text-dim">{s.text}</span>
                   </Reveal>
@@ -292,7 +290,6 @@ export function CaseStudyPage({
               {cs.features.map((f, i) => (
                 <Reveal key={f.title} delay={(i % 3) * 0.06} className="h-full">
                   <div className="panel flex h-full flex-col gap-2.5 rounded-[20px] p-6">
-                    <Marker size="md" className="mb-1" />
                     <p className="text-[18px] font-medium text-fg">{f.title}</p>
                     <p className="text-[15px] leading-[1.55] text-dim">{f.text}</p>
                   </div>
