@@ -1,5 +1,8 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { Suspense } from "react"
 import { CountUp } from "@/components/home/count-up"
 import { HeroTitle } from "@/components/home/hero-title"
+import { ProjectCarousel } from "@/components/home/project-carousel"
 import { ProjectTimeline } from "@/components/home/project-timeline"
 import { SkillChip, SkillsWell } from "@/components/home/skills-well"
 import {
@@ -113,13 +116,18 @@ export default function HomePage() {
             The path
           </DisplayHeading>
           <p className="text-[16px] text-dim md:text-[18px]">
-            Latest first — scroll to travel back in time.
+            Latest first — <span className="lg:hidden">swipe</span>
+            <span className="hidden lg:inline">scroll</span> to travel back in time.
           </p>
         </div>
+        {/* Swiper reads the clock on render: keep it out of the prerender */}
+        <Suspense fallback={null}>
+          <ProjectCarousel items={featuredProjects} />
+        </Suspense>
         <ProjectTimeline items={featuredProjects} />
         <div className="flex flex-col items-center gap-3.5 pt-10">
           <PillLink href="/work" variant="ghost">
-            See the full project path  →
+            See the full project path<ArrowRight aria-hidden className="size-[1.1em]" />
           </PillLink>
           <p className="text-[14px] text-dim">Every project, in chronological order</p>
         </div>
@@ -186,10 +194,10 @@ export default function HomePage() {
 
             <div className="flex flex-col gap-3 sm:flex-row">
               <PillLink href={profile.links.resume} external>
-                Download résumé  ↗
+                Download résumé<ArrowUpRight aria-hidden className="size-[1.1em]" />
               </PillLink>
               <PillLink href={profile.links.linkedin} variant="ghost">
-                LinkedIn  ↗
+                LinkedIn<ArrowUpRight aria-hidden className="size-[1.1em]" />
               </PillLink>
             </div>
           </div>
@@ -210,7 +218,7 @@ export default function HomePage() {
           </span>
         </h2>
         <PillLink href={`mailto:${profile.email}`} className="hover:scale-[1.03]">
-          {profile.email}  →
+          {profile.email}<ArrowRight aria-hidden className="size-[1.1em]" />
         </PillLink>
       </Section>
     </>

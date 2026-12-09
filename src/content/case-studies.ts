@@ -4,28 +4,74 @@
  * placeholder for numbers or reflections only the author knows.
  */
 
+/** What kind of work the story is about — same page structure for all of them */
+export type CaseKind = "product" | "feature" | "ux-fix" | "facelift"
+
+export const caseKindLabel: Record<CaseKind, string> = {
+  product: "Product",
+  feature: "New feature",
+  "ux-fix": "UX fix",
+  facelift: "Facelift",
+}
+
+export type Shot = {
+  src?: string
+  width?: number
+  height?: number
+  alt: string
+  n: string
+  caption: string
+  tag: string
+}
+
+/**
+ * One template for every case study. The spine is fixed —
+ * 01 Overview · 02 Context · 03 Approach · 04 Solution · 05 Constraints · 06 Outcome —
+ * and a section (or a block inside it) only shows when it has content.
+ */
 export type CaseStudy = {
   slug: string
   title: string
+  kind: CaseKind
   subtitle: string
   /** Brand accent of the product, used for small details on the page */
   accent: string
   live?: { label: string; href: string }
+
+  /* 01 Overview */
   meta: { label: string; value: string }[]
   overview: string[]
-  highlight: string
-  figures: { src?: string; width?: number; height?: number; alt: string; n: string; caption: string; tag: string }[]
+  highlight?: string
+
+  /* 02 Context — who it's for, what was missing, broken or outdated */
   brief: {
     title: string
-    audience: string[]
-    goals: { title: string; text: string }[]
+    text?: string[]
+    audience?: string[]
+    goalsTitle?: string
+    goals?: { title: string; text: string }[]
+    /** Screens of the old version (UX fixes, facelifts) */
+    before?: Shot[]
   }
+
+  /* 03 Approach — research, explorations, decisions; how it was built */
+  approach?: { title: string; steps: { title: string; text: string }[] }
+  stack?: { group: string; items: string[] }[]
+  numbers?: { value: string; label: string }[]
+
+  /* 04 Solution */
+  figures: Shot[]
+  beforeAfter?: { before: Shot; after: Shot; caption: string }
   flow?: { title: string; caption: string; steps: { title: string; text: string }[] }
-  features: { title: string; text: string }[]
-  stack: { group: string; items: string[] }[]
-  numbers: { value: string; label: string }[]
+  features?: { title: string; text: string }[]
+
+  /* 05 Constraints — legacy → new stack, rollout, compatibility */
+  constraints?: { title: string; items: { title: string; text: string }[] }
+
+  /* 06 Outcome */
   results: { metric: string; text: string }[]
   reflection: string
+
   next: { title: string; href: string }
 }
 
@@ -33,6 +79,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   invitello: {
     slug: "invitello",
     title: "Invitello",
+    kind: "product",
     subtitle: "Product design & full-stack — 2026",
     accent: "#7C6CF6",
     live: { label: "invitello.vercel.app", href: "https://invitello.vercel.app" },
@@ -54,7 +101,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { src: "/projects/invitello-catalog.jpg", alt: "Invitello catalogue with 22 wedding and christening templates", n: "0.2", caption: "Catalogue — 22 templates, filtered by event and style.", tag: "Live" },
     ],
     brief: {
-      title: "Who it’s for, and what it has to do.",
+      title: "Audience and goals.",
       audience: [
         "Couples planning a wedding who want an invitation that feels like theirs",
         "Parents organising a christening",
@@ -107,6 +154,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   elmido: {
     slug: "elmido",
     title: "Elmido",
+    kind: "product",
     subtitle: "Product design & full-stack — 2026",
     accent: "#6D28D9",
     live: { label: "elmido.vercel.app", href: "https://elmido.vercel.app" },
@@ -127,7 +175,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { src: "/projects/elmido-home.jpg", width: 2880, height: 1360, alt: "Elmido landing page with course, certificate, streak and quiz cards", n: "0.1", caption: "Landing page — progress made visible.", tag: "Live" },
     ],
     brief: {
-      title: "Who it’s for, and what it has to do.",
+      title: "Audience and goals.",
       audience: [
         "Learners who want short, structured paths and visible progress",
         "Instructors who write and update courses with their team",
@@ -183,8 +231,9 @@ export const caseStudies: Record<string, CaseStudy> = {
   "orar-universitate": {
     slug: "orar-universitate",
     title: "Orar Universitate",
+    kind: "product",
     subtitle: "Product design & full-stack — 2025–2026",
-    accent: "#5B5BF7",
+    accent: "#5752FF",
     live: { label: "orar-universitate.vercel.app", href: "https://orar-universitate.vercel.app" },
     meta: [
       { label: "My role", value: "Product design, UX/UI and full-stack development" },
@@ -203,7 +252,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { src: "/projects/orar-login.jpg", width: 2880, height: 1800, alt: "Manager Orar sign-in screen", n: "0.1", caption: "Sign-in — role-based access from the first screen.", tag: "Live" },
     ],
     brief: {
-      title: "Who it’s for, and what it has to do.",
+      title: "Audience and goals.",
       audience: [
         "The secretariat, who builds and approves the timetable",
         "Teachers, who propose changes to their classes",
@@ -254,14 +303,3 @@ export const caseStudies: Record<string, CaseStudy> = {
     next: { title: "Aion", href: "/work/aion" },
   },
 }
-
-export const caseStudyToc = [
-  { id: "overview", label: "Overview" },
-  { id: "highlights", label: "Highlights" },
-  { id: "brief", label: "The brief" },
-  { id: "product", label: "The product" },
-  { id: "flow", label: "How it works", sub: true },
-  { id: "features", label: "Features", sub: true },
-  { id: "stack", label: "Stack", sub: true },
-  { id: "outcome", label: "Outcome" },
-]

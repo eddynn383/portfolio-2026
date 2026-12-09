@@ -1,3 +1,4 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import {
@@ -106,7 +107,7 @@ export default function EducationPage() {
                   href={c.href}
                   className="text-[14px] font-medium text-fg underline-offset-4 hover:underline"
                 >
-                  View credential ↗
+                  View credential <ArrowUpRight aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" />
                 </a>
               </GlassCard>
             </Reveal>
@@ -165,10 +166,10 @@ export default function EducationPage() {
         </DisplayHeading>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <PillLink href={profile.links.resume} external className="md:!px-7 md:!py-4 md:!text-[16px]">
-            Download résumé  ↗
+            Download résumé<ArrowUpRight aria-hidden className="size-[1.1em]" />
           </PillLink>
           <PillLink href="/work" variant="ghost" className="md:!px-7 md:!py-4 md:!text-[16px]">
-            See my work  →
+            See my work<ArrowRight aria-hidden className="size-[1.1em]" />
           </PillLink>
         </div>
       </Section>

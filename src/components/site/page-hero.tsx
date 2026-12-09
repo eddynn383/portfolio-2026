@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react"
 import type { ReactNode } from "react"
 import { Eyebrow, Section } from "@/components/site/primitives"
 import { Reveal } from "@/components/site/reveal"
@@ -10,9 +11,7 @@ export function ScrollCue({ href, label }: { href: string; label: string }) {
       href={href}
       className="group flex flex-col items-center gap-2 self-center rounded-xl text-center outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <span aria-hidden className="animate-bounce text-[32px] text-fg">
-        ↓
-      </span>
+      <ArrowDown aria-hidden className="size-8 animate-bounce text-fg" strokeWidth={1.5} />
       <span className="text-[13px] text-dim transition-colors group-hover:text-fg">{label}</span>
     </a>
   )
@@ -35,10 +34,12 @@ export function PageHero({
   scrollLabel = "Scroll to explore",
   className,
   descriptionClassName,
+  scrollCueClassName,
 }: {
   eyebrow?: string
   title: ReactNode
-  description: ReactNode
+  /** Optional: case studies leave it out */
+  description?: ReactNode
   /** Optional content under the description (a link, chips…) */
   extra?: ReactNode
   /** Optional row above the title (e.g. a back link) */
@@ -50,6 +51,8 @@ export function PageHero({
   className?: string
   /** Extra classes for the description block (e.g. hide it where `visual` shows it) */
   descriptionClassName?: string
+  /** Extra classes for the scroll cue (e.g. hide it on phones) */
+  scrollCueClassName?: string
 }) {
   return (
     <Section
@@ -70,14 +73,18 @@ export function PageHero({
           </div>
         </div>
         {visual}
-        <Reveal delay={0.5} className={cn("flex justify-start md:justify-end", descriptionClassName)}>
-          <div className="flex max-w-[560px] flex-col gap-4 text-[15px] leading-[1.5] text-dim md:text-[18px]">
-            {description}
-            {extra}
-          </div>
-        </Reveal>
+        {description || extra ? (
+          <Reveal delay={0.5} className={cn("flex justify-start md:justify-end", descriptionClassName)}>
+            <div className="flex max-w-[560px] flex-col gap-4 text-[15px] leading-[1.5] text-dim md:text-[18px]">
+              {description}
+              {extra}
+            </div>
+          </Reveal>
+        ) : null}
       </div>
-      <ScrollCue href={`#${scrollTo}`} label={scrollLabel} />
+      <div className={cn("flex justify-center", scrollCueClassName)}>
+        <ScrollCue href={`#${scrollTo}`} label={scrollLabel} />
+      </div>
     </Section>
   )
 }

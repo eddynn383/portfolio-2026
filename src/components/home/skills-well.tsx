@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowDown } from "lucide-react"
 import {
   motion,
   useMotionValueEvent,
@@ -70,7 +71,7 @@ export function SkillsWell({ rows }: { rows: Skill[][] }) {
       <span aria-hidden className="etched pointer-events-none absolute inset-0 -z-10" />
       <span aria-hidden className="sheen pointer-events-none absolute inset-0 -z-10" />
       <p className="px-5 pt-5 text-[13px] text-dim md:absolute md:top-[27px] md:left-[31px] md:right-4 md:p-0 md:text-[14px]">
-        ↓  Keep scrolling — the skills drop in row by row.
+        <ArrowDown aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" /> Keep scrolling — the skills drop in row by row.
         <span className="hidden md:inline"> You can drag them around.</span>
       </p>
 

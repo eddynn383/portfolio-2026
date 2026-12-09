@@ -86,14 +86,16 @@ export function GlassCard({
   children,
   sheen = true,
   as = "div",
+  tilt = true,
 }: {
   className?: string
   children?: ReactNode
   sheen?: boolean
   as?: "div" | "article"
+  tilt?: boolean
 }) {
   return (
-    <TiltSurface as={as} className={cn("glass group/glass", className)}>
+    <TiltSurface as={as} tilt={tilt} className={cn("glass group/glass", className)}>
       <span aria-hidden className="reeded pointer-events-none absolute inset-0 -z-10" />
       {sheen ? <span aria-hidden className="sheen pointer-events-none absolute inset-0 -z-10" /> : null}
       {children}

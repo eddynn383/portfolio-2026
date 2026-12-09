@@ -101,7 +101,7 @@ export function Ribbon({
   return (
     <svg
       aria-hidden
-      className="pointer-events-none absolute inset-0 z-0 overflow-visible"
+      className="pointer-events-none absolute inset-0 z-0 hidden overflow-visible md:block"
       width={w}
       height={h}
       viewBox={`0 0 ${w} ${h}`}

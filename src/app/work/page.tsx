@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { AnimatedTitle } from "@/components/site/animated-title"
@@ -31,7 +32,7 @@ export default function WorkPage() {
           <br />
           <span className="font-display-serif text-[1.125em] tracking-[-0.02em]">could be yours.</span>
         </h2>
-        <PillLink href={`mailto:${profile.email}`}>Start a project  →</PillLink>
+        <PillLink href={`mailto:${profile.email}`}>Start a project<ArrowRight aria-hidden className="size-[1.1em]" /></PillLink>
       </Section>
     </>
   )
