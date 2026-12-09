@@ -35,9 +35,17 @@ function TypedWord({ word, delay, reduce }: { word: string; delay: number; reduc
   return (
     <>
       <span className="sr-only">{word}</span>
-      <span aria-hidden className="inline-flex items-baseline whitespace-nowrap">
-        {word.slice(0, n)}
-        {reduce ? null : <BlockCaret />}
+      {/* The full word (invisible) reserves the final width, so the line
+          never re-wraps while the letters are being typed. */}
+      <span aria-hidden className="relative inline-flex items-baseline whitespace-nowrap">
+        <span className="invisible">
+          {word}
+          {reduce ? null : <BlockCaret className="motion-safe:animate-none" />}
+        </span>
+        <span className="absolute inset-0 inline-flex items-baseline">
+          {word.slice(0, n)}
+          {reduce ? null : <BlockCaret />}
+        </span>
       </span>
     </>
   )
@@ -76,7 +84,8 @@ export function AnimatedTitle({
         </motion.span>
       ))}
       {serif ? (
-        <span className={cn("inline-block font-display-serif tracking-[-0.02em]", serifClassName)}>
+        // Phones: the serif part always starts its own line
+        <span className={cn("block font-display-serif tracking-[-0.02em] md:inline-block", serifClassName)}>
           <TypedWord word={serif} delay={0.35 + words.length * 0.09} reduce={reduce} />
         </span>
       ) : null}
