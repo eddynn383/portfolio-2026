@@ -47,7 +47,7 @@ export function SiteNav() {
       {/* Glass nav pill */}
       <nav
         aria-label="Main"
-        className="hidden items-start gap-1 rounded-full border border-white/10 bg-white/6 p-1.5 backdrop-blur-[10px] md:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2"
+        className="hidden items-start gap-1 rounded-full border border-white/10 bg-white/6 p-1.5 backdrop-blur-[10px] nav-wide:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2"
       >
         {navItems.map((item) => {
           const active = isActive(pathname, item.href)
@@ -92,21 +92,25 @@ export function SiteNav() {
       {/* Mobile menu */}
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
-          className="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/6 py-3 pr-[19px] pl-[19px] text-[14px] font-medium text-fg backdrop-blur-[10px] md:hidden"
+          aria-label="Open menu"
+          className="group/menu relative -mr-2.5 flex size-12 items-center justify-center rounded-xl text-fg outline-none focus-visible:ring-2 focus-visible:ring-ring nav-wide:hidden"
         >
-          Menu
-          <span aria-hidden className="flex w-[18px] flex-col gap-[6px]">
-            <span className="h-px w-full bg-fg" />
-            <span className="h-px w-full bg-fg" />
+          {/* Two strokes that echo the logo: same glow, square-cut ends */}
+          <span aria-hidden className="flex w-7 flex-col items-end gap-[7px]">
+            <span className="h-[2px] w-full bg-fg shadow-[0_0_8px_rgba(255,255,255,0.5)]" />
+            <span className="h-[2px] w-[60%] bg-fg shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-[width] duration-300 group-hover/menu:w-full group-active/menu:w-full" />
           </span>
         </SheetTrigger>
         <SheetContent
           side="top"
-          className="border-white/10 bg-[#0b0b0b]/95 px-5 pt-6 pb-10 backdrop-blur-xl"
+          className="max-h-svh overflow-y-auto border-white/10 bg-[#0b0b0b]/95 px-5 pt-6 pb-10 backdrop-blur-xl [@media(max-height:540px)]:pt-4 [@media(max-height:540px)]:pb-6"
         >
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <Logo height={52} href={null} />
-          <nav aria-label="Mobile" className="mt-6 flex flex-col">
+          <nav
+            aria-label="Mobile"
+            className="mt-6 flex flex-col [@media(max-height:540px)]:mt-3 [@media(max-height:540px)]:grid [@media(max-height:540px)]:grid-cols-2 [@media(max-height:540px)]:gap-x-10"
+          >
             {navItems.map((item) => {
               const active = isActive(pathname, item.href)
               return (
@@ -115,7 +119,7 @@ export function SiteNav() {
                   render={<Link href={item.href} />}
                   nativeButton={false}
                   className={cn(
-                    "border-b border-white/8 py-4 text-[32px] font-medium tracking-[-0.03em]",
+                    "border-b border-white/8 py-4 text-[32px] font-medium tracking-[-0.03em] [@media(max-height:540px)]:py-2.5 [@media(max-height:540px)]:text-[26px]",
                     active ? "text-fg" : "text-dim"
                   )}
                 >
