@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import type { CSSProperties } from "react"
@@ -7,6 +7,7 @@ import { SectionNav } from "@/components/case-study/interactive"
 import { TiltSurface } from "@/components/site/tilt-surface"
 import { headingSizes } from "@/components/site/primitives"
 import { AnimatedTitle } from "@/components/site/animated-title"
+import { CaseCover, WorkCrumb } from "@/components/case-study/hero-bits"
 import { PageHero } from "@/components/site/page-hero"
 import { Reveal } from "@/components/site/reveal"
 import { type CaseStudy, caseStudyToc } from "@/content/case-studies"
@@ -22,16 +23,19 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
       <article className="min-w-0 flex-1 xl:max-w-[1040px]">
         {/* Hero */}
         <PageHero
-          className="px-0 md:px-0"
-          top={
-            <Link
-              href="/work"
-              className="w-fit text-[14px] font-medium text-dim transition-colors hover:text-fg"
-            >
-              <ArrowLeft aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" /> Back to Project Path
-            </Link>
+          className="min-h-0 px-0 md:min-h-[calc(100svh-var(--nav-h))] md:px-0"
+          top={<WorkCrumb slug={cs.slug} />}
+          visual={
+            <CaseCover
+              slug={cs.slug}
+              src={cs.figures[0]?.src}
+              width={cs.figures[0]?.width}
+              height={cs.figures[0]?.height}
+              alt={cs.figures[0]?.alt}
+              label={cs.live?.label}
+            />
           }
-          eyebrow="Case study"
+          scrollCueClassName="hidden md:flex"
           title={
             <AnimatedTitle text={cs.title} className={headingSizes.hero} />
           }

@@ -1,7 +1,8 @@
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { CaseCover, WorkCrumb } from "@/components/case-study/hero-bits"
 import {
   ModeChips,
   PersonalitySliders,
@@ -45,16 +46,14 @@ function AionCaseStudy() {
       <article className="min-w-0 flex-1 xl:max-w-[1040px]">
         {/* Hero */}
         <PageHero
-          className="px-0 md:px-0"
-          top={
-            <Link
-              href="/work"
-              className="w-fit text-[14px] font-medium text-dim transition-colors hover:text-fg"
-            >
-              <ArrowLeft aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" /> Back to Project Path
-            </Link>
+          className="min-h-0 px-0 md:min-h-[calc(100svh-var(--nav-h))] md:px-0"
+          top={<WorkCrumb slug="aion" />}
+          visual={
+            <CaseCover slug="aion" label="Aion — brand & design system">
+              <Image src="/figma/aion-logo.svg" alt="Aion logo" width={254} height={96} unoptimized className="h-auto w-[44%]" />
+            </CaseCover>
           }
-          eyebrow="Case study"
+          scrollCueClassName="hidden md:flex"
           title={
             <AnimatedTitle text={aion.title} className={headingSizes.hero} />
           }

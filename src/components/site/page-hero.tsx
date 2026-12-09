@@ -34,6 +34,7 @@ export function PageHero({
   scrollLabel = "Scroll to explore",
   className,
   descriptionClassName,
+  scrollCueClassName,
 }: {
   eyebrow?: string
   title: ReactNode
@@ -49,6 +50,8 @@ export function PageHero({
   className?: string
   /** Extra classes for the description block (e.g. hide it where `visual` shows it) */
   descriptionClassName?: string
+  /** Extra classes for the scroll cue (e.g. hide it on phones) */
+  scrollCueClassName?: string
 }) {
   return (
     <Section
@@ -76,7 +79,9 @@ export function PageHero({
           </div>
         </Reveal>
       </div>
-      <ScrollCue href={`#${scrollTo}`} label={scrollLabel} />
+      <div className={cn("flex justify-center", scrollCueClassName)}>
+        <ScrollCue href={`#${scrollTo}`} label={scrollLabel} />
+      </div>
     </Section>
   )
 }
