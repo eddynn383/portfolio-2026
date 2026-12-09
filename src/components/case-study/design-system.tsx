@@ -3,6 +3,7 @@ import { Figure, SplitRow } from "@/components/case-study/blocks"
 import type { ChapterDef } from "@/components/case-study/case-study"
 import { PersonalitySliders, Swatch } from "@/components/case-study/interactive"
 import type { DesignSystem } from "@/content/design-systems"
+import { List } from "@/components/site/list"
 import { contrastLabel } from "@/lib/contrast"
 import { cn } from "@/lib/utils"
 
@@ -29,13 +30,16 @@ export function designSystemChapters({ ds, components, afterPrinciples = [], end
       body: (n) => (
         <>
           <SplitRow title="What guides it.">
-            <ul className="flex flex-col gap-4 md:gap-[22px]">
-              {ds.principles.items.map((p) => (
-                <li key={p.title}>
-                  <span className="font-medium text-fg">{p.title}</span> {p.text}
-                </li>
-              ))}
-            </ul>
+            <List
+              items={ds.principles.items.map((p) => ({
+                key: p.title,
+                content: (
+                  <>
+                    <span className="font-medium text-fg">{p.title}</span> {p.text}
+                  </>
+                ),
+              }))}
+            />
           </SplitRow>
           {ds.principles.personality ? (
             <Figure n={`${n}.0`} caption="Brand personality." tag="Chart" className="p-6 md:p-16">

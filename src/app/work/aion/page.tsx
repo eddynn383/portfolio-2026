@@ -3,6 +3,7 @@ import Image from "next/image"
 import { SplitRow, Figure } from "@/components/case-study/blocks"
 import { CaseStudyPage, type ChapterDef } from "@/components/case-study/case-study"
 import { ModeChips } from "@/components/case-study/interactive"
+import { List } from "@/components/site/list"
 import { Reveal } from "@/components/site/reveal"
 import { aion, aionCase } from "@/content/aion"
 import { designSystems } from "@/content/design-systems"
@@ -148,11 +149,7 @@ const structure: ChapterDef = {
                       <span className="size-[7px] rounded-full bg-[#3B82F6] shadow-[0_0_8px_rgba(59,130,246,0.8)] transition-transform duration-300 group-hover:scale-150" />
                       {g.group}
                     </p>
-                    <ul className="flex flex-col gap-2.5 border-l border-white/10 pl-4 text-[15px] text-dim">
-                      {g.items.map((it) => (
-                        <li key={it}>{it}</li>
-                      ))}
-                    </ul>
+                    <List className="gap-2.5 text-[15px] text-dim md:gap-2.5" items={g.items.map((it) => ({ key: it, content: it }))} />
                   </div>
                 ))}
               </div>

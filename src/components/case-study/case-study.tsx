@@ -10,8 +10,8 @@ import { AnimatedTitle } from "@/components/site/animated-title"
 import { PageHero } from "@/components/site/page-hero"
 import { headingSizes } from "@/components/site/primitives"
 import { Reveal } from "@/components/site/reveal"
-import { TiltSurface } from "@/components/site/tilt-surface"
-import { type CaseStudy, caseKindLabel, type Shot } from "@/content/case-studies"
+import { List, Marker } from "@/components/site/list"
+import { type CaseStudy, type Shot } from "@/content/case-studies"
 import { cn } from "@/lib/utils"
 
 
@@ -127,9 +127,6 @@ export function CaseStudyPage({
               ))}
             </dl>
             <div className="flex min-w-0 flex-1 flex-col gap-6">
-              <span className="w-fit rounded-full border border-white/15 px-2.5 py-1 text-[11px] font-medium text-fg">
-                {caseKindLabel[cs.kind]}
-              </span>
               <div className="flex max-w-[676px] flex-col gap-5 text-[16px] leading-[1.65] text-dim md:text-[17px]">
                 {cs.highlight ? <p className="font-medium text-fg">{cs.highlight}</p> : null}
                 {cs.overview.map((t) => (
@@ -156,25 +153,21 @@ export function CaseStudyPage({
           ) : null}
           {cs.brief.audience?.length ? (
             <SplitRow title="Audience.">
-              <ol className="flex flex-col gap-4 md:gap-[22px]">
-                {cs.brief.audience.map((a, i) => (
-                  <li key={a}>
-                    <span className="text-fg">{String(i + 1).padStart(2, "0")} — </span>
-                    {a}
-                  </li>
-                ))}
-              </ol>
+              <List ordered items={cs.brief.audience.map((a) => ({ key: a, content: a }))} />
             </SplitRow>
           ) : null}
           {cs.brief.goals?.length ? (
             <SplitRow title={cs.brief.goalsTitle ?? "Goals."}>
-              <ul className="flex flex-col gap-4 md:gap-[22px]">
-                {cs.brief.goals.map((g) => (
-                  <li key={g.title}>
-                    <span className="font-medium text-fg">{g.title}</span> {g.text}
-                  </li>
-                ))}
-              </ul>
+              <List
+                items={cs.brief.goals.map((g) => ({
+                  key: g.title,
+                  content: (
+                    <>
+                      <span className="font-medium text-fg">{g.title}</span> {g.text}
+                    </>
+                  ),
+                }))}
+              />
             </SplitRow>
           ) : null}
           {cs.brief.before?.map((f) => <ShotFigure key={f.n} f={f} />)}
@@ -195,7 +188,7 @@ export function CaseStudyPage({
               {cs.approach.steps.map((s, i) => (
                 <li key={s.title} className="h-full">
                   <Reveal delay={(i % 2) * 0.06} className="panel flex h-full flex-col gap-2.5 rounded-[20px] p-6">
-                    <span className="font-mono text-[13px] text-dim">{String(i + 1).padStart(2, "0")}</span>
+                    <Marker n={i + 1} size="md" className="mb-1" />
                     <span className="text-[18px] font-medium text-fg">{s.title}</span>
                     <span className="text-[15px] leading-[1.55] text-dim">{s.text}</span>
                   </Reveal>
@@ -278,12 +271,10 @@ export function CaseStudyPage({
             >
               {cs.flow.steps.map((s, i) => (
                 <li key={s.title} className="h-full">
-                  <Reveal delay={i * 0.08} className="panel group flex h-full flex-col gap-3 rounded-[20px] p-6">
-                    <span className="flex size-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_22%,transparent)] font-mono text-[13px] font-medium text-fg ring-1 ring-[color-mix(in_srgb,var(--accent)_55%,transparent)] transition-shadow duration-300 group-hover:shadow-[0_0_18px_var(--accent)]">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-[17px] font-medium text-fg">{s.title}</span>
-                    <span className="text-[14px] leading-[1.55] text-dim">{s.text}</span>
+                  <Reveal delay={i * 0.08} className="panel flex h-full flex-col gap-2.5 rounded-[20px] p-6">
+                    <Marker n={i + 1} size="md" className="mb-1" />
+                    <span className="text-[18px] font-medium text-fg">{s.title}</span>
+                    <span className="text-[15px] leading-[1.55] text-dim">{s.text}</span>
                   </Reveal>
                 </li>
               ))}
@@ -299,11 +290,11 @@ export function CaseStudyPage({
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {cs.features.map((f, i) => (
                 <Reveal key={f.title} delay={(i % 3) * 0.06} className="h-full">
-                  <TiltSurface className="panel relative flex h-full flex-col gap-2.5 overflow-hidden rounded-[20px] p-6">
-                    <span aria-hidden className="mb-2 h-0.5 w-8 rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--accent)]" />
+                  <div className="panel flex h-full flex-col gap-2.5 rounded-[20px] p-6">
+                    <Marker size="md" className="mb-1" />
                     <p className="text-[18px] font-medium text-fg">{f.title}</p>
                     <p className="text-[15px] leading-[1.55] text-dim">{f.text}</p>
-                  </TiltSurface>
+                  </div>
                 </Reveal>
               ))}
             </div>
@@ -321,13 +312,16 @@ export function CaseStudyPage({
       title: c.title,
       body: () => (
         <SplitRow title="What shaped it.">
-          <ul className="flex flex-col gap-4 md:gap-[22px]">
-            {c.items.map((x) => (
-              <li key={x.title}>
-                <span className="font-medium text-fg">{x.title}</span> {x.text}
-              </li>
-            ))}
-          </ul>
+          <List
+            items={c.items.map((x) => ({
+              key: x.title,
+              content: (
+                <>
+                  <span className="font-medium text-fg">{x.title}</span> {x.text}
+                </>
+              ),
+            }))}
+          />
         </SplitRow>
       ),
     })

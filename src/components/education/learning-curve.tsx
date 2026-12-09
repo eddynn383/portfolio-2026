@@ -10,6 +10,7 @@ import {
   useSpring,
 } from "motion/react"
 import { useEffect, useRef, useState } from "react"
+import { Marker } from "@/components/site/list"
 import { cn } from "@/lib/utils"
 
 type Milestone = { title: string; detail: string; current?: boolean }
@@ -194,7 +195,7 @@ export function LearningCurve({
             key={m.title}
             className={cn("flex min-w-0 gap-2 text-[12px] transition-opacity duration-500", i < lit ? "opacity-100" : "opacity-40")}
           >
-            <span className="font-mono text-dim">{String(i + 1).padStart(2, "0")}</span>
+            <Marker n={i + 1} size="xs" />
             <span className="min-w-0 truncate">
               <span className="font-medium text-fg">{m.title}</span>{" "}
               <span className="text-dim">{m.detail}</span>
