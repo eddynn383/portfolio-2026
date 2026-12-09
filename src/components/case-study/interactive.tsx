@@ -9,21 +9,38 @@ import { cn } from "@/lib/utils"
 
 /* ── Chapter — a numbered section that opens and closes (accordion) ── */
 const OPEN_EVENT = "chapter:open"
+/** Fired when a chapter opens, so the others in its group close (one open at a time) */
+const OPENED_EVENT = "chapter:opened"
+const DURATION = 500
+
+/** Brings the chapter's header back into view once the others have closed */
+function settleInView(id: string) {
+  setTimeout(() => {
+    const el = document.getElementById(id)
+    if (!el) return
+    const top = el.getBoundingClientRect().top
+    if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: "smooth" })
+  }, DURATION + 40)
+}
 
 /** Opens the chapter with this id, then scrolls to it */
 export function openChapter(id: string) {
   window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: id }))
   requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }))
+  settleInView(id)
 }
 
 export function Chapter({
   id,
+  group,
   title,
   description,
   defaultOpen = false,
   children,
 }: {
   id: string
+  /** Chapters of the same group close each other */
+  group: string
   title: string
   description: string
   defaultOpen?: boolean
@@ -37,21 +54,33 @@ export function Chapter({
     const show = () => {
       setMoving(true)
       setOpen(true)
+      window.dispatchEvent(new CustomEvent(OPENED_EVENT, { detail: { id, group } }))
     }
     const onOpen = (e: Event) => {
       if ((e as CustomEvent<string>).detail === id) show()
+    }
+    const onOpened = (e: Event) => {
+      const d = (e as CustomEvent<{ id: string; group: string }>).detail
+      if (d.group === group && d.id !== id) {
+        setOpen((o) => {
+          if (o) setMoving(true)
+          return false
+        })
+      }
     }
     const onHash = () => {
       if (window.location.hash.slice(1) === id) show()
     }
     onHash()
     window.addEventListener(OPEN_EVENT, onOpen)
+    window.addEventListener(OPENED_EVENT, onOpened)
     window.addEventListener("hashchange", onHash)
     return () => {
       window.removeEventListener(OPEN_EVENT, onOpen)
+      window.removeEventListener(OPENED_EVENT, onOpened)
       window.removeEventListener("hashchange", onHash)
     }
-  }, [id])
+  }, [id, group])
 
   return (
     <section id={id} className="scroll-mt-24 border-t border-white/10">
@@ -62,7 +91,10 @@ export function Chapter({
           aria-controls={`${id}-body`}
           onClick={() => {
             setMoving(true)
-            setOpen((o) => !o)
+            if (open) return setOpen(false)
+            setOpen(true)
+            window.dispatchEvent(new CustomEvent(OPENED_EVENT, { detail: { id, group } }))
+            settleInView(id)
           }}
           className="group flex w-full items-center gap-5 py-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring md:py-7"
         >

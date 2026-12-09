@@ -45,9 +45,20 @@ export type ChapterDef = { id: string; label: string; title: string; body: (n: n
 /** Renders chapters as accordions — title, a short description, + / − — the first one open */
 function Chapters({ items }: { items: ChapterDef[] }) {
   return (
-    <div className="border-b border-white/10">
+    <div className="relative isolate border-b border-white/10">
+      {/* Solid ground under the accordion: hides the page grid, fades out at the edges */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -inset-x-5 -inset-y-20 -z-10 bg-ink md:-inset-x-24 md:-inset-y-28"
+        style={{
+          maskImage:
+            "linear-gradient(to right, transparent, #000 72px, #000 calc(100% - 72px), transparent), linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent)",
+          maskComposite: "intersect",
+          WebkitMaskComposite: "source-in",
+        }}
+      />
       {items.map((c, i) => (
-        <Chapter key={c.id} id={c.id} title={c.label} description={c.title} defaultOpen={i === 0}>
+        <Chapter key={c.id} id={c.id} group={items[0].id} title={c.label} description={c.title} defaultOpen={i === 0}>
           {c.body(i + 1)}
         </Chapter>
       ))}
