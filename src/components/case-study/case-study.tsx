@@ -53,7 +53,7 @@ function Chapters({ items }: { items: ChapterDef[] }) {
         className="pointer-events-none absolute -inset-x-5 -inset-y-20 -z-10 md:-inset-x-24 md:-inset-y-28"
         style={{
           backgroundImage:
-            "linear-gradient(to right, transparent, #080808 var(--fade-x), #080808 calc(100% - var(--fade-x)), transparent)",
+            "linear-gradient(to right, transparent, #0c0c0c var(--fade-x), #0c0c0c calc(100% - var(--fade-x)), transparent)",
           maskImage: "linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent)",
           WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent)",
         }}
