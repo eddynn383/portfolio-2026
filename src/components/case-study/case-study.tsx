@@ -6,6 +6,7 @@ import { Figure, SplitRow } from "@/components/case-study/blocks"
 import { type DesignViewProps, designSystemChapters } from "@/components/case-study/design-system"
 import { CaseCover, WorkCrumb } from "@/components/case-study/hero-bits"
 import { BeforeAfter, CaseStudyShell, Chapter } from "@/components/case-study/interactive"
+import { ScreenGallery } from "@/components/case-study/screen-gallery"
 import { AnimatedTitle } from "@/components/site/animated-title"
 import { PageHero } from "@/components/site/page-hero"
 import { headingSizes } from "@/components/site/primitives"
@@ -83,6 +84,7 @@ export function CaseStudyPage({
   design?: DesignViewProps
 }) {
   const first = cs.figures[0]
+  const shots = cs.figures.filter((f): f is Shot & { src: string } => Boolean(f.src))
 
   const hero = (
     <PageHero
@@ -249,10 +251,14 @@ export function CaseStudyPage({
           </Figure>
         ) : null}
 
-        {/* The first screenshot is already the cover */}
-        {cs.figures.slice(cover ? 0 : 1).map((f) => (
-          <ShotFigure key={f.n} f={f} />
-        ))}
+        {/* Every screen with an image, the cover's included, so the gallery is complete */}
+        {shots.length > 1 ? (
+          <Reveal className="min-w-0">
+            <ScreenGallery shots={shots} title={cs.title} />
+          </Reveal>
+        ) : cover ? (
+          shots.map((f) => <ShotFigure key={f.n} f={f} />)
+        ) : null}
 
         {cs.flow ? (
           <>
