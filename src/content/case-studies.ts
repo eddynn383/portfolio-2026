@@ -233,7 +233,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     title: "Orar Universitate",
     kind: "product",
     subtitle: "Product design & full-stack — 2025–2026",
-    accent: "#5B5BF7",
+    accent: "#5752FF",
     live: { label: "orar-universitate.vercel.app", href: "https://orar-universitate.vercel.app" },
     meta: [
       { label: "My role", value: "Product design, UX/UI and full-stack development" },

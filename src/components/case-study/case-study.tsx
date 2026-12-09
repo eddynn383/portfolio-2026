@@ -2,9 +2,10 @@ import { ArrowRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { ChapterHead, Figure, SplitRow, SubHead } from "@/components/case-study/blocks"
+import { Figure, SplitRow } from "@/components/case-study/blocks"
+import { type DesignViewProps, designSystemChapters } from "@/components/case-study/design-system"
 import { CaseCover, WorkCrumb } from "@/components/case-study/hero-bits"
-import { BeforeAfter, CaseStudyShell } from "@/components/case-study/interactive"
+import { BeforeAfter, CaseStudyShell, Chapter } from "@/components/case-study/interactive"
 import { AnimatedTitle } from "@/components/site/animated-title"
 import { PageHero } from "@/components/site/page-hero"
 import { headingSizes } from "@/components/site/primitives"
@@ -13,9 +14,6 @@ import { TiltSurface } from "@/components/site/tilt-surface"
 import { type CaseStudy, caseKindLabel, type Shot } from "@/content/case-studies"
 import { cn } from "@/lib/utils"
 
-type TocItem = { id: string; label: string; sub?: boolean }
-
-const section = "screen scroll-mt-28 gap-14 py-16 md:gap-24 md:py-24"
 
 /** Screenshot or video still, or a placeholder until there is one */
 function ShotFigure({ f, className }: { f: Shot; className?: string }) {
@@ -41,26 +39,29 @@ function ShotFigure({ f, className }: { f: Shot; className?: string }) {
   )
 }
 
-/** Which sections a case study has — drives both the page and "On this page" */
-function storyToc(cs: CaseStudy): TocItem[] {
-  const toc: TocItem[] = [
-    { id: "overview", label: "Overview" },
-    { id: "context", label: "Context" },
-  ]
-  if (cs.approach || cs.stack?.length) toc.push({ id: "approach", label: "Approach" })
-  toc.push({ id: "solution", label: "Solution" })
-  if (cs.flow) toc.push({ id: "flow", label: "How it works", sub: true })
-  if (cs.features?.length) toc.push({ id: "features", label: "Features", sub: true })
-  if (cs.constraints) toc.push({ id: "constraints", label: "Constraints" })
-  toc.push({ id: "outcome", label: "Outcome" })
-  return toc
+/** A numbered chapter of either view; `body` gets its number for figure labels */
+export type ChapterDef = { id: string; label: string; title: string; body: (n: number) => ReactNode }
+
+/** Renders chapters as accordions — 01 — Label / Title / + — the first one open */
+function Chapters({ items }: { items: ChapterDef[] }) {
+  return (
+    <div className="border-b border-white/10">
+      {items.map((c, i) => (
+        <Chapter key={c.id} id={c.id} eyebrow={`${String(i + 1).padStart(2, "0")} — ${c.label}`} title={c.title} defaultOpen={i === 0}>
+          {c.body(i + 1)}
+        </Chapter>
+      ))}
+    </div>
+  )
 }
+
+const tocOf = (items: ChapterDef[]) => items.map((c) => ({ id: c.id, label: c.label }))
 
 /**
  * Case study page — one template for products, new features, UX fixes and
- * facelifts: 01 Overview · 02 Context · 03 Approach · 04 Solution ·
- * 05 Constraints · 06 Outcome. Empty sections are left out. With `design`,
- * a "Case study / Design system" switch shows under the cover.
+ * facelifts: Overview · Context · Approach · Solution · Constraints · Outcome.
+ * Empty chapters are left out. With `design`, a "Case study / Design system"
+ * switch shows under the cover; both views use the same numbered chapters.
  */
 export function CaseStudyPage({
   cs,
@@ -70,11 +71,9 @@ export function CaseStudyPage({
   cs: CaseStudy
   /** Drawn on the cover when there's no screenshot (e.g. a logo) */
   cover?: ReactNode
-  design?: { content: ReactNode; toc: TocItem[] }
+  design?: DesignViewProps
 }) {
   const first = cs.figures[0]
-  const toc = storyToc(cs)
-  const num = (id: string) => String(toc.filter((t) => !t.sub).findIndex((t) => t.id === id) + 1).padStart(2, "0")
 
   const hero = (
     <PageHero
@@ -100,10 +99,12 @@ export function CaseStudyPage({
     />
   )
 
-  const story = (
-    <>
-      {/* 01 Overview */}
-      <section id="overview" className={cn(section, "gap-10 md:gap-16")}>
+  const story: ChapterDef[] = [
+    {
+      id: "overview",
+      label: "Overview",
+      title: "At a glance.",
+      body: () => (
         <Reveal>
           <div className="flex flex-col-reverse gap-12 md:flex-row md:gap-16">
             <dl className="grid grid-cols-1 gap-7 sm:grid-cols-2 md:flex md:w-[220px] md:shrink-0 md:flex-col md:gap-8 lg:w-[300px]">
@@ -114,14 +115,12 @@ export function CaseStudyPage({
                 </div>
               ))}
             </dl>
-            <div className="flex min-w-0 flex-1 flex-col gap-[22px]">
-              <p className="flex items-center gap-3 text-[15px] font-medium text-fg">
-                <span>{num("overview")} — Overview</span>
-                <span className="rounded-full border border-white/15 px-2.5 py-1 text-[11px] text-fg">
-                  {caseKindLabel[cs.kind]}
-                </span>
-              </p>
+            <div className="flex min-w-0 flex-1 flex-col gap-6">
+              <span className="w-fit rounded-full border border-white/15 px-2.5 py-1 text-[11px] font-medium text-fg">
+                {caseKindLabel[cs.kind]}
+              </span>
               <div className="flex max-w-[676px] flex-col gap-6 text-[18px] leading-[1.6] text-dim md:text-[20px]">
+                {cs.highlight ? <p className="font-medium text-fg">{cs.highlight}</p> : null}
                 {cs.overview.map((t) => (
                   <p key={t}>{t}</p>
                 ))}
@@ -129,58 +128,57 @@ export function CaseStudyPage({
             </div>
           </div>
         </Reveal>
-        {cs.highlight ? (
-          <Reveal>
-            <div className="panel flex flex-col items-center gap-[22px] rounded-[24px] px-6 py-12 text-center md:rounded-[32px] md:px-20 md:py-[72px]">
-              <Image src="/figma/highlights-icon.svg" alt="" width={63} height={63} unoptimized className="-m-[11.5px]" />
-              <p className="max-w-[760px] text-[22px] leading-[1.4] font-medium tracking-[-0.01em] text-balance text-fg md:text-[30px]">
-                {cs.highlight}
-              </p>
-            </div>
-          </Reveal>
-        ) : null}
-      </section>
-
-      {/* 02 Context */}
-      <section id="context" className={section}>
-        <ChapterHead eyebrow={`${num("context")} — Context`} title={cs.brief.title} />
-        {cs.brief.text?.length ? (
-          <SplitRow title="The problem.">
-            {cs.brief.text.map((t) => (
-              <p key={t}>{t}</p>
-            ))}
-          </SplitRow>
-        ) : null}
-        {cs.brief.audience?.length ? (
-          <SplitRow title="Audience.">
-            <ol className="flex flex-col gap-4 md:gap-[22px]">
-              {cs.brief.audience.map((a, i) => (
-                <li key={a}>
-                  <span className="text-fg">{String(i + 1).padStart(2, "0")} — </span>
-                  {a}
-                </li>
+      ),
+    },
+    {
+      id: "context",
+      label: "Context",
+      title: cs.brief.title,
+      body: () => (
+        <>
+          {cs.brief.text?.length ? (
+            <SplitRow title="The problem.">
+              {cs.brief.text.map((t) => (
+                <p key={t}>{t}</p>
               ))}
-            </ol>
-          </SplitRow>
-        ) : null}
-        {cs.brief.goals?.length ? (
-          <SplitRow title={cs.brief.goalsTitle ?? "Goals."}>
-            <ul className="flex flex-col gap-4 md:gap-[22px]">
-              {cs.brief.goals.map((g) => (
-                <li key={g.title}>
-                  <span className="font-medium text-fg">{g.title}</span> {g.text}
-                </li>
-              ))}
-            </ul>
-          </SplitRow>
-        ) : null}
-        {cs.brief.before?.map((f) => <ShotFigure key={f.n} f={f} />)}
-      </section>
+            </SplitRow>
+          ) : null}
+          {cs.brief.audience?.length ? (
+            <SplitRow title="Audience.">
+              <ol className="flex flex-col gap-4 md:gap-[22px]">
+                {cs.brief.audience.map((a, i) => (
+                  <li key={a}>
+                    <span className="text-fg">{String(i + 1).padStart(2, "0")} — </span>
+                    {a}
+                  </li>
+                ))}
+              </ol>
+            </SplitRow>
+          ) : null}
+          {cs.brief.goals?.length ? (
+            <SplitRow title={cs.brief.goalsTitle ?? "Goals."}>
+              <ul className="flex flex-col gap-4 md:gap-[22px]">
+                {cs.brief.goals.map((g) => (
+                  <li key={g.title}>
+                    <span className="font-medium text-fg">{g.title}</span> {g.text}
+                  </li>
+                ))}
+              </ul>
+            </SplitRow>
+          ) : null}
+          {cs.brief.before?.map((f) => <ShotFigure key={f.n} f={f} />)}
+        </>
+      ),
+    },
+  ]
 
-      {/* 03 Approach */}
-      {cs.approach || cs.stack?.length ? (
-        <section id="approach" className={section}>
-          <ChapterHead eyebrow={`${num("approach")} — Approach`} title={cs.approach?.title ?? "How it was built."} />
+  if (cs.approach || cs.stack?.length) {
+    story.push({
+      id: "approach",
+      label: "Approach",
+      title: cs.approach?.title ?? "How it was built.",
+      body: (n) => (
+        <>
           {cs.approach ? (
             <ol className="grid gap-4 md:grid-cols-2">
               {cs.approach.steps.map((s, i) => (
@@ -195,15 +193,15 @@ export function CaseStudyPage({
             </ol>
           ) : null}
           {cs.stack?.length ? (
-            <Figure n="3.0" caption="By the numbers — from the repository." tag="Data" className="p-6 md:p-12">
+            <Figure n={`${n}.0`} caption="By the numbers — from the repository." tag="Data" className="p-6 md:p-12">
               <div className="flex flex-col gap-10">
                 {cs.numbers?.length ? (
                   <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
-                    {cs.numbers.map((n) => (
-                      <div key={n.label} className="flex flex-col gap-1">
-                        <dt className="order-2 text-[13px] text-dim md:text-[14px]">{n.label}</dt>
+                    {cs.numbers.map((x) => (
+                      <div key={x.label} className="flex flex-col gap-1">
+                        <dt className="order-2 text-[13px] text-dim md:text-[14px]">{x.label}</dt>
                         <dd className="order-1 text-[40px] leading-none font-medium tracking-[-0.03em] text-fg glow-sm md:text-[52px]">
-                          {n.value}
+                          {x.value}
                         </dd>
                       </div>
                     ))}
@@ -229,15 +227,19 @@ export function CaseStudyPage({
               </div>
             </Figure>
           ) : null}
-        </section>
-      ) : null}
+        </>
+      ),
+    })
+  }
 
-      {/* 04 Solution */}
-      <section id="solution" className={section}>
-        <ChapterHead eyebrow={`${num("solution")} — Solution`} title="What I designed and built." />
-
+  story.push({
+    id: "solution",
+    label: "Solution",
+    title: "What I designed and built.",
+    body: (n) => (
+      <>
         {cs.beforeAfter?.before.src && cs.beforeAfter.after.src ? (
-          <Figure n="4.0" caption={cs.beforeAfter.caption} tag="Before / after">
+          <Figure n={`${n}.0`} caption={cs.beforeAfter.caption} tag="Before / after">
             <BeforeAfter
               before={{ ...cs.beforeAfter.before, src: cs.beforeAfter.before.src }}
               after={{ ...cs.beforeAfter.after, src: cs.beforeAfter.after.src }}
@@ -251,11 +253,11 @@ export function CaseStudyPage({
         ))}
 
         {cs.flow ? (
-          <div className="flex flex-col gap-10 md:gap-16">
-            <SubHead id="flow" title={cs.flow.title}>
+          <>
+            <SplitRow title={cs.flow.title}>
               <p>{cs.flow.caption}</p>
-            </SubHead>
-            <Figure n="4.1" caption="How the pieces fit." tag="Flow" className="p-6 md:p-12">
+            </SplitRow>
+            <Figure n={`${n}.1`} caption="How the pieces fit." tag="Flow" className="p-6 md:p-12">
               <ol
                 className={cn(
                   "grid gap-4",
@@ -277,14 +279,14 @@ export function CaseStudyPage({
                 ))}
               </ol>
             </Figure>
-          </div>
+          </>
         ) : null}
 
         {cs.features?.length ? (
-          <div className="flex flex-col gap-10 md:gap-16">
-            <SubHead id="features" title="Features.">
+          <>
+            <SplitRow title="Features.">
               <p>What a user can actually do — each one designed and shipped end to end.</p>
-            </SubHead>
+            </SplitRow>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {cs.features.map((f, i) => (
                 <Reveal key={f.title} delay={(i % 3) * 0.06} className="h-full">
@@ -296,29 +298,38 @@ export function CaseStudyPage({
                 </Reveal>
               ))}
             </div>
-          </div>
+          </>
         ) : null}
-      </section>
+      </>
+    ),
+  })
 
-      {/* 05 Constraints (optional) */}
-      {cs.constraints ? (
-        <section id="constraints" className={section}>
-          <ChapterHead eyebrow={`${num("constraints")} — Constraints`} title={cs.constraints.title} />
-          <SplitRow title="What shaped it.">
-            <ul className="flex flex-col gap-4 md:gap-[22px]">
-              {cs.constraints.items.map((c) => (
-                <li key={c.title}>
-                  <span className="font-medium text-fg">{c.title}</span> {c.text}
-                </li>
-              ))}
-            </ul>
-          </SplitRow>
-        </section>
-      ) : null}
+  if (cs.constraints) {
+    const c = cs.constraints
+    story.push({
+      id: "constraints",
+      label: "Constraints",
+      title: c.title,
+      body: () => (
+        <SplitRow title="What shaped it.">
+          <ul className="flex flex-col gap-4 md:gap-[22px]">
+            {c.items.map((x) => (
+              <li key={x.title}>
+                <span className="font-medium text-fg">{x.title}</span> {x.text}
+              </li>
+            ))}
+          </ul>
+        </SplitRow>
+      ),
+    })
+  }
 
-      {/* 06 Outcome */}
-      <section id="outcome" className={section}>
-        <ChapterHead eyebrow={`${num("outcome")} — Outcome`} title="What it changed." />
+  story.push({
+    id: "outcome",
+    label: "Outcome",
+    title: "What it changed.",
+    body: () => (
+      <>
         <SplitRow title="Results.">
           {cs.results.map((r, i) => (
             <p key={i}>
@@ -329,9 +340,11 @@ export function CaseStudyPage({
         <SplitRow title="Reflection.">
           <p>{cs.reflection}</p>
         </SplitRow>
-      </section>
-    </>
-  )
+      </>
+    ),
+  })
+
+  const designChapters = design ? designSystemChapters(design) : undefined
 
   const after = (
     <section className="screen items-center gap-4 py-16 text-center md:py-24">
@@ -352,10 +365,10 @@ export function CaseStudyPage({
     <CaseStudyShell
       accent={cs.accent}
       hero={hero}
-      story={story}
-      design={design?.content}
-      storyToc={toc}
-      designToc={design?.toc}
+      story={<Chapters items={story} />}
+      design={designChapters ? <Chapters items={designChapters} /> : undefined}
+      storyToc={tocOf(story)}
+      designToc={designChapters ? tocOf(designChapters) : undefined}
       after={after}
     />
   )

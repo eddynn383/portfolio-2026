@@ -84,7 +84,7 @@ export function SplitRow({ title, children }: { title: string; children: ReactNo
   return (
     <Reveal>
       <div className="flex flex-col gap-5 md:flex-row md:gap-16">
-        <h3 className="text-[24px] leading-[1.25] font-medium tracking-[-0.01em] text-fg md:w-[220px] md:shrink-0 md:text-[26px] lg:w-[300px]">
+        <h3 className="text-[19px] leading-[1.3] font-medium text-fg md:w-[220px] md:shrink-0 md:text-[22px] lg:w-[300px]">
           {title}
         </h3>
         <div className="flex min-w-0 flex-1 flex-col gap-4 text-[17px] leading-[1.6] text-dim md:gap-[22px] md:text-[19px]">

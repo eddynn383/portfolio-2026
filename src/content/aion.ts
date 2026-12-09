@@ -120,15 +120,3 @@ export const aionCase: CaseStudy = {
   reflection: aion.reflection,
   next: aion.next,
 }
-
-/** "On this page" for the Design system view */
-export const aionDesignToc = [
-  { id: "personality", label: "Personality" },
-  { id: "logo", label: "Logo" },
-  { id: "colour", label: "Colour" },
-  { id: "typography", label: "Typography" },
-  { id: "components", label: "Components" },
-  { id: "accessibility", label: "Accessibility" },
-  { id: "voice", label: "Voice" },
-  { id: "structure", label: "Structure" },
-]

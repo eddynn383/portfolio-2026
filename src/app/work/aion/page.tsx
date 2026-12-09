@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import { CaseStudyPage } from "@/components/case-study/case-study"
-import { ModeChips, PersonalitySliders, Swatch } from "@/components/case-study/interactive"
-import { ChapterHead, Figure, SubHead } from "@/components/case-study/blocks"
+import { SplitRow, Figure } from "@/components/case-study/blocks"
+import { CaseStudyPage, type ChapterDef } from "@/components/case-study/case-study"
+import { ModeChips } from "@/components/case-study/interactive"
 import { Reveal } from "@/components/site/reveal"
-import { aion, aionCase, aionDesignToc } from "@/content/aion"
+import { aion, aionCase } from "@/content/aion"
+import { designSystems } from "@/content/design-systems"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
@@ -18,41 +19,32 @@ export default function AionPage() {
     <CaseStudyPage
       cs={aionCase}
       cover={<Image src="/figma/aion-logo.svg" alt="Aion logo" width={254} height={96} unoptimized className="h-auto w-[44%]" />}
-      design={{ content: <AionDesignSystem />, toc: aionDesignToc }}
+      design={{
+        ds: designSystems.aion,
+        components: <AionComponents />,
+        afterPrinciples: [logo],
+        end: [voice, structure],
+      }}
     />
   )
 }
 
-/* ───────────────────────── design system view ───────────────────────── */
+/* ───────────────────────── design system extras ───────────────────────── */
 
-function AionDesignSystem() {
-  return (
-    <section id="design" className="screen scroll-mt-28 gap-14 py-16 md:gap-24 md:py-24">
-      <ChapterHead eyebrow="Brand & design system" title="A system, not just screens." />
-
-      {/* Personality */}
-      <div className="flex flex-col gap-10 md:gap-16">
-        <SubHead id="personality" title="Personality.">
-          <p>Where the brand sits between the extremes — the reference for every visual and verbal choice.</p>
-        </SubHead>
-            <Figure n="1.0" caption="Brand personality." tag="Chart" className="p-6 md:p-16">
-              <PersonalitySliders rows={aion.personality} />
-            </Figure>
-      </div>
-
-          {/* Logo */}
-          <div className="flex flex-col gap-10 md:gap-16">
-            <SubHead id="logo" title="Logo.">
-              <p>
-                The symbol is a 3D axis gizmo — X, Y and Z meeting at a single point,
-                the exact tool users grab a hundred times a day.
-              </p>
-              <p>
-                It works on dark, light and brand backgrounds, and scales down to a 16 px
-                favicon.
-              </p>
-            </SubHead>
-            <Figure n="2.0" caption="Primary lockup." tag="Image">
+const logo: ChapterDef = {
+  id: "logo",
+  label: "Logo",
+  title: "Three axes, one point.",
+  body: (n) => (
+    <>
+      <SplitRow title="The idea.">
+        <p>
+          The symbol is a 3D axis gizmo — X, Y and Z meeting at a single point, the exact tool users grab a
+          hundred times a day.
+        </p>
+        <p>It works on dark, light and brand backgrounds, and scales down to a 16 px favicon.</p>
+      </SplitRow>
+            <Figure n={`${n}.0`} caption="Primary lockup." tag="Image">
               <div className="flex h-[240px] items-center justify-center p-8 md:h-[440px]">
                 <Image
                   src="/figma/aion-logo.svg"
@@ -97,96 +89,84 @@ function AionDesignSystem() {
                   </div>
                 </div>
                 <figcaption className="text-right text-[12px] whitespace-pre text-dim md:text-[13px]">
-                  2.1   On light · symbol at 96 / 48 / 24 px.
+                  {n}.1   On light · symbol at 96 / 48 / 24 px.
                 </figcaption>
               </figure>
             </Reveal>
-          </div>
+    </>
+  ),
+}
 
-          {/* Colour */}
-          <div className="flex flex-col gap-10 md:gap-16">
-            <SubHead id="colour" title="Colour.">
-              <p>
-                A near-black canvas keeps the 3D object as the star. One blue does all
-                the talking — selection, focus and primary actions.
-              </p>
-              <p>The axis colours (red, green, blue) are reserved for X, Y and Z only.</p>
-            </SubHead>
-            <Figure n="3.0" caption="Core palette." tag="Image" className="p-6 md:p-16">
-              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                {aion.palette.map((c) => (
-                  <Swatch key={c.hex} {...c} />
-                ))}
-              </div>
-            </Figure>
-            <Figure n="3.1" caption="Accent scale." tag="Image">
-              <div className="grid grid-cols-5 md:grid-cols-10">
-                {aion.accent.map(([step, hex], i) => (
+const voice: ChapterDef = {
+  id: "voice",
+  label: "Voice",
+  title: "Precise, calm and short.",
+  body: (n) => (
+    <>
+      <SplitRow title="How we speak.">
+        {aion.voice.map((v) => (
+          <p key={v.title}>
+            <span className="font-medium text-fg">{v.title}</span> {v.text}
+          </p>
+        ))}
+      </SplitRow>
+            <Figure n={`${n}.0`} caption="Do / don’t — real interface copy." tag="Image" className="px-6 py-4 md:p-12">
+              <div className="flex flex-col divide-y divide-white/8">
+                {aion.voiceExamples.map((v) => (
                   <div
-                    key={step}
-                    className={cn(
-                      "flex h-[110px] flex-col justify-end gap-0.5 p-2.5 transition-transform duration-300 hover:z-10 hover:scale-y-110 md:h-[140px] md:p-3.5",
-                      i < 5 ? "text-[#0A0A0B]" : "text-white"
-                    )}
-                    style={{ backgroundColor: hex }}
+                    key={v.context}
+                    className="grid gap-3 py-5 md:grid-cols-[130px_1fr_1fr] md:gap-8 md:py-[22px]"
                   >
-                    <span className="text-[13px] font-semibold">{step}</span>
-                    <span className="font-mono text-[10px] opacity-80 md:text-[11px]">{hex}</span>
+                    <span className="text-[14px] font-medium text-dim">{v.context}</span>
+                    <p className="flex gap-2.5 text-[16px] leading-[1.5] text-fg">
+                      <span aria-label="Do" className="text-[#4ade80]">✓</span>
+                      {v.good}
+                    </p>
+                    <p className="flex gap-2.5 text-[16px] leading-[1.5] text-dim line-through decoration-[#f87171]/50">
+                      <span aria-label="Don’t" className="text-[#f87171] no-underline">✕</span>
+                      {v.bad}
+                    </p>
                   </div>
                 ))}
               </div>
             </Figure>
-          </div>
+    </>
+  ),
+}
 
-          {/* Typography */}
-          <div className="flex flex-col gap-10 md:gap-16">
-            <SubHead id="typography" title="Typography.">
-              <p>
-                One family for headings and UI, Geist Mono for dimensions and values —
-                millimetres always line up.
-              </p>
-              <p>A tight scale keeps panels dense but readable.</p>
-            </SubHead>
-            <Figure n="4.0" caption="Typeface & scale." tag="Image" className="p-6 md:p-16">
-              <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
-                <div className="flex flex-col gap-2 lg:w-[220px] lg:shrink-0">
-                  <span className="text-[120px] leading-none font-semibold tracking-[-0.04em] text-fg md:text-[180px]">
-                    Aa
-                  </span>
-                  <span className="text-[22px] font-medium text-fg md:text-[24px]">Inter</span>
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col gap-6 md:gap-[26px]">
-                  {aion.typeScale.map((t) => (
-                    <div key={t.label} className="flex items-center gap-6">
-                      <span className="w-[100px] shrink-0 text-[13px] leading-[1.3] text-dim">
-                        {t.label}
-                        <br />
-                        {t.size}
-                      </span>
-                      <span className={cn("min-w-0 text-fg", t.className)}>
-                        Shape your dreams
-                      </span>
-                    </div>
-                  ))}
-                </div>
+const structure: ChapterDef = {
+  id: "structure",
+  label: "Structure",
+  title: "One area per mode of work.",
+  body: (n) => (
+    <>
+      <SplitRow title="The sitemap.">
+        <p>Six areas, one per mode of work — the sitemap mirrors how people actually build furniture.</p>
+      </SplitRow>
+            <Figure n={`${n}.0`} caption="Sitemap." tag="Image" className="p-6 md:p-16">
+              <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 md:gap-y-12">
+                {aion.sitemap.map((g) => (
+                  <div key={g.group} className="group flex flex-col gap-2.5">
+                    <p className="flex items-center gap-2.5 text-[17px] font-medium text-fg">
+                      <span className="size-[7px] rounded-full bg-[#3B82F6] shadow-[0_0_8px_rgba(59,130,246,0.8)] transition-transform duration-300 group-hover:scale-150" />
+                      {g.group}
+                    </p>
+                    <ul className="flex flex-col gap-2.5 border-l border-white/10 pl-4 text-[15px] text-dim">
+                      {g.items.map((it) => (
+                        <li key={it}>{it}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
             </Figure>
-          </div>
+    </>
+  ),
+}
 
-          {/* Components */}
-          <div className="flex flex-col gap-10 md:gap-16">
-            <SubHead id="components" title="Components.">
-              <p>
-                Every component exists in all its states — default, hover, focus, error,
-                disabled — so engineering never has to guess.
-              </p>
-            </SubHead>
-            <Figure
-              n="5.0"
-              caption="Buttons, inputs and mode chips — in the product theme."
-              tag="Image"
-              className="flex flex-col gap-11 bg-[#141416] p-6 md:p-16"
-            >
+function AionComponents() {
+  return (
+    <div className="flex flex-col gap-11 bg-[#141416] p-6 md:p-16">
               <div className="flex flex-wrap gap-3">
                 <button type="button" className="rounded-[8px] bg-[#3b82f6] px-[22px] py-[13px] text-[15px] font-semibold text-white transition hover:bg-[#2563EB] focus-visible:ring-4 focus-visible:ring-[#3B82F6]/30 outline-none">
                   Create
@@ -217,94 +197,6 @@ function AionDesignSystem() {
                 ))}
               </div>
               <ModeChips modes={["Modelling", "Animation", "Interaction", "Textures", "Rendering"]} />
-            </Figure>
-          </div>
-
-          {/* Accessibility */}
-          <div className="flex flex-col gap-10 md:gap-16">
-            <SubHead id="accessibility" title="Accessibility.">
-              <p>
-                Every key colour pair is measured against WCAG 2.2 — the ratios below are
-                computed, not guessed.
-              </p>
-            </SubHead>
-            <Figure n="6.0" caption="Contrast checks." tag="Image" className="p-6 md:p-16">
-              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                {aion.contrast.map((c) => (
-                  <div key={c.pair} className="flex flex-col gap-3">
-                    <div
-                      className="flex h-[120px] items-center justify-center rounded-[16px] border border-white/10 md:h-[150px]"
-                      style={{ backgroundColor: c.bg, color: c.fg }}
-                    >
-                      <span className="text-[44px] font-semibold md:text-[52px]">Aa</span>
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <span className="text-[15px] font-medium text-fg md:text-[16px]">{c.ratio}</span>
-                      <span className="text-[13px] text-dim">{c.pair}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Figure>
-          </div>
-
-          {/* Voice */}
-          <div className="flex flex-col gap-10 md:gap-16">
-            <SubHead id="voice" title="Voice.">
-              {aion.voice.map((v) => (
-                <p key={v.title}>
-                  <span className="font-medium text-fg">{v.title}</span> {v.text}
-                </p>
-              ))}
-            </SubHead>
-            <Figure n="7.0" caption="Do / don’t — real interface copy." tag="Image" className="px-6 py-4 md:p-12">
-              <div className="flex flex-col divide-y divide-white/8">
-                {aion.voiceExamples.map((v) => (
-                  <div
-                    key={v.context}
-                    className="grid gap-3 py-5 md:grid-cols-[130px_1fr_1fr] md:gap-8 md:py-[22px]"
-                  >
-                    <span className="text-[14px] font-medium text-dim">{v.context}</span>
-                    <p className="flex gap-2.5 text-[16px] leading-[1.5] text-fg">
-                      <span aria-label="Do" className="text-[#4ade80]">✓</span>
-                      {v.good}
-                    </p>
-                    <p className="flex gap-2.5 text-[16px] leading-[1.5] text-dim line-through decoration-[#f87171]/50">
-                      <span aria-label="Don’t" className="text-[#f87171] no-underline">✕</span>
-                      {v.bad}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </Figure>
-          </div>
-
-          {/* Structure */}
-          <div className="flex flex-col gap-10 md:gap-16">
-            <SubHead id="structure" title="Structure.">
-              <p>
-                Six areas, one per mode of work — the sitemap mirrors how people actually
-                build furniture.
-              </p>
-            </SubHead>
-            <Figure n="8.0" caption="Sitemap." tag="Image" className="p-6 md:p-16">
-              <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 md:gap-y-12">
-                {aion.sitemap.map((g) => (
-                  <div key={g.group} className="group flex flex-col gap-2.5">
-                    <p className="flex items-center gap-2.5 text-[17px] font-medium text-fg">
-                      <span className="size-[7px] rounded-full bg-[#3B82F6] shadow-[0_0_8px_rgba(59,130,246,0.8)] transition-transform duration-300 group-hover:scale-150" />
-                      {g.group}
-                    </p>
-                    <ul className="flex flex-col gap-2.5 border-l border-white/10 pl-4 text-[15px] text-dim">
-                      {g.items.map((it) => (
-                        <li key={it}>{it}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </Figure>
-          </div>
-    </section>
+    </div>
   )
 }

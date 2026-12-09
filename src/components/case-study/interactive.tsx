@@ -1,11 +1,116 @@
 "use client"
 
-import { ChevronsLeftRight } from "lucide-react"
+import { ChevronsLeftRight, Minus, Plus } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 import Image from "next/image"
 import type React from "react"
 import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
+
+/* ── Chapter — a numbered section that opens and closes (accordion) ── */
+const OPEN_EVENT = "chapter:open"
+
+/** Opens the chapter with this id, then scrolls to it */
+export function openChapter(id: string) {
+  window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: id }))
+  requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }))
+}
+
+export function Chapter({
+  id,
+  eyebrow,
+  title,
+  defaultOpen = false,
+  children,
+}: {
+  id: string
+  eyebrow: string
+  title: string
+  defaultOpen?: boolean
+  children: React.ReactNode
+}) {
+  const [open, setOpen] = useState(defaultOpen)
+  // Clip the body only while it opens or closes, so hover effects aren't cut
+  const [moving, setMoving] = useState(false)
+
+  useEffect(() => {
+    const show = () => {
+      setMoving(true)
+      setOpen(true)
+    }
+    const onOpen = (e: Event) => {
+      if ((e as CustomEvent<string>).detail === id) show()
+    }
+    const onHash = () => {
+      if (window.location.hash.slice(1) === id) show()
+    }
+    onHash()
+    window.addEventListener(OPEN_EVENT, onOpen)
+    window.addEventListener("hashchange", onHash)
+    return () => {
+      window.removeEventListener(OPEN_EVENT, onOpen)
+      window.removeEventListener("hashchange", onHash)
+    }
+  }, [id])
+
+  return (
+    <section id={id} className="scroll-mt-24 border-t border-white/10">
+      <h2>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={`${id}-body`}
+          onClick={() => {
+            setMoving(true)
+            setOpen((o) => !o)
+          }}
+          className="group flex w-full items-center gap-5 py-7 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring md:gap-16 md:py-10"
+        >
+          <span className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-baseline md:gap-16">
+            <span className="text-[12px] font-medium tracking-[0.1em] text-dim uppercase md:w-[220px] md:shrink-0 lg:w-[300px]">
+              {eyebrow}
+            </span>
+            <span className="text-[28px] leading-[1.2] font-medium tracking-[-0.025em] text-balance text-fg md:text-[36px]">
+              {title}
+            </span>
+          </span>
+          <span
+            aria-hidden
+            className="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-fg transition-colors duration-300 group-hover:border-white/30 group-hover:bg-white/6"
+          >
+            <Plus
+              className={cn(
+                "absolute size-[18px] transition-all duration-300",
+                open ? "rotate-90 opacity-0" : "rotate-0 opacity-100"
+              )}
+            />
+            <Minus
+              className={cn(
+                "absolute size-[18px] transition-all duration-300",
+                open ? "rotate-0 opacity-100" : "-rotate-90 opacity-0"
+              )}
+            />
+          </span>
+        </button>
+      </h2>
+      <div
+        id={`${id}-body`}
+        inert={!open}
+        onTransitionEnd={(e) => {
+          if (e.target === e.currentTarget) setMoving(false)
+        }}
+        className={cn(
+          "grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        )}
+      >
+        <div className={cn("min-h-0", (!open || moving) && "overflow-hidden")}>
+          <div className="flex flex-col gap-14 pt-2 pb-16 md:gap-20 md:pb-24">{children}</div>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 /* ── "On this page" — sticky, highlights the section in view ── */
 export function SectionNav({
@@ -55,6 +160,11 @@ export function SectionNav({
           <a
             key={item.id}
             href={`#${item.id}`}
+            onClick={(e) => {
+              e.preventDefault()
+              openChapter(item.id)
+              history.replaceState(null, "", `#${item.id}`)
+            }}
             aria-current={on ? "location" : undefined}
             className={cn(
               "relative flex items-center gap-2.5 rounded-[10px] py-2 pr-2 text-[14px] leading-4 transition-colors duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -255,11 +365,11 @@ export function CaseStudyShell({
       <article className="min-w-0 flex-1 xl:max-w-[1040px]">
         {hero}
         {design ? (
-          <div className="sticky top-3 z-30 flex pt-2 pb-2 md:top-5">
+          <div className="sticky top-3 z-30 flex pt-2 pb-6 md:top-5 md:pb-8">
             <div
               role="tablist"
               aria-label="View"
-              className="flex gap-1 rounded-full border border-white/12 bg-[#141414] p-1 shadow-[0_12px_40px_rgba(0,0,0,0.5)]"
+              className="flex w-full gap-1 rounded-full border border-white/12 bg-[#141414] p-1 shadow-[0_12px_40px_rgba(0,0,0,0.5)] md:w-fit"
             >
               {(
                 [
@@ -276,7 +386,7 @@ export function CaseStudyShell({
                   aria-controls={`panel-${v}`}
                   onClick={() => choose(v)}
                   className={cn(
-                    "relative isolate rounded-full px-4 py-2 text-[13px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-5 md:text-[14px]",
+                    "relative isolate flex-1 rounded-full px-4 py-2.5 text-center text-[14px] md:flex-none md:py-2 font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-5",
                     view === v ? "text-[#0a0a0a]" : "text-dim hover:text-fg"
                   )}
                 >
