@@ -282,4 +282,285 @@ export const designSystems: Record<string, DesignSystem> = {
       { pair: "Text on Dark", bg: "#1C1E22", fg: "#E3E5E8" },
     ],
   },
+
+  "inf-ucv": {
+    principles: {
+      title: "An institution, made easy to use.",
+      items: [
+        { title: "Serious, not stiff.", text: "Navy and a serif for headings give the university’s weight. Plain sentences keep it approachable." },
+        { title: "Yellow means act.", text: "The signal yellow is kept for the main action and the focus ring, so it always stands out." },
+        { title: "Dates and rooms line up.", text: "A mono typeface for hours, rooms and dates makes timetables quick to scan." },
+      ],
+    },
+    colour: {
+      title: "Navy and a signal yellow.",
+      text: [
+        "Navy carries the brand, the header and the admin sidebar. Signal yellow is used for primary buttons and the 4 px focus halo.",
+        "Each type of class has its own colour: course, seminar, lab, project and other, so a timetable reads before you read it.",
+      ],
+      palette: [
+        { name: "Navy", hex: "#0B3366", role: "Brand · header" },
+        { name: "Signal", hex: "#FFD23F", role: "Primary action · focus" },
+        { name: "Ink", hex: "#0E1B2C", role: "Text" },
+        { name: "Surface alt", hex: "#F4F6F9", role: "Sections" },
+        { name: "Course", hex: "#1F3C88", role: "Curs" },
+        { name: "Seminar", hex: "#D97706", role: "Seminar" },
+        { name: "Lab", hex: "#0F9488", role: "Laborator" },
+        { name: "Project", hex: "#9333EA", role: "Proiect" },
+      ],
+      scale: {
+        name: "Navy",
+        steps: [
+          ["50", "#E6EEF8"],
+          ["100", "#CCDBEE"],
+          ["200", "#9DB5D6"],
+          ["300", "#6C8DBC"],
+          ["400", "#3D669E"],
+          ["500", "#1F4E8C"],
+          ["700", "#0B3366"],
+          ["800", "#082952"],
+          ["900", "#061E3D"],
+        ],
+      },
+      source: "Tokens from src/app/globals.css.",
+    },
+    type: {
+      title: "Serif for the voice, mono for the data.",
+      text: [
+        "Source Serif 4 for headings, IBM Plex Sans for the interface and IBM Plex Mono for hours, rooms and dates.",
+        "Corners stay at 4 px everywhere, which keeps dense tables calm.",
+      ],
+      families: [
+        { name: "Source Serif 4", role: "Headings", className: "font-[family-name:var(--font-source-serif)]" },
+        { name: "IBM Plex Sans", role: "Interface", className: "font-[family-name:var(--font-plex-sans)]" },
+        { name: "IBM Plex Mono", role: "Hours, rooms, dates", className: "font-[family-name:var(--font-plex-mono)]" },
+      ],
+      scale: [
+        { label: "Display", size: "48 px", className: "font-[family-name:var(--font-source-serif)] text-[clamp(32px,3.6vw,48px)] leading-[1.1] font-semibold" },
+        { label: "Heading", size: "28 px", className: "font-[family-name:var(--font-source-serif)] text-[clamp(24px,2.2vw,28px)] font-semibold" },
+        { label: "Body", size: "16 px", className: "font-[family-name:var(--font-plex-sans)] text-[16px]" },
+        { label: "Mono", size: "13 px", className: "font-[family-name:var(--font-plex-mono)] text-[13px]" },
+      ],
+      sample: "Orar semestrul 1",
+    },
+    components: {
+      title: "Built for the secretariat.",
+      text: ["shadcn/ui on Base UI, restyled with the tokens: status badges, date badges, filter chips, activity cards and a timetable legend."],
+    },
+    contrast: [
+      { pair: "Ink on White", bg: "#FFFFFF", fg: "#0E1B2C" },
+      { pair: "White on Navy", bg: "#0B3366", fg: "#FFFFFF" },
+      { pair: "Navy on Signal", bg: "#FFD23F", fg: "#0B3366" },
+      { pair: "Muted on White", bg: "#FFFFFF", fg: "#5B6676" },
+    ],
+  },
+
+  mandatul: {
+    principles: {
+      title: "A war room at night.",
+      items: [
+        { title: "The map is the board.", text: "Indicators sit in the centre and policies around them, so cause and effect are always in view." },
+        { title: "Panels slide over.", text: "Briefing, government, treasury and coalition open as dossiers on the side, without leaving the map." },
+        { title: "Gold is power.", text: "Political capital, the next-month button and focus are gold. Nothing else is." },
+      ],
+    },
+    colour: {
+      title: "Night blue, gold and three signals.",
+      text: [
+        "A single dark world: night blue for the background, two panel tones and a gold accent for what costs or advances the game.",
+        "Green, amber and red show whether an indicator is getting better or worse. Each party has its own colour on the coalition and election screens.",
+      ],
+      palette: [
+        { name: "Night", hex: "#0B1420", role: "Background" },
+        { name: "Panel", hex: "#111D2C", role: "HUD · panels" },
+        { name: "Gold", hex: "#F2C14E", role: "Capital · action" },
+        { name: "Blue", hex: "#5B86FF", role: "Links · selection" },
+        { name: "Good", hex: "#3FCB8A", role: "Improving" },
+        { name: "Warn", hex: "#F2A64E", role: "Watch" },
+        { name: "Bad", hex: "#FF5D6C", role: "Getting worse" },
+        { name: "Ink", hex: "#E9EEF5", role: "Text" },
+      ],
+      source: "Tokens from src/styles.css.",
+    },
+    type: {
+      title: "Bold headlines, tabular numbers.",
+      text: ["Bricolage Grotesque for headings and figures, IBM Plex Sans for everything else. All numbers are tabular, so changing values don’t jump."],
+      families: [
+        { name: "Bricolage Grotesque", role: "Headings & figures", className: "font-[family-name:var(--font-bricolage)]" },
+        { name: "IBM Plex Sans", role: "Interface", className: "font-[family-name:var(--font-plex-sans)]" },
+      ],
+      scale: [
+        { label: "Title", size: "28 px", className: "font-[family-name:var(--font-bricolage)] text-[clamp(26px,2.6vw,34px)] font-bold" },
+        { label: "Figure", size: "22 px", className: "font-[family-name:var(--font-bricolage)] text-[26px] font-bold tabular-nums" },
+        { label: "Body", size: "14 px", className: "font-[family-name:var(--font-plex-sans)] text-[14px]" },
+        { label: "Label", size: "12 px", className: "font-[family-name:var(--font-plex-sans)] text-[12px]" },
+      ],
+      sample: "Luna următoare",
+    },
+    components: {
+      title: "Instruments, not forms.",
+      text: ["Gauges for indicators, stat tiles in the HUD, policy cards with their level, and the gold button that ends the month."],
+    },
+    contrast: [
+      { pair: "Ink on Night", bg: "#0B1420", fg: "#E9EEF5" },
+      { pair: "Muted on Night", bg: "#0B1420", fg: "#8E9BB0" },
+      { pair: "Night on Gold", bg: "#F2C14E", fg: "#0B1420" },
+      { pair: "Bad on Panel", bg: "#111D2C", fg: "#FF5D6C" },
+    ],
+  },
+
+  "aiki-lingo": {
+    principles: {
+      title: "Paper, ink and a red seal.",
+      items: [
+        { title: "Calm like a dojo.", text: "Warm paper tones and few colours, so the Japanese terms are what you notice." },
+        { title: "Red for the moment.", text: "Vermilion marks the logo, mistakes and the main action, like a seal on a certificate." },
+        { title: "Progress is visible.", text: "Streak, hearts and XP sit in the header on every screen." },
+      ],
+    },
+    colour: {
+      title: "Indigo, vermilion and matcha.",
+      text: [
+        "Three traditional Japanese colours on a warm paper background: indigo for structure and selection, vermilion for action and errors, matcha for correct answers.",
+        "Gold is used only for XP and rewards.",
+      ],
+      palette: [
+        { name: "Paper", hex: "#F5F1E6", role: "Background" },
+        { name: "Ink", hex: "#211E1A", role: "Text" },
+        { name: "Indigo", hex: "#2C4A6E", role: "Structure · selection" },
+        { name: "Vermilion", hex: "#C63D2F", role: "Action · errors" },
+        { name: "Matcha", hex: "#5F8248", role: "Correct" },
+        { name: "Gold", hex: "#B8912F", role: "XP · rewards" },
+      ],
+      source: "Tokens from app/globals.css.",
+    },
+    type: {
+      title: "A brush for titles, a sans for the rest.",
+      text: ["Zen Antique gives titles the feel of a printed scroll. IBM Plex Sans keeps exercises easy to read on a phone."],
+      families: [
+        { name: "Zen Antique", role: "Titles", className: "font-[family-name:var(--font-zen)]" },
+        { name: "IBM Plex Sans", role: "Interface", className: "font-[family-name:var(--font-plex-sans)]" },
+      ],
+      scale: [
+        { label: "Title", size: "32 px", className: "font-[family-name:var(--font-zen)] text-[clamp(28px,3vw,36px)]" },
+        { label: "Question", size: "24 px", className: "font-[family-name:var(--font-zen)] text-[24px]" },
+        { label: "Body", size: "16 px", className: "font-[family-name:var(--font-plex-sans)] text-[16px]" },
+        { label: "Label", size: "12 px", className: "font-[family-name:var(--font-plex-sans)] text-[12px] tracking-[0.1em] uppercase" },
+      ],
+      sample: "Entering the Dojo",
+    },
+    components: {
+      title: "Made for thumbs.",
+      text: ["Large answer cards, a full-width check button, lesson nodes on a dashed path and a bottom navigation bar. Corners at 8, 14 and 22 px."],
+    },
+    contrast: [
+      { pair: "Ink on Paper", bg: "#F5F1E6", fg: "#211E1A" },
+      { pair: "Indigo on Paper", bg: "#F5F1E6", fg: "#2C4A6E" },
+      { pair: "White on Vermilion", bg: "#C63D2F", fg: "#FFFFFF" },
+      { pair: "Soft ink on Paper", bg: "#F5F1E6", fg: "#5C564C" },
+    ],
+  },
+
+  testmaker: {
+    principles: {
+      title: "Soft surfaces, clear answers.",
+      items: [
+        { title: "Focus on one question.", text: "One question per screen, the timer at the bottom and nothing else competing for attention." },
+        { title: "Feedback you can’t miss.", text: "Green and red panels right after each answer, with the correct one written out." },
+        { title: "Your choice of look.", text: "Neumorphism or minimalist, in light or dark, all from the same tokens." },
+      ],
+    },
+    colour: {
+      title: "Grey-blue and one indigo.",
+      text: [
+        "Surfaces share the page colour and get their shape from light and shadow. Indigo marks buttons, progress and the selected answer.",
+        "Green and red are only used for correct and wrong answers.",
+      ],
+      palette: [
+        { name: "Page", hex: "#E0E5EE", role: "Background · surfaces" },
+        { name: "Text", hex: "#3D4A5C", role: "Primary text" },
+        { name: "Muted", hex: "#8896AA", role: "Secondary text" },
+        { name: "Indigo", hex: "#6366F1", role: "Action · progress" },
+        { name: "Correct", hex: "#15803D", role: "Right answer" },
+        { name: "Wrong", hex: "#B91C1C", role: "Wrong answer" },
+        { name: "Dark page", hex: "#1E2535", role: "Dark theme" },
+      ],
+      source: "Tokens from app/globals.css.",
+    },
+    type: {
+      title: "One sans, plus math.",
+      text: ["Geist for the interface. Formulas use KaTeX, so they look like they did in the original paper."],
+      families: [
+        { name: "Geist", role: "Interface", className: "font-[family-name:var(--font-geist)]" },
+      ],
+      scale: [
+        { label: "Title", size: "24 px", className: "font-[family-name:var(--font-geist)] text-[24px] font-semibold" },
+        { label: "Question", size: "18 px", className: "font-[family-name:var(--font-geist)] text-[18px] font-medium" },
+        { label: "Body", size: "15 px", className: "font-[family-name:var(--font-geist)] text-[15px]" },
+        { label: "Caption", size: "12 px", className: "font-[family-name:var(--font-geist)] text-[12px]" },
+      ],
+      sample: "Question 1 of 3",
+    },
+    components: {
+      title: "Pressed in, popped out.",
+      text: ["Cards and buttons rise from the page with a double shadow. A selected answer is pressed in, so state is shown by depth, not only colour."],
+    },
+    contrast: [
+      { pair: "Text on Page", bg: "#E0E5EE", fg: "#3D4A5C" },
+      { pair: "White on Indigo", bg: "#6366F1", fg: "#FFFFFF" },
+      { pair: "Correct on green", bg: "#E8F5E9", fg: "#15803D" },
+      { pair: "Wrong on red", bg: "#FDE8E8", fg: "#B91C1C" },
+    ],
+  },
+
+  "theme-editor": {
+    principles: {
+      title: "Tokens first, components second.",
+      items: [
+        { title: "Scales, not swatches.", text: "Every colour is a 100–700 scale, so components refer to a step, never a hex value." },
+        { title: "One source for both modes.", text: "Dark mode reverses the scales, so light and dark never drift apart." },
+        { title: "Override locally.", text: "A component can change its own colours or radius without touching the global theme." },
+      ],
+    },
+    colour: {
+      title: "Three inputs, seven steps each.",
+      text: [
+        "The default theme starts from an indigo accent, a white background and a dark slate text colour. Success, fail, warning and info get their own scales.",
+        "The same 100–700 naming is used in Orar Universitate, which is where the idea came from.",
+      ],
+      palette: [
+        { name: "Accent", hex: "#6366F1", role: "accent-400" },
+        { name: "Background", hex: "#FFFFFF", role: "bg-100" },
+        { name: "Text", hex: "#1F2937", role: "text-100" },
+        { name: "Success", hex: "#22C55E", role: "Status" },
+        { name: "Fail", hex: "#EF4444", role: "Status" },
+        { name: "Warning", hex: "#F59E0B", role: "Status" },
+        { name: "Info", hex: "#3B82F6", role: "Status" },
+      ],
+      source: "Defaults from components/ThemeProvider.tsx.",
+    },
+    type: {
+      title: "Geist, nothing else.",
+      text: ["The editor stays neutral, so the theme being edited is the only thing with personality."],
+      families: [
+        { name: "Geist", role: "Interface", className: "font-[family-name:var(--font-geist)]" },
+      ],
+      scale: [
+        { label: "Title", size: "24 px", className: "font-[family-name:var(--font-geist)] text-[24px] font-semibold" },
+        { label: "Section", size: "16 px", className: "font-[family-name:var(--font-geist)] text-[16px] font-medium" },
+        { label: "Label", size: "12 px", className: "font-[family-name:var(--font-geist)] text-[12px] tracking-[0.08em] uppercase" },
+      ],
+      sample: "Component Preview",
+    },
+    components: {
+      title: "Every setting, previewed.",
+      text: ["Colour rows show the swatch and the token it points to, so a designer and a developer read the same thing."],
+    },
+    contrast: [
+      { pair: "Text on Background", bg: "#FFFFFF", fg: "#1F2937" },
+      { pair: "White on Accent", bg: "#6366F1", fg: "#FFFFFF" },
+      { pair: "Accent on Background", bg: "#FFFFFF", fg: "#6366F1" },
+      { pair: "Background on Text (dark)", bg: "#1F2937", fg: "#FFFFFF" },
+    ],
+  },
 }

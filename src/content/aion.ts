@@ -96,7 +96,7 @@ export const aion = {
   ],
   reflection:
     "[A short reflection: what worked, what you would do differently, and what you took into the next project.]",
-  next: { title: "Invitello", href: "/work/invitello" },
+  next: { title: "inf.ucv.ro", href: "/work/inf-ucv" },
 }
 
 /** The product story of Aion, on the shared case-study template */
