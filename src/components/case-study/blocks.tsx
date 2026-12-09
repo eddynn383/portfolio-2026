@@ -5,13 +5,13 @@ import { cn } from "@/lib/utils"
 /* Shared building blocks for case-study pages (Figma "Story — Project Details") */
 
 export function Figure({
-  n,
   caption,
   tag,
   children,
   className,
 }: {
-  n: string
+  /** Kept for keys and older content; not shown */
+  n?: string
   caption: string
   tag?: string
   children: ReactNode
@@ -29,10 +29,7 @@ export function Figure({
           {children}
         </div>
         <figcaption className="flex items-center justify-end gap-3 pl-6 text-[12px] text-dim md:text-[13px]">
-          <span className="min-w-0 text-right">
-            <span className="mr-2.5">{n}</span>
-            {caption}
-          </span>
+          <span className="min-w-0 text-right">{caption}</span>
           {tag ? (
             <span className="rounded-[6px] bg-white/6 px-2 py-1 text-[10px] font-medium tracking-[0.08em] uppercase">
               {tag}
@@ -84,10 +81,10 @@ export function SplitRow({ title, children }: { title: string; children: ReactNo
   return (
     <Reveal>
       <div className="flex flex-col gap-5 md:flex-row md:gap-16">
-        <h3 className="text-[19px] leading-[1.3] font-medium text-fg md:w-[220px] md:shrink-0 md:text-[22px] lg:w-[300px]">
+        <h3 className="text-[16px] leading-[1.4] font-medium text-fg md:w-[220px] md:shrink-0 md:text-[17px] lg:w-[300px]">
           {title}
         </h3>
-        <div className="flex min-w-0 flex-1 flex-col gap-4 text-[17px] leading-[1.6] text-dim md:gap-[22px] md:text-[19px]">
+        <div className="flex min-w-0 flex-1 flex-col gap-4 text-[16px] leading-[1.65] text-dim md:gap-5 md:text-[17px]">
           {children}
         </div>
       </div>

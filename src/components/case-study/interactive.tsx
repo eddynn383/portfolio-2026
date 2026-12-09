@@ -18,14 +18,14 @@ export function openChapter(id: string) {
 
 export function Chapter({
   id,
-  eyebrow,
   title,
+  description,
   defaultOpen = false,
   children,
 }: {
   id: string
-  eyebrow: string
   title: string
+  description: string
   defaultOpen?: boolean
   children: React.ReactNode
 }) {
@@ -64,19 +64,15 @@ export function Chapter({
             setMoving(true)
             setOpen((o) => !o)
           }}
-          className="group flex w-full items-center gap-5 py-7 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring md:gap-16 md:py-10"
+          className="group flex w-full items-center gap-5 py-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring md:py-7"
         >
-          <span className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-baseline md:gap-16">
-            <span className="text-[12px] font-medium tracking-[0.1em] text-dim uppercase md:w-[220px] md:shrink-0 lg:w-[300px]">
-              {eyebrow}
-            </span>
-            <span className="text-[28px] leading-[1.2] font-medium tracking-[-0.025em] text-balance text-fg md:text-[36px]">
-              {title}
-            </span>
+          <span className="flex min-w-0 flex-1 flex-col gap-1">
+            <span className="text-[20px] leading-[1.3] font-medium tracking-[-0.01em] text-fg md:text-[22px]">{title}</span>
+            <span className="text-[14px] leading-[1.5] text-dim md:text-[15px]">{description}</span>
           </span>
           <span
             aria-hidden
-            className="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-fg transition-colors duration-300 group-hover:border-white/30 group-hover:bg-white/6"
+            className="relative flex size-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-fg transition-colors duration-300 group-hover:border-white/30 group-hover:bg-white/6"
           >
             <Plus
               className={cn(
@@ -105,7 +101,7 @@ export function Chapter({
         )}
       >
         <div className={cn("min-h-0", (!open || moving) && "overflow-hidden")}>
-          <div className="flex flex-col gap-14 pt-2 pb-16 md:gap-20 md:pb-24">{children}</div>
+          <div className="flex flex-col gap-12 pt-4 pb-14 md:gap-20 md:pt-6 md:pb-20">{children}</div>
         </div>
       </div>
     </section>

@@ -88,8 +88,8 @@ const logo: ChapterDef = {
                     ))}
                   </div>
                 </div>
-                <figcaption className="text-right text-[12px] whitespace-pre text-dim md:text-[13px]">
-                  {n}.1   On light · symbol at 96 / 48 / 24 px.
+                <figcaption className="text-right text-[12px] text-dim md:text-[13px]">
+                  On light · symbol at 96 / 48 / 24 px.
                 </figcaption>
               </figure>
             </Reveal>

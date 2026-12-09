@@ -134,7 +134,7 @@ export const designSystems: Record<string, DesignSystem> = {
       source: "Sampled from invitello.vercel.app.",
     },
     type: {
-      title: "A grotesk for the tool, a serif for the day.",
+      title: "Sans for the tool, serif for the day.",
       text: [
         "The interface uses one tight sans; the invitations themselves get classic serifs like Cormorant.",
         "Small mono capitals label sections and editor panels.",

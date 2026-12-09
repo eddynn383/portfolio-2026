@@ -101,7 +101,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { src: "/projects/invitello-catalog.jpg", alt: "Invitello catalogue with 22 wedding and christening templates", n: "0.2", caption: "Catalogue — 22 templates, filtered by event and style.", tag: "Live" },
     ],
     brief: {
-      title: "Who it’s for, and what it has to do.",
+      title: "Audience and goals.",
       audience: [
         "Couples planning a wedding who want an invitation that feels like theirs",
         "Parents organising a christening",
@@ -175,7 +175,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { src: "/projects/elmido-home.jpg", width: 2880, height: 1360, alt: "Elmido landing page with course, certificate, streak and quiz cards", n: "0.1", caption: "Landing page — progress made visible.", tag: "Live" },
     ],
     brief: {
-      title: "Who it’s for, and what it has to do.",
+      title: "Audience and goals.",
       audience: [
         "Learners who want short, structured paths and visible progress",
         "Instructors who write and update courses with their team",
@@ -252,7 +252,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { src: "/projects/orar-login.jpg", width: 2880, height: 1800, alt: "Manager Orar sign-in screen", n: "0.1", caption: "Sign-in — role-based access from the first screen.", tag: "Live" },
     ],
     brief: {
-      title: "Who it’s for, and what it has to do.",
+      title: "Audience and goals.",
       audience: [
         "The secretariat, who builds and approves the timetable",
         "Teachers, who propose changes to their classes",

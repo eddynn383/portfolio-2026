@@ -42,12 +42,12 @@ function ShotFigure({ f, className }: { f: Shot; className?: string }) {
 /** A numbered chapter of either view; `body` gets its number for figure labels */
 export type ChapterDef = { id: string; label: string; title: string; body: (n: number) => ReactNode }
 
-/** Renders chapters as accordions — 01 — Label / Title / + — the first one open */
+/** Renders chapters as accordions — title, a short description, + / − — the first one open */
 function Chapters({ items }: { items: ChapterDef[] }) {
   return (
     <div className="border-b border-white/10">
       {items.map((c, i) => (
-        <Chapter key={c.id} id={c.id} eyebrow={`${String(i + 1).padStart(2, "0")} — ${c.label}`} title={c.title} defaultOpen={i === 0}>
+        <Chapter key={c.id} id={c.id} title={c.label} description={c.title} defaultOpen={i === 0}>
           {c.body(i + 1)}
         </Chapter>
       ))}
@@ -119,7 +119,7 @@ export function CaseStudyPage({
               <span className="w-fit rounded-full border border-white/15 px-2.5 py-1 text-[11px] font-medium text-fg">
                 {caseKindLabel[cs.kind]}
               </span>
-              <div className="flex max-w-[676px] flex-col gap-6 text-[18px] leading-[1.6] text-dim md:text-[20px]">
+              <div className="flex max-w-[676px] flex-col gap-5 text-[16px] leading-[1.65] text-dim md:text-[17px]">
                 {cs.highlight ? <p className="font-medium text-fg">{cs.highlight}</p> : null}
                 {cs.overview.map((t) => (
                   <p key={t}>{t}</p>

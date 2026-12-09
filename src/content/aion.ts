@@ -110,7 +110,7 @@ export const aionCase: CaseStudy = {
   overview: aion.overview.filter((t) => !t.startsWith("This case study focuses")),
   highlight: aion.highlight,
   brief: {
-    title: "Who it’s for, and what it stands for.",
+    title: "Audience and values.",
     audience: aion.audience,
     goalsTitle: "Values.",
     goals: aion.values,
