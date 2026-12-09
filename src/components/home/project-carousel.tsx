@@ -29,7 +29,7 @@ const side = (dir: -1 | 1) => ({
  * Phones / tablets: the featured projects as a fanned carousel (Swiper, creative
  * effect) — one full-width card in focus, smaller neighbours peeking out on
  * both sides, tilted like a hand of cards. Swipe, tap a side card, or use the
- * arrows / dots / arrow keys.
+ * arrows / arrow keys.
  */
 export function ProjectCarousel({ items }: { items: Project[] }) {
   const reduce = useReducedMotion()
@@ -83,42 +83,36 @@ export function ProjectCarousel({ items }: { items: Project[] }) {
         ))}
       </Swiper>
 
-      <div className="relative z-20 flex items-center justify-center gap-4 pt-2">
-        <button
-          type="button"
-          aria-label="Previous project"
-          onClick={() => swiper?.slidePrev()}
-          className="flex size-10 items-center justify-center rounded-full border border-white/12 bg-white/6 text-fg outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <ChevronLeft aria-hidden className="size-5" />
-        </button>
-        <div className="flex items-center gap-1.5">
-          {items.map((p, i) => (
-            <button
-              key={p.slug}
-              type="button"
-              aria-label={`Show ${p.title}`}
-              aria-current={i === active}
-              onClick={() => swiper?.slideToLoop(i)}
-              className="flex h-6 items-center outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <span
-                className={cn(
-                  "block h-1.5 rounded-full transition-[width,background-color] duration-300",
-                  i === active ? "w-5 bg-fg" : "w-1.5 bg-white/25"
-                )}
-              />
-            </button>
-          ))}
+      {/* Controls: one glass pill, like the main nav and the Work filters */}
+      <div className="relative z-20 flex justify-center pt-4">
+        <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/6 p-1.5">
+          <button
+            type="button"
+            aria-label="Previous project"
+            onClick={() => swiper?.slidePrev()}
+            className="flex size-9 items-center justify-center rounded-full text-dim transition-colors outline-none hover:bg-white/12 hover:text-fg focus-visible:ring-2 focus-visible:ring-ring active:bg-white/12 active:text-fg"
+          >
+            <ChevronLeft aria-hidden className="size-[18px]" />
+          </button>
+          {/* Swiper's a11y module already announces the slide change */}
+          <p
+            className="flex min-w-[76px] items-baseline justify-center gap-1 px-2 text-[13px] font-medium tracking-[0.08em] tabular-nums"
+          >
+            <span className="sr-only">Project </span>
+            <span className="text-fg">{String(active + 1).padStart(2, "0")}</span>
+            <span aria-hidden className="text-dim">/</span>
+            <span className="sr-only"> of </span>
+            <span className="text-dim">{String(items.length).padStart(2, "0")}</span>
+          </p>
+          <button
+            type="button"
+            aria-label="Next project"
+            onClick={() => swiper?.slideNext()}
+            className="flex size-9 items-center justify-center rounded-full text-dim transition-colors outline-none hover:bg-white/12 hover:text-fg focus-visible:ring-2 focus-visible:ring-ring active:bg-white/12 active:text-fg"
+          >
+            <ChevronRight aria-hidden className="size-[18px]" />
+          </button>
         </div>
-        <button
-          type="button"
-          aria-label="Next project"
-          onClick={() => swiper?.slideNext()}
-          className="flex size-10 items-center justify-center rounded-full border border-white/12 bg-white/6 text-fg outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <ChevronRight aria-hidden className="size-5" />
-        </button>
       </div>
     </div>
   )
