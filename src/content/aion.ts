@@ -1,3 +1,5 @@
+import type { CaseStudy } from "@/content/case-studies"
+
 /* Aion case study content — Figma "Story — Project Details" (36:175) */
 
 export const aion = {
@@ -97,17 +99,36 @@ export const aion = {
   next: { title: "Invitello", href: "/work/invitello" },
 }
 
-export const aionToc = [
-  { id: "overview", label: "Overview" },
-  { id: "highlights", label: "Highlights" },
-  { id: "brief", label: "The brief" },
-  { id: "brand", label: "Brand system" },
-  { id: "logo", label: "Logo", sub: true },
-  { id: "colour", label: "Colour", sub: true },
-  { id: "typography", label: "Typography", sub: true },
-  { id: "components", label: "Components", sub: true },
-  { id: "accessibility", label: "Accessibility", sub: true },
-  { id: "voice", label: "Voice", sub: true },
-  { id: "structure", label: "Structure", sub: true },
-  { id: "outcome", label: "Outcome" },
+/** The product story of Aion, on the shared case-study template */
+export const aionCase: CaseStudy = {
+  slug: aion.slug,
+  title: aion.title,
+  kind: "product",
+  subtitle: aion.subtitle,
+  accent: "#3B82F6",
+  meta: aion.meta,
+  overview: aion.overview.filter((t) => !t.startsWith("This case study focuses")),
+  highlight: aion.highlight,
+  brief: {
+    title: "Who it’s for, and what it stands for.",
+    audience: aion.audience,
+    goalsTitle: "Values.",
+    goals: aion.values,
+  },
+  figures: aion.figures.map((f) => ({ ...f, alt: "" })),
+  results: aion.results,
+  reflection: aion.reflection,
+  next: aion.next,
+}
+
+/** "On this page" for the Design system view */
+export const aionDesignToc = [
+  { id: "personality", label: "Personality" },
+  { id: "logo", label: "Logo" },
+  { id: "colour", label: "Colour" },
+  { id: "typography", label: "Typography" },
+  { id: "components", label: "Components" },
+  { id: "accessibility", label: "Accessibility" },
+  { id: "voice", label: "Voice" },
+  { id: "structure", label: "Structure" },
 ]

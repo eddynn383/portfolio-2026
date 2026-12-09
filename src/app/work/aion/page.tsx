@@ -1,20 +1,10 @@
-import { ArrowRight } from "lucide-react"
 import type { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
-import { CaseCover, WorkCrumb } from "@/components/case-study/hero-bits"
-import {
-  ModeChips,
-  PersonalitySliders,
-  SectionNav,
-  Swatch,
-} from "@/components/case-study/interactive"
-import { ChapterHead, Figure, SplitRow, SubHead } from "@/components/case-study/blocks"
-import { headingSizes } from "@/components/site/primitives"
-import { AnimatedTitle } from "@/components/site/animated-title"
-import { PageHero } from "@/components/site/page-hero"
+import { CaseStudyPage } from "@/components/case-study/case-study"
+import { ModeChips, PersonalitySliders, Swatch } from "@/components/case-study/interactive"
+import { ChapterHead, Figure, SubHead } from "@/components/case-study/blocks"
 import { Reveal } from "@/components/site/reveal"
-import { aion, aionToc } from "@/content/aion"
+import { aion, aionCase, aionDesignToc } from "@/content/aion"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = {
@@ -24,124 +14,31 @@ export const metadata: Metadata = {
 }
 
 export default function AionPage() {
-  return <AionCaseStudy />
-}
-
-/* ───────────────────────── building blocks ───────────────────────── */
-
-function LogoPlaceholder({ label = "Add product screenshot / video loop" }) {
   return (
-    <div className="flex h-[240px] flex-col items-center justify-center gap-10 md:h-[420px] lg:h-[560px]">
-      <Image src="/figma/aion-logo-dark.svg" alt="" width={148} height={56} unoptimized />
-      <p className="text-[13px] font-medium text-dim md:text-[14px]">{label}</p>
-    </div>
+    <CaseStudyPage
+      cs={aionCase}
+      cover={<Image src="/figma/aion-logo.svg" alt="Aion logo" width={254} height={96} unoptimized className="h-auto w-[44%]" />}
+      design={{ content: <AionDesignSystem />, toc: aionDesignToc }}
+    />
   )
 }
 
-/* ───────────────────────── page ───────────────────────── */
+/* ───────────────────────── design system view ───────────────────────── */
 
-function AionCaseStudy() {
+function AionDesignSystem() {
   return (
-    <div className="relative mx-auto flex max-w-[1440px] gap-14 px-5 md:px-10 xl:pl-[120px]">
-      <article className="min-w-0 flex-1 xl:max-w-[1040px]">
-        {/* Hero */}
-        <PageHero
-          className="min-h-0 px-0 md:min-h-[calc(100svh-var(--nav-h))] md:px-0"
-          top={<WorkCrumb slug="aion" />}
-          visual={
-            <CaseCover slug="aion" label="Aion — brand & design system">
-              <Image src="/figma/aion-logo.svg" alt="Aion logo" width={254} height={96} unoptimized className="h-auto w-[44%]" />
-            </CaseCover>
-          }
-          scrollCueClassName="hidden md:flex"
-          title={
-            <AnimatedTitle text={aion.title} className={headingSizes.hero} />
-          }
-          scrollTo="overview"
-          scrollLabel="Scroll to read the story"
-        />
+    <section id="design" className="screen scroll-mt-28 gap-14 py-16 md:gap-24 md:py-24">
+      <ChapterHead eyebrow="Brand & design system" title="A system, not just screens." />
 
-        {/* Overview */}
-        <section id="overview" className="screen scroll-mt-28 py-16 md:py-24">
-          <Reveal>
-            <div className="flex flex-col-reverse gap-12 md:flex-row md:gap-16">
-              <dl className="grid grid-cols-1 gap-7 sm:grid-cols-2 md:flex md:w-[220px] md:shrink-0 md:flex-col md:gap-8 lg:w-[300px]">
-                {aion.meta.map((m) => (
-                  <div key={m.label} className="flex flex-col gap-2 text-[15px]">
-                    <dt className="font-medium text-fg">{m.label}</dt>
-                    <dd className="leading-[1.6] text-dim">{m.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="flex min-w-0 flex-1 flex-col gap-[22px]">
-                <p className="text-[15px] font-medium text-fg">Overview</p>
-                <div className="flex max-w-[676px] flex-col gap-6 text-[18px] leading-[1.6] text-dim md:text-[20px]">
-                  {aion.overview.map((t) => (
-                    <p key={t}>{t}</p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </section>
-
-        {/* Highlights */}
-        <section id="highlights" className="screen scroll-mt-28 gap-10 py-16 md:py-24">
-          <Reveal>
-            <div className="panel flex flex-col items-center gap-[22px] rounded-[24px] px-6 py-12 text-center md:rounded-[32px] md:px-20 md:py-[72px]">
-              <Image
-                src="/figma/highlights-icon.svg"
-                alt=""
-                width={63}
-                height={63}
-                unoptimized
-                className="-m-[11.5px]"
-              />
-              <p className="text-[12px] font-medium tracking-[0.1em] text-dim uppercase">
-                Highlights
-              </p>
-              <p className="max-w-[760px] text-[22px] leading-[1.4] font-medium tracking-[-0.01em] text-balance text-fg md:text-[30px]">
-                {aion.highlight}
-              </p>
-            </div>
-          </Reveal>
-          {aion.figures.map((f) => (
-            <Figure key={f.n} n={f.n} caption={f.caption} tag={f.tag}>
-              <LogoPlaceholder />
+      {/* Personality */}
+      <div className="flex flex-col gap-10 md:gap-16">
+        <SubHead id="personality" title="Personality.">
+          <p>Where the brand sits between the extremes — the reference for every visual and verbal choice.</p>
+        </SubHead>
+            <Figure n="1.0" caption="Brand personality." tag="Chart" className="p-6 md:p-16">
+              <PersonalitySliders rows={aion.personality} />
             </Figure>
-          ))}
-        </section>
-
-        {/* The brief */}
-        <section id="brief" className="screen scroll-mt-28 gap-14 py-16 md:gap-24 md:py-24">
-          <ChapterHead eyebrow="The brief" title="Who it’s for, and what it stands for." />
-          <SplitRow title="Audience.">
-            <ol className="flex flex-col gap-4 md:gap-[22px]">
-              {aion.audience.map((a, i) => (
-                <li key={a}>
-                  <span className="text-fg">{String(i + 1).padStart(2, "0")} — </span>
-                  {a}
-                </li>
-              ))}
-            </ol>
-          </SplitRow>
-          <SplitRow title="Values.">
-            <ul className="flex flex-col gap-4 md:gap-[22px]">
-              {aion.values.map((v) => (
-                <li key={v.title}>
-                  <span className="font-medium text-fg">{v.title}</span>  {v.text}
-                </li>
-              ))}
-            </ul>
-          </SplitRow>
-          <Figure n="1.0" caption="Brand personality." tag="Chart" className="p-6 md:p-16">
-            <PersonalitySliders rows={aion.personality} />
-          </Figure>
-        </section>
-
-        {/* Brand & design system */}
-        <section id="brand" className="screen scroll-mt-28 gap-14 py-16 md:gap-24 md:py-24">
-          <ChapterHead eyebrow="Brand & design system" title="A system, not just screens." />
+      </div>
 
           {/* Logo */}
           <div className="flex flex-col gap-10 md:gap-16">
@@ -408,45 +305,6 @@ function AionCaseStudy() {
               </div>
             </Figure>
           </div>
-        </section>
-
-        {/* Outcome */}
-        <section id="outcome" className="screen scroll-mt-28 gap-14 py-16 md:gap-24 md:py-24">
-          <ChapterHead eyebrow="Outcome" title="What it changed." />
-          <SplitRow title="Results.">
-            {aion.results.map((r, i) => (
-              <p key={i}>
-                <span className="font-medium text-fg">{r.metric}</span> {r.text}
-              </p>
-            ))}
-          </SplitRow>
-          <SplitRow title="Reflection.">
-            <p>{aion.reflection}</p>
-          </SplitRow>
-        </section>
-
-        {/* Next */}
-        <section className="screen items-center gap-4 py-16 text-center md:py-24">
-          <p className="text-[12px] font-medium tracking-[0.1em] text-dim uppercase">
-            Next case study
-          </p>
-          <Link
-            href={aion.next.href}
-            className="group text-[clamp(56px,6.7vw,96px)] leading-[1.2] font-medium tracking-[-0.04em] text-fg glow transition-[text-shadow] hover:[text-shadow:0_0_50px_rgba(255,255,255,0.5)]"
-          >
-            {aion.next.title}{" "}
-            <span className="inline-block transition-transform duration-300 group-hover:translate-x-3">
-              <ArrowRight aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" />
-            </span>
-          </Link>
-        </section>
-      </article>
-
-      <aside className="hidden w-[184px] shrink-0 xl:block">
-        <div className="sticky top-6 mt-6">
-          <SectionNav items={aionToc} />
-        </div>
-      </aside>
-    </div>
+    </section>
   )
 }

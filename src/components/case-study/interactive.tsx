@@ -1,7 +1,10 @@
 "use client"
 
+import { ChevronsLeftRight } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
-import { useEffect, useState } from "react"
+import Image from "next/image"
+import type React from "react"
+import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 
 /* ── "On this page" — sticky, highlights the section in view ── */
@@ -195,5 +198,181 @@ export function Swatch({
         </span>
       </span>
     </button>
+  )
+}
+
+/* ── Case study page shell: "Case study / Design system" switch + "On this page" ── */
+type TocItem = { id: string; label: string; sub?: boolean }
+
+export function CaseStudyShell({
+  hero,
+  story,
+  design,
+  storyToc,
+  designToc = [],
+  after,
+  accent,
+}: {
+  hero: React.ReactNode
+  story: React.ReactNode
+  design?: React.ReactNode
+  storyToc: TocItem[]
+  designToc?: TocItem[]
+  after: React.ReactNode
+  accent?: string
+}) {
+  const [view, setView] = useState<"story" | "design">("story")
+  const panels = useRef<HTMLDivElement>(null)
+
+  // Deep links (#design, #colour…) open the Design system view
+  useEffect(() => {
+    if (!design) return
+    const sync = () => {
+      const id = window.location.hash.slice(1)
+      if (id === "design" || designToc.some((t) => t.id === id)) setView("design")
+      else if (storyToc.some((t) => t.id === id)) setView("story")
+    }
+    sync()
+    window.addEventListener("hashchange", sync)
+    return () => window.removeEventListener("hashchange", sync)
+  }, [design, designToc, storyToc])
+
+  const choose = (v: "story" | "design") => {
+    if (v === view) return
+    setView(v)
+    // Already reading below the switch? Start the other view from its top.
+    const el = panels.current
+    if (el && el.getBoundingClientRect().top < 0) {
+      window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - 72 })
+    }
+  }
+
+  return (
+    <div
+      className="relative mx-auto flex max-w-[1440px] gap-14 px-5 md:px-10 xl:pl-[120px]"
+      style={accent ? ({ "--accent": accent } as React.CSSProperties) : undefined}
+    >
+      <article className="min-w-0 flex-1 xl:max-w-[1040px]">
+        {hero}
+        {design ? (
+          <div className="sticky top-3 z-30 flex pt-2 pb-2 md:top-5">
+            <div
+              role="tablist"
+              aria-label="View"
+              className="flex gap-1 rounded-full border border-white/12 bg-[#141414] p-1 shadow-[0_12px_40px_rgba(0,0,0,0.5)]"
+            >
+              {(
+                [
+                  ["story", "Case study"],
+                  ["design", "Design system"],
+                ] as const
+              ).map(([v, label]) => (
+                <button
+                  key={v}
+                  type="button"
+                  role="tab"
+                  id={`view-${v}`}
+                  aria-selected={view === v}
+                  aria-controls={`panel-${v}`}
+                  onClick={() => choose(v)}
+                  className={cn(
+                    "relative isolate rounded-full px-4 py-2 text-[13px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-5 md:text-[14px]",
+                    view === v ? "text-[#0a0a0a]" : "text-dim hover:text-fg"
+                  )}
+                >
+                  {view === v ? (
+                    <motion.span
+                      layoutId="case-view"
+                      className="absolute inset-0 -z-10 rounded-full bg-fg"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  ) : null}
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+        <div ref={panels}>
+          <div
+            id="panel-story"
+            role={design ? "tabpanel" : undefined}
+            aria-labelledby={design ? "view-story" : undefined}
+            hidden={view !== "story"}
+          >
+            {story}
+          </div>
+          {design ? (
+            <div id="panel-design" role="tabpanel" aria-labelledby="view-design" hidden={view !== "design"}>
+              {design}
+            </div>
+          ) : null}
+        </div>
+        {after}
+      </article>
+
+      <aside className="hidden w-[184px] shrink-0 xl:block">
+        <div className="sticky top-6 mt-6">
+          <SectionNav key={view} items={view === "design" ? designToc : storyToc} />
+        </div>
+      </aside>
+    </div>
+  )
+}
+
+/* ── Before / after — drag (or use the arrow keys) to compare ── */
+export function BeforeAfter({
+  before,
+  after,
+}: {
+  before: { src: string; width?: number; height?: number; alt: string }
+  after: { src: string; width?: number; height?: number; alt: string }
+}) {
+  const [pos, setPos] = useState(50)
+  return (
+    <div className="relative select-none">
+      <Image
+        src={after.src}
+        alt={after.alt}
+        width={after.width ?? 2880}
+        height={after.height ?? 1560}
+        sizes="(min-width: 1280px) 1040px, 100vw"
+        className="h-auto w-full"
+      />
+      <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
+        <Image
+          src={before.src}
+          alt={before.alt}
+          width={before.width ?? 2880}
+          height={before.height ?? 1560}
+          sizes="(min-width: 1280px) 1040px, 100vw"
+          className="h-full w-full object-cover"
+        />
+      </div>
+      <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-fg">
+        Before
+      </span>
+      <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-fg">
+        After
+      </span>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-fg shadow-[0_0_10px_rgba(255,255,255,0.8)]"
+        style={{ left: `${pos}%` }}
+      >
+        <span className="absolute top-1/2 left-1/2 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-fg text-[#0a0a0a]">
+          <ChevronsLeftRight className="size-4" />
+        </span>
+      </span>
+      <input
+        type="range"
+        min={0}
+        max={100}
+        value={pos}
+        onChange={(e) => setPos(Number(e.target.value))}
+        aria-label="Compare before and after"
+        className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+      />
+    </div>
   )
 }
