@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 }
 
 const intro =
-  "Formal studies, certifications and the courses that keep me curious — nine years of work experience built on top of them."
+  "Formal studies, certifications and the courses that keep me curious. Nine years of work experience are built on top of them."
 
 export default function EducationPage() {
   return (
@@ -48,7 +48,7 @@ export default function EducationPage() {
 
       {/* 01 Studies */}
       <Section id="studies" className="screen scroll-mt-4 flex flex-col gap-8 pt-10 pb-20 md:gap-12 md:py-20">
-        <Eyebrow>01 — Studies</Eyebrow>
+        <Eyebrow>01 / Studies</Eyebrow>
         <DisplayHeading size="lg" serif="started.">
           Where it all
         </DisplayHeading>
@@ -80,7 +80,7 @@ export default function EducationPage() {
 
       {/* 02 Certifications */}
       <Section className="screen flex flex-col gap-8 pt-10 pb-20 md:gap-12 md:py-20">
-        <Eyebrow>02 — Certifications</Eyebrow>
+        <Eyebrow>02 / Certifications</Eyebrow>
         <DisplayHeading size="lg" serif="practice.">
           Proof of
         </DisplayHeading>
@@ -120,7 +120,7 @@ export default function EducationPage() {
         <div className="grid gap-4 md:gap-6 lg:grid-cols-2">
         <Reveal className="h-full">
           <GlassCard className="flex h-full flex-col gap-6 rounded-[24px] p-6 md:rounded-[28px] md:p-10">
-            <Eyebrow>03 — Currently learning</Eyebrow>
+            <Eyebrow>03 / Currently learning</Eyebrow>
             <DisplayHeading as="h3" size="sm" serif="right now.">
               On my desk
             </DisplayHeading>

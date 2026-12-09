@@ -332,7 +332,7 @@ export function Swatch({
       <span className="flex flex-col gap-1.5">
         <span className="text-[16px] font-medium text-fg">{name}</span>
         <span className="text-[13px] text-dim">
-          {hex} — {role}
+          {hex} · {role}
         </span>
       </span>
     </button>

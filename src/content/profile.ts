@@ -22,8 +22,8 @@ export const profile = {
     { label: "Open to", value: "Freelance projects" },
   ],
   bio: {
-    lead: "I'm Eduard — a UX designer who never stopped coding. I spent my first years building front-ends; then I moved closer to the people using them: research, interaction design and, lately, accessible design systems.",
-    body: "Today I work on a component library with a small design team. My job is to make sure what we design is exactly what gets shipped — for everyone.",
+    lead: "I'm Eduard, a UX designer who never stopped coding. I spent my first years building front-ends, then moved closer to the people using them: research, interaction design and, lately, accessible design systems.",
+    body: "Today I work on a component library with a small design team. My job is to make sure what we design is exactly what gets shipped, and that it works for everyone.",
   },
   roles: [
     {

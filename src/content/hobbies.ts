@@ -9,27 +9,27 @@ export const sideProjects = [
 export const hobbies = [
   {
     title: "Martial arts",
-    text: "Aiki Jujutsu (brown belt) and Iai do — discipline, precision and repeating the basics until they become second nature.",
+    text: "Aiki Jujutsu (brown belt) and Iai do. Discipline, precision and repeating the basics until they become second nature.",
     tint: ["rgb(61,46,36)", "rgb(20,15,12)"] as const,
   },
   {
     title: "Photography",
-    text: "Framing, light and patience — the same eye I use when I lay out an interface.",
+    text: "Framing, light and patience: the same eye I use when I lay out an interface.",
     tint: ["rgb(43,43,43)", "rgb(18,18,18)"] as const,
   },
   {
     title: "Manga",
-    text: "Long stories told in panels — a quiet masterclass in pacing, hierarchy and visual storytelling.",
+    text: "Long stories told in panels, and a lesson in pacing, hierarchy and visual storytelling.",
     tint: ["rgb(46,47,69)", "rgb(17,18,24)"] as const,
   },
   {
     title: "Music",
-    text: "Always on while I work — the right album sets the rhythm of a design session.",
+    text: "Always on while I work. The right album sets the rhythm of a design session.",
     tint: ["rgb(36,54,61)", "rgb(13,20,22)"] as const,
   },
   {
     title: "Policy",
-    text: "Following environmental and digitalisation policy — how public decisions shape the environment and our digital everyday life.",
+    text: "Following environmental and digitalisation policy, and how public decisions shape the environment and our digital everyday life.",
     tint: ["rgb(54,44,61)", "rgb(18,14,22)"] as const,
   },
 ]
@@ -43,7 +43,7 @@ export const rightNow = [
 
 export const offScreen = [
   { title: "Game design", text: "Designing my own strategy game, one system at a time." },
-  { title: "Side projects", text: "Small tools in Python & React — calculators, quiz generators, experiments." },
-  { title: "Martial arts", text: "Aiki Jujutsu (brown belt) and Iai do — discipline and precision." },
+  { title: "Side projects", text: "Small tools in Python and React: calculators, quiz generators, experiments." },
+  { title: "Martial arts", text: "Aiki Jujutsu (brown belt) and Iai do, for discipline and precision." },
   { title: "Manga, music & photos", text: "Stories in panels, an album on repeat and a camera for the light." },
 ]

@@ -30,7 +30,7 @@ export const chapters = [
     id: "beginnings",
     number: "01",
     title: "Beginnings",
-    lead: "First steps in IT — learning by building.",
+    lead: "First steps in IT, learning by building.",
   },
   {
     id: "front-end",
@@ -42,7 +42,7 @@ export const chapters = [
     id: "ux-systems",
     number: "03",
     title: "UX & systems",
-    lead: "Moving closer to the people — research, accessibility, systems.",
+    lead: "Moving closer to the people: research, accessibility, systems.",
   },
   {
     id: "now",
@@ -57,8 +57,8 @@ export const projects: Project[] = [
     slug: "first-website",
     number: "01",
     title: "[First website]",
-    description: "Placeholder — your very first web project.",
-    summary: "Placeholder — one of the projects from your early years.",
+    description: "Placeholder: your very first web project.",
+    summary: "Placeholder: one of the projects from your early years.",
     kicker: "Where it started",
     tags: ["HTML", "CSS", "JavaScript"],
     tagLine: "HTML · CSS",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     slug: "early-js-project",
     number: "02",
     title: "[Early JS project]",
-    description: "Placeholder — when things started to move.",
+    description: "Placeholder: when things started to move.",
     tags: ["JavaScript"],
     tagLine: "JavaScript",
     categories: ["fe"],
@@ -81,7 +81,7 @@ export const projects: Project[] = [
   {
     slug: "corning-investor-relations",
     number: "03",
-    title: "Corning — Investor Relations",
+    title: "Corning Investor Relations",
     description:
       "Investor relations website for Corning, built front-end on the company's in-house CMS.",
     summary:
@@ -126,9 +126,9 @@ export const projects: Project[] = [
     number: "06",
     title: "Accessible Component Library",
     description:
-      "Components, tokens and docs — accessible by default, in Storybook.",
+      "Components, tokens and docs, accessible by default and documented in Storybook.",
     summary:
-      "Components, tokens and docs for a design system — accessible by default and documented in Storybook.",
+      "Components, tokens and docs for a design system, accessible by default and documented in Storybook.",
     kicker: "Work · Design system",
     tags: ["Design systems", "WCAG 2.2", "Storybook"],
     tagLine: "Design systems · Storybook",
@@ -137,25 +137,10 @@ export const projects: Project[] = [
     tint: ["rgb(46,47,69)", "rgb(17,18,24)"],
     featured: {},
   },
-  {
-    slug: "ai-quiz-generator",
-    number: "07",
-    title: "AI Quiz Generator",
-    description:
-      "Turns exam PDFs into interactive quizzes with the Anthropic API.",
-    summary:
-      "Turns any exam PDF into an interactive quiz, powered by the Anthropic API.",
-    kicker: "Side project · AI",
-    tags: ["Prototyping", "Python", "AI"],
-    tagLine: "Prototyping · Python · AI",
-    categories: ["side"],
-    chapter: "ux-systems",
-    tint: ["rgb(61,46,36)", "rgb(20,15,12)"],
-    featured: {},
-  },
+
   {
     slug: "life-balance",
-    number: "08",
+    number: "07",
     title: "Life Balance",
     description:
       "Budgets and pantry inventory in one calm Next.js app on Vercel.",
@@ -171,12 +156,12 @@ export const projects: Project[] = [
   },
   {
     slug: "orar-universitate",
-    number: "09",
+    number: "08",
     title: "Orar Universitate",
     description:
       "A university timetable with roles and an approval workflow.",
     summary:
-      "A timetable manager for a university department — four roles, an approval workflow and PDF export. Designed and built end to end.",
+      "A timetable manager for a university department, with four roles, an approval workflow and PDF export. Designed and built end to end.",
     kicker: "Side project · Product",
     tags: ["Product design", "Next.js", "Prisma"],
     tagLine: "Product · Full-stack · 2025–2026",
@@ -186,15 +171,62 @@ export const projects: Project[] = [
     featured: {},
     caseStudy: true,
     image: "/projects/orar-login.jpg",
+  },  {
+    slug: "theme-editor",
+    number: "09",
+    title: "Theme Editor",
+    description: "Turns three colours into a complete light and dark theme for a component library.",
+    summary: "A tool that turns three colours into a full light and dark theme, with per-component overrides and a live preview.",
+    kicker: "Side project · Design tooling",
+    tags: ["Design systems", "Next.js", "Tokens"],
+    tagLine: "Design tooling · 2026",
+    categories: ["side", "ux", "fe"],
+    chapter: "now",
+    tint: ["rgb(67,56,202)", "rgb(14,14,24)"],
+    caseStudy: true,
+    image: "/projects/themeeditor-button.jpg",
   },
   {
-    slug: "elmido",
+    slug: "testmaker",
     number: "10",
+    title: "TestMaker",
+    description: "Turns exam PDFs into timed, interactive tests with AI.",
+    summary: "Upload an exam PDF and an AI model turns it into a timed test with instant feedback and LaTeX formulas.",
+    kicker: "Side project · AI",
+    tags: ["Product design", "Next.js", "AI"],
+    tagLine: "Product · AI · 2026",
+    categories: ["side", "ux", "fe"],
+    chapter: "now",
+    tint: ["rgb(79,70,229)", "rgb(16,18,28)"],
+    featured: {},
+    caseStudy: true,
+    image: "/projects/testmaker-1.jpg",
+  },
+  {
+    slug: "aiki-lingo",
+    number: "11",
+    title: "Aiki-Lingo",
+    description: "Learn the Japanese terms of Aiki jujutsu in short daily lessons.",
+    summary: "Short daily lessons for the Japanese terminology of Aiki jujutsu, with spaced repetition, streaks and a leaderboard.",
+    kicker: "Side project · Product",
+    tags: ["Product design", "Next.js", "Gamification"],
+    tagLine: "Product · Full-stack · 2026",
+    categories: ["side", "ux", "fe"],
+    chapter: "now",
+    tint: ["rgb(150,48,36)", "rgb(24,14,12)"],
+    featured: {},
+    caseStudy: true,
+    image: "/projects/aiki-1.jpg",
+  },
+
+  {
+    slug: "elmido",
+    number: "12",
     title: "Elmido",
     description:
       "A multi-tenant learning platform with live collaboration and gamification.",
     summary:
-      "A white-label learning platform — courses, quizzes, certificates and gamification, with instructors editing lessons together in real time.",
+      "A white-label learning platform for courses, quizzes, certificates and gamification, where instructors edit lessons together in real time.",
     kicker: "Side project · Product",
     tags: ["Product design", "Next.js", "Real-time"],
     tagLine: "Product · Full-stack · 2026",
@@ -207,12 +239,12 @@ export const projects: Project[] = [
   },
   {
     slug: "invitello",
-    number: "11",
+    number: "13",
     title: "Invitello",
     description:
       "Digital wedding and christening invitations with a full visual editor.",
     summary:
-      "Digital invitations you can edit completely — a template marketplace, a visual editor, RSVPs and seating plans. Live and in active development.",
+      "Digital invitations you can edit completely, with a template marketplace, a visual editor, RSVPs and seating plans. Live and in active development.",
     kicker: "Product · Live",
     tags: ["Product design", "Next.js", "Stripe"],
     tagLine: "Product · Full-stack · Live",
@@ -222,15 +254,47 @@ export const projects: Project[] = [
     featured: {},
     caseStudy: true,
     image: "/projects/invitello-home.jpg",
+  },  {
+    slug: "inf-ucv",
+    number: "14",
+    title: "inf.ucv.ro",
+    description: "The Department of Computer Science website, with timetable, exams and admin.",
+    summary: "A redesign of the Computer Science department site in Craiova: public pages, a live timetable with conflict checks, exams and a full admin area.",
+    kicker: "Product · University website",
+    tags: ["Product design", "Design system", "Next.js"],
+    tagLine: "Product · Full-stack · 2026",
+    categories: ["ux", "fe"],
+    chapter: "now",
+    tint: ["rgb(11,51,102)", "rgb(8,14,24)"],
+    featured: {},
+    caseStudy: true,
+    image: "/projects/ucv-home.jpg",
   },
   {
+    slug: "mandatul",
+    number: "15",
+    title: "Mandatul",
+    description: "A political strategy game: govern Romania from 2025, with real numbers.",
+    summary: "A browser strategy game where you govern Romania from June 2025, starting from real economic data, until the 2028 elections.",
+    kicker: "Side project · Game design",
+    tags: ["Game design", "UI", "JavaScript"],
+    tagLine: "Game design · 2026",
+    categories: ["side", "ux"],
+    chapter: "now",
+    tint: ["rgb(60,48,18)", "rgb(11,20,32)"],
+    featured: {},
+    caseStudy: true,
+    image: "/projects/mandatul-map.jpg",
+  },
+
+  {
     slug: "aion",
-    number: "12",
+    number: "16",
     title: "Aion",
     description:
-      "A browser-based 3D editor for furniture — brand and design system.",
+      "A browser-based 3D editor for furniture. Brand and design system.",
     summary:
-      "A 3D editor for furniture — modelling, animation, textures and rendering in one place. The case study covers the brand and the design system behind it.",
+      "A 3D editor for furniture, with modelling, animation, textures and rendering in one place. The case study covers the brand and the design system behind it.",
     kicker: "Product & brand",
     tags: ["Product design", "Brand", "Design system"],
     tagLine: "Product & brand · 2026",
@@ -240,18 +304,7 @@ export const projects: Project[] = [
     featured: { node: "Now" },
     caseStudy: true,
   },
-  {
-    slug: "strategy-game",
-    number: "13",
-    title: "Strategy game",
-    description:
-      "Designing my own strategy game — systems, UI and all. In progress.",
-    tags: ["Game design"],
-    tagLine: "Game design · In progress",
-    categories: ["side"],
-    chapter: "now",
-    tint: ["rgb(42,42,42)", "rgb(18,18,18)"],
-  },
+
 ]
 
 /** Home timeline: latest first */
