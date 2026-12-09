@@ -81,7 +81,12 @@ function PathRow({ p }: { p: Project }) {
       </GlassCard>
 
       {/* mobile: project card */}
-      <GlassCard className="flex flex-col gap-3.5 rounded-[22px] p-[13px] pb-5 md:hidden">
+      {/* No backdrop-filter on phones: Android Chrome paints blurred layers inside
+          scrolling/animated lists as dark blocks over neighbouring cards */}
+      <GlassCard
+        tilt={false}
+        className="flex flex-col gap-3.5 rounded-[22px] !bg-[#151515] p-[13px] pb-5 ![backdrop-filter:none] ![-webkit-backdrop-filter:none] md:hidden"
+      >
         <Thumb p={p} className="h-[170px] w-full" />
         <div className="flex flex-col gap-2 px-2">
           <div className="flex items-center justify-between">
@@ -158,7 +163,7 @@ export function WorkPath({ title, lead }: { title?: ReactNode; lead: string }) {
       <div id="path" ref={ref} className="relative scroll-mt-4 px-5 md:px-10">
         {/* Filters stay in reach while travelling through the chapters */}
         <div className="sticky top-4 z-20 flex justify-center pt-6 md:justify-end">
-          <div className="max-w-full overflow-x-auto rounded-full border border-white/12 bg-[rgba(20,20,20,0.7)] p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-md">
+          <div className="isolate max-w-full overflow-x-auto rounded-full border border-white/12 bg-[rgba(20,20,20,0.94)] p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.5)] md:bg-[rgba(20,20,20,0.7)] md:backdrop-blur-md">
             <WorkFilter value={filter} onChange={setFilter} />
           </div>
         </div>
