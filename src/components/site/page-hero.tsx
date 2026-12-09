@@ -38,7 +38,8 @@ export function PageHero({
 }: {
   eyebrow?: string
   title: ReactNode
-  description: ReactNode
+  /** Optional: case studies leave it out */
+  description?: ReactNode
   /** Optional content under the description (a link, chips…) */
   extra?: ReactNode
   /** Optional row above the title (e.g. a back link) */
@@ -72,12 +73,14 @@ export function PageHero({
           </div>
         </div>
         {visual}
-        <Reveal delay={0.5} className={cn("flex justify-start md:justify-end", descriptionClassName)}>
-          <div className="flex max-w-[560px] flex-col gap-4 text-[15px] leading-[1.5] text-dim md:text-[18px]">
-            {description}
-            {extra}
-          </div>
-        </Reveal>
+        {description || extra ? (
+          <Reveal delay={0.5} className={cn("flex justify-start md:justify-end", descriptionClassName)}>
+            <div className="flex max-w-[560px] flex-col gap-4 text-[15px] leading-[1.5] text-dim md:text-[18px]">
+              {description}
+              {extra}
+            </div>
+          </Reveal>
+        ) : null}
       </div>
       <div className={cn("flex justify-center", scrollCueClassName)}>
         <ScrollCue href={`#${scrollTo}`} label={scrollLabel} />

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import type { CSSProperties } from "react"
@@ -33,28 +33,12 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
               height={cs.figures[0]?.height}
               alt={cs.figures[0]?.alt}
               label={cs.live?.label}
+              href={cs.live?.href}
             />
           }
           scrollCueClassName="hidden md:flex"
           title={
             <AnimatedTitle text={cs.title} className={headingSizes.hero} />
-          }
-          description={<p>{cs.subtitle}</p>}
-          extra={
-            cs.live ? (
-              <a
-                href={cs.live.href}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex w-fit items-center gap-2 rounded-full border border-white/14 bg-white/5 px-4 py-2 text-[14px] font-medium text-fg backdrop-blur-[6px] transition-colors hover:bg-white/10"
-              >
-                <span
-                  aria-hidden
-                  className="size-2 animate-[soft-pulse_2s_ease-in-out_infinite] rounded-full bg-[var(--accent)] shadow-[0_0_10px_var(--accent)]"
-                />
-                {cs.live.label} <ArrowUpRight aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" />
-              </a>
-            ) : null
           }
           scrollTo="overview"
           scrollLabel="Scroll to read the story"

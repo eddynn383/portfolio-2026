@@ -57,7 +57,6 @@ function AionCaseStudy() {
           title={
             <AnimatedTitle text={aion.title} className={headingSizes.hero} />
           }
-          description={<p>{aion.subtitle}</p>}
           scrollTo="overview"
           scrollLabel="Scroll to read the story"
         />
