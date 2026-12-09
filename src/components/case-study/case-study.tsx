@@ -92,17 +92,6 @@ export function CaseStudyPage({ cs }: { cs: CaseStudy }) {
             <Figure key={f.n} n={f.n} caption={f.caption} tag={f.tag}>
               {f.src ? (
                 <div className="group relative">
-                  {/* Browser chrome */}
-                  <div className="flex items-center gap-1.5 border-b border-white/8 px-4 py-3">
-                    <span className="size-2.5 rounded-full bg-white/15" />
-                    <span className="size-2.5 rounded-full bg-white/15" />
-                    <span className="size-2.5 rounded-full bg-white/15" />
-                    {cs.live ? (
-                      <span className="ml-3 truncate rounded-full bg-white/5 px-3 py-1 text-[11px] text-dim">
-                        {cs.live.label}
-                      </span>
-                    ) : null}
-                  </div>
                   <div className="overflow-hidden">
                     <Image
                       src={f.src}

@@ -53,26 +53,29 @@ export function CaseCover({
   const p = projects.find((x) => x.slug === slug)
   const body = (
     <>
-      <div className="flex items-center gap-1.5 border-b border-white/8 px-3 py-2.5 md:px-4 md:py-3">
-        <span className="size-2 rounded-full bg-white/15 md:size-2.5" />
-        <span className="size-2 rounded-full bg-white/15 md:size-2.5" />
-        <span className="size-2 rounded-full bg-white/15 md:size-2.5" />
-        {label ? (
-          <span className="ml-2 truncate rounded-full bg-white/5 px-2.5 py-0.5 text-[10px] text-dim md:text-[11px]">
-            {label}
-          </span>
-        ) : null}
-        {href ? (
-          <span className="ml-auto flex items-center gap-1.5 text-[11px] font-medium text-fg md:text-[12px]">
-            <span
-              aria-hidden
-              className="size-1.5 animate-[soft-pulse_2s_ease-in-out_infinite] rounded-full bg-[var(--accent,#fff)] shadow-[0_0_8px_var(--accent,#fff)]"
-            />
-            Visit
-            <ArrowUpRight aria-hidden className="size-3.5 transition-transform duration-300 group-hover/cover:translate-x-0.5 group-hover/cover:-translate-y-0.5" />
-          </span>
-        ) : null}
-      </div>
+      {/* Browser bar only when the cover opens the live site */}
+      {href ? (
+        <div className="flex items-center gap-1.5 border-b border-white/8 px-3 py-2.5 md:px-4 md:py-3">
+          <span className="size-2 rounded-full bg-white/15 md:size-2.5" />
+          <span className="size-2 rounded-full bg-white/15 md:size-2.5" />
+          <span className="size-2 rounded-full bg-white/15 md:size-2.5" />
+          {label ? (
+            <span className="ml-2 truncate rounded-full bg-white/5 px-2.5 py-0.5 text-[10px] text-dim md:text-[11px]">
+              {label}
+            </span>
+          ) : null}
+          {href ? (
+            <span className="ml-auto flex items-center gap-1.5 text-[11px] font-medium text-fg md:text-[12px]">
+              <span
+                aria-hidden
+                className="size-1.5 animate-[soft-pulse_2s_ease-in-out_infinite] rounded-full bg-[var(--accent,#fff)] shadow-[0_0_8px_var(--accent,#fff)]"
+              />
+              Visit
+              <ArrowUpRight aria-hidden className="size-3.5 transition-transform duration-300 group-hover/cover:translate-x-0.5 group-hover/cover:-translate-y-0.5" />
+            </span>
+          ) : null}
+        </div>
+      ) : null}
       {src ? (
         <Image
           src={src}
