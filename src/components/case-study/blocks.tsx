@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils"
 
 /* Shared building blocks for case-study pages (Figma "Story — Project Details") */
 
+/** A panel for a screenshot, chart or live sample. The caption isn't shown — it labels the figure for screen readers. */
 export function Figure({
   caption,
-  tag,
   children,
   className,
 }: {
@@ -19,23 +19,11 @@ export function Figure({
 }) {
   return (
     <Reveal>
-      <figure className="flex flex-col gap-3.5">
-        <div
-          className={cn(
-            "panel relative overflow-hidden rounded-[20px] md:rounded-[28px]",
-            className
-          )}
-        >
-          {children}
-        </div>
-        <figcaption className="flex items-center justify-end gap-3 pl-6 text-[12px] text-dim md:text-[13px]">
-          <span className="min-w-0 text-right">{caption}</span>
-          {tag ? (
-            <span className="rounded-[6px] bg-white/6 px-2 py-1 text-[10px] font-medium tracking-[0.08em] uppercase">
-              {tag}
-            </span>
-          ) : null}
-        </figcaption>
+      <figure
+        aria-label={caption}
+        className={cn("panel relative overflow-hidden rounded-[20px] md:rounded-[28px]", className)}
+      >
+        {children}
       </figure>
     </Reveal>
   )

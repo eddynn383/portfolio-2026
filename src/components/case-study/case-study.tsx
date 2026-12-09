@@ -20,18 +20,17 @@ function ShotFigure({ f, className }: { f: Shot; className?: string }) {
   return (
     <Figure n={f.n} caption={f.caption} tag={f.tag} className={className}>
       {f.src ? (
-        <div className="group overflow-hidden">
+        <div className="group relative aspect-video overflow-hidden">
           <Image
             src={f.src}
             alt={f.alt}
-            width={f.width ?? 2880}
-            height={f.height ?? 1560}
+            fill
             sizes="(min-width: 1280px) 1040px, 100vw"
-            className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.015]"
           />
         </div>
       ) : (
-        <div className="flex h-[240px] items-center justify-center text-[14px] text-dim md:h-[420px]">
+        <div className="flex aspect-video items-center justify-center text-[14px] text-dim">
           Add product screenshot / video loop
         </div>
       )}
