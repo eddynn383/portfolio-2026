@@ -31,6 +31,7 @@ export function designSystemChapters({ ds, components, afterPrinciples = [], end
         <>
           <SplitRow title="What guides it.">
             <List
+              check
               items={ds.principles.items.map((p) => ({
                 key: p.title,
                 content: (

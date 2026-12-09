@@ -159,6 +159,7 @@ export function CaseStudyPage({
           {cs.brief.goals?.length ? (
             <SplitRow title={cs.brief.goalsTitle ?? "Goals."}>
               <List
+                check
                 items={cs.brief.goals.map((g) => ({
                   key: g.title,
                   content: (
