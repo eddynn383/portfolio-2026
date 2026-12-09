@@ -54,7 +54,7 @@ export function Logo({
   return (
     <Link
       href={href}
-      aria-label="Eduard Nicolae Boboc — home"
+      aria-label="Eduard Nicolae Boboc, home"
       className="rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {mark}

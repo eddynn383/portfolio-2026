@@ -37,9 +37,9 @@ export const designSystems: Record<string, DesignSystem> = {
     principles: {
       title: "Calm, precise, for anyone.",
       items: [
-        { title: "Precision.", text: "Every millimetre counts — from dimension to cut list." },
-        { title: "Clarity.", text: "A calm, dark interface where the 3D object stays the star." },
-        { title: "Freedom.", text: "Five modes, one flow: from idea to render, no export." },
+        { title: "Precision.", text: "Every millimetre counts, from the first dimension to the cut list." },
+        { title: "Clarity.", text: "A calm, dark interface that keeps attention on the 3D object." },
+        { title: "Freedom.", text: "Five modes in one flow, from idea to render, with nothing to export in between." },
       ],
       personality: [
         { left: "Technical", right: "Friendly", value: 42.3 },
@@ -49,10 +49,10 @@ export const designSystems: Record<string, DesignSystem> = {
       ],
     },
     colour: {
-      title: "One blue does all the talking.",
+      title: "One blue for every action.",
       text: [
-        "A near-black canvas keeps the 3D object as the star. One blue carries selection, focus and primary actions.",
-        "The axis colours (red, green, blue) are reserved for X, Y and Z only.",
+        "A near-black canvas keeps the focus on the model. A single blue marks selection, focus and primary actions.",
+        "Red, green and blue are reserved for the X, Y and Z axes.",
       ],
       palette: [
         { name: "Ink", hex: "#0A0A0B", role: "Background" },
@@ -80,7 +80,7 @@ export const designSystems: Record<string, DesignSystem> = {
     type: {
       title: "Millimetres always line up.",
       text: [
-        "One family for headings and UI, Geist Mono for dimensions and values.",
+        "Inter for headings and the interface, Geist Mono for dimensions and values.",
         "A tight scale keeps panels dense but readable.",
       ],
       families: [
@@ -97,8 +97,8 @@ export const designSystems: Record<string, DesignSystem> = {
       sample: "Shape your dreams",
     },
     components: {
-      title: "Every state, designed.",
-      text: ["Every component exists in all its states — default, hover, focus, error, disabled — so engineering never has to guess."],
+      title: "Designed in every state.",
+      text: ["Each component is designed in every state: default, hover, focus, error and disabled. Developers never have to guess."],
     },
     contrast: [
       { pair: "Text on Ink", bg: "#0A0A0B", fg: "#EDEDED" },
@@ -112,16 +112,16 @@ export const designSystems: Record<string, DesignSystem> = {
     principles: {
       title: "The invitation is the star.",
       items: [
-        { title: "Quiet tool, loud invitation.", text: "A near-black editor so the couple’s colours, photos and typefaces are the only thing that shines." },
-        { title: "Change anything, break nothing.", text: "Every element can be restyled, but always from a small, curated set of fonts, colours and animations." },
-        { title: "Speak like a friend.", text: "Romanian, short and warm — “Începe gratuit”, not “Creează cont”." },
+        { title: "Quiet tool, loud invitation.", text: "The editor stays near-black, so the couple’s colours, photos and fonts stand out." },
+        { title: "Change anything, break nothing.", text: "Every element can be restyled, using a curated set of fonts, colours and animations." },
+        { title: "Speak like a friend.", text: "Short, warm Romanian copy: “Începe gratuit” instead of “Creează cont”." },
       ],
     },
     colour: {
       title: "Violet for actions, lime for news.",
       text: [
         "The product chrome stays dark and neutral. One violet carries every action, selection and paid feature.",
-        "A single lime is kept for “new” moments, so it never competes with the buttons.",
+        "Lime is used only for what is new, so it doesn’t compete with the buttons.",
       ],
       palette: [
         { name: "Night", hex: "#0C0B11", role: "Background" },
@@ -136,7 +136,7 @@ export const designSystems: Record<string, DesignSystem> = {
     type: {
       title: "Sans for the tool, serif for the day.",
       text: [
-        "The interface uses one tight sans; the invitations themselves get classic serifs like Cormorant.",
+        "The interface uses a single compact sans. The invitations use classic serifs such as Cormorant.",
         "Small mono capitals label sections and editor panels.",
       ],
       families: [
@@ -153,8 +153,8 @@ export const designSystems: Record<string, DesignSystem> = {
       sample: "Ana & Mihai",
     },
     components: {
-      title: "Few parts, every screen.",
-      text: ["Buttons, badges, the editor’s structure list and the colour picker — the same pieces in the landing page, the editor and the creator studio."],
+      title: "A few parts, used everywhere.",
+      text: ["Buttons, badges, the structure list and the colour picker are shared by the landing page, the editor and the creator studio."],
     },
     contrast: [
       { pair: "Text on Night", bg: "#0C0B11", fg: "#E5E5E7" },
@@ -168,15 +168,15 @@ export const designSystems: Record<string, DesignSystem> = {
     principles: {
       title: "Learning should feel like progress.",
       items: [
-        { title: "Show the next step.", text: "Every screen answers “what do I do now?” — a course to continue, a quiz to take, a streak to keep." },
-        { title: "Reward, don’t nag.", text: "XP, streaks and certificates appear as small, bright moments on a calm surface." },
-        { title: "Your school, your colours.", text: "Each tenant re-themes the platform; the structure and states stay the same." },
+        { title: "Show the next step.", text: "Every screen answers “what do I do now?” with a course to continue, a quiz to take or a streak to keep." },
+        { title: "Reward without nagging.", text: "XP, streaks and certificates appear as small, bright moments on a calm surface." },
+        { title: "Your school, your colours.", text: "Each tenant applies its own theme. The structure and states stay the same." },
       ],
     },
     colour: {
       title: "From deep violet to sky blue.",
       text: [
-        "The brand lives in one gradient — deep violet into sky blue — used on hero areas and key moments.",
+        "The brand is a single gradient from deep violet to sky blue, used on hero areas and key moments.",
         "Inside the app, surfaces are white and the violet is kept for numbers, links and progress. Teal marks success and rewards.",
       ],
       palette: [
@@ -203,7 +203,7 @@ export const designSystems: Record<string, DesignSystem> = {
     },
     components: {
       title: "Built for progress.",
-      text: ["Activity cards, status chips and buttons that work on the gradient and on white — re-coloured per school by the theming engine."],
+      text: ["Activity cards, status chips and buttons work on the gradient and on white. The theming engine recolours them for each school."],
     },
     contrast: [
       { pair: "White on Deep violet", bg: "#340083", fg: "#FFFFFF" },
@@ -219,14 +219,14 @@ export const designSystems: Record<string, DesignSystem> = {
       items: [
         { title: "The timetable comes first.", text: "Neutral greys everywhere else, so courses, rooms and conflicts are what you see." },
         { title: "Every role, the same language.", text: "Students, teachers and secretaries see different actions, built from the same components." },
-        { title: "Status is a colour.", text: "Approved, rejected, pending and info each have their own scale — never just a word." },
+        { title: "Status at a glance.", text: "Approved, rejected, pending and info each have their own colour scale next to the label." },
       ],
     },
     colour: {
       title: "Seven steps for every colour.",
       text: [
         "Every colour has a 100–700 scale: neutral greys for surfaces and text, one brand indigo, and four status colours.",
-        "Light and dark themes swap only the neutrals — brand and status scales stay the same.",
+        "Light and dark themes swap only the neutrals. Brand and status scales stay the same.",
       ],
       palette: [
         { name: "Background", hex: "#F5F6F8", role: "primary-background-200" },
@@ -254,7 +254,7 @@ export const designSystems: Record<string, DesignSystem> = {
     },
     type: {
       title: "Geist, top to bottom.",
-      text: ["Geist for the interface and Geist Mono for hours, rooms and codes — so a timetable column lines up."],
+      text: ["Geist for the interface and Geist Mono for hours, rooms and codes, so timetable columns line up."],
       families: [
         { name: "Geist", role: "Headings & UI", className: "font-[family-name:var(--font-geist)]" },
         { name: "Geist Mono", role: "Hours, rooms, codes", className: "font-mono" },

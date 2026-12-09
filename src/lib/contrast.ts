@@ -15,9 +15,9 @@ export function contrastRatio(a: string, b: string) {
   return (hi + 0.05) / (lo + 0.05)
 }
 
-/** "7.72 : 1 — AAA" */
+/** "7.72 : 1 · AAA" */
 export function contrastLabel(bg: string, fg: string) {
   const r = contrastRatio(bg, fg)
   const level = r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA Large" : "Fail"
-  return `${(Math.floor(r * 100) / 100).toFixed(2)} : 1 — ${level}`
+  return `${(Math.floor(r * 100) / 100).toFixed(2)} : 1 · ${level}`
 }

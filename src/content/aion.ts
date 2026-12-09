@@ -5,20 +5,20 @@ import type { CaseStudy } from "@/content/case-studies"
 export const aion = {
   slug: "aion",
   title: "Aion",
-  subtitle: "Product & brand design — 2026",
+  subtitle: "Product & brand design · 2026",
   meta: [
-    { label: "My role", value: "Product & brand design — research, UX, UI and the design system" },
+    { label: "My role", value: "Product and brand design: research, UX, UI and the design system" },
     { label: "Platform", value: "Web app · 3D editor" },
     { label: "Timeline & status", value: "2026 · In progress" },
     { label: "Deliverables", value: "Brand, design system, UI" },
   ],
   overview: [
-    "Aion is a browser-based 3D editor for furniture — modelling, animation, interaction, textures and rendering in one place.",
-    "We make furniture design as simple as a sketch: you model, animate, texture and render — without the learning curve of CAD.",
+    "Aion is a browser-based 3D editor for furniture. Modelling, animation, interaction, textures and rendering all happen in one place.",
+    "The aim is to make furniture design feel as simple as sketching, without the learning curve of CAD software.",
     "This case study focuses on the brand and the design system behind the product.",
   ],
   highlight:
-    "A furniture studio in the browser — five modes, one flow, from the first sketch to the final render.",
+    "A furniture studio in the browser, with five modes that take you from the first sketch to the final render.",
   figures: [
     { n: "0.1", caption: "Main editor view.", tag: "Image" },
     { n: "0.2", caption: "From sketch to render.", tag: "Video loop" },
@@ -30,9 +30,9 @@ export const aion = {
     "Manufacturers who need exact cut lists",
   ],
   values: [
-    { title: "Precision", text: "Every millimetre counts — from dimension to cut list." },
-    { title: "Clarity", text: "A calm, dark interface where the 3D object stays the star." },
-    { title: "Freedom", text: "Five modes, one flow: from idea to render, no export." },
+    { title: "Precision", text: "Every millimetre counts, from the first dimension to the cut list." },
+    { title: "Clarity", text: "A calm, dark interface that keeps attention on the 3D object." },
+    { title: "Freedom", text: "Five modes in one flow, from idea to render, with nothing to export in between." },
   ],
   /* Brand personality sliders — dot position in % of the track */
   personality: [
@@ -67,14 +67,14 @@ export const aion = {
     { label: "Mono value", size: "13 px", className: "font-mono text-[13px]" },
   ],
   contrast: [
-    { ratio: "16.90 : 1 — AAA", pair: "Text on Ink", bg: "#0A0A0B", fg: "#EDEDED" },
-    { ratio: "7.72 : 1 — AAA", pair: "Secondary on Ink", bg: "#0A0A0B", fg: "#A1A1AA" },
-    { ratio: "3.68 : 1 — AA Large", pair: "White on Aion Blue", bg: "#3B82F6", fg: "#FFFFFF" },
-    { ratio: "5.38 : 1 — AA", pair: "Blue on Ink", bg: "#0A0A0B", fg: "#3B82F6" },
+    { ratio: "16.90 : 1 · AAA", pair: "Text on Ink", bg: "#0A0A0B", fg: "#EDEDED" },
+    { ratio: "7.72 : 1 · AAA", pair: "Secondary on Ink", bg: "#0A0A0B", fg: "#A1A1AA" },
+    { ratio: "3.68 : 1 · AA Large", pair: "White on Aion Blue", bg: "#3B82F6", fg: "#FFFFFF" },
+    { ratio: "5.38 : 1 · AA", pair: "Blue on Ink", bg: "#0A0A0B", fg: "#3B82F6" },
   ],
   voice: [
-    { title: "Precise, not technical.", text: "We say exactly what happens — in millimetres and in a carpenter’s words, not CAD jargon." },
-    { title: "Calm and short.", text: "The interface is quiet, so is the copy: one idea per sentence, no exclamation marks." },
+    { title: "Precise, not technical.", text: "We say exactly what happens, in millimetres and in a carpenter’s words rather than CAD jargon." },
+    { title: "Calm and short.", text: "The interface is quiet and so is the copy. One idea per sentence, no exclamation marks." },
     { title: "Guide, don’t judge.", text: "When something goes wrong, we say why and what to do next." },
   ],
   voiceExamples: [
@@ -91,11 +91,11 @@ export const aion = {
     { group: "Rendering", items: ["Quality & noise", "Lights & camera", "Export image / video"] },
   ],
   results: [
-    { metric: "[Metric].", text: "[What it measures — e.g. time from first cabinet to first render.]" },
+    { metric: "[Metric].", text: "[What it measures, e.g. time from first cabinet to first render.]" },
     { metric: "[Metric].", text: "[e.g. tasks completed in usability tests.]" },
   ],
   reflection:
-    "[A short reflection — what worked, what you would do differently, and what you took into the next project.]",
+    "[A short reflection: what worked, what you would do differently, and what you took into the next project.]",
   next: { title: "Invitello", href: "/work/invitello" },
 }
 

@@ -30,7 +30,7 @@ export const chapters = [
     id: "beginnings",
     number: "01",
     title: "Beginnings",
-    lead: "First steps in IT — learning by building.",
+    lead: "First steps in IT, learning by building.",
   },
   {
     id: "front-end",
@@ -42,7 +42,7 @@ export const chapters = [
     id: "ux-systems",
     number: "03",
     title: "UX & systems",
-    lead: "Moving closer to the people — research, accessibility, systems.",
+    lead: "Moving closer to the people: research, accessibility, systems.",
   },
   {
     id: "now",
@@ -57,8 +57,8 @@ export const projects: Project[] = [
     slug: "first-website",
     number: "01",
     title: "[First website]",
-    description: "Placeholder — your very first web project.",
-    summary: "Placeholder — one of the projects from your early years.",
+    description: "Placeholder: your very first web project.",
+    summary: "Placeholder: one of the projects from your early years.",
     kicker: "Where it started",
     tags: ["HTML", "CSS", "JavaScript"],
     tagLine: "HTML · CSS",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     slug: "early-js-project",
     number: "02",
     title: "[Early JS project]",
-    description: "Placeholder — when things started to move.",
+    description: "Placeholder: when things started to move.",
     tags: ["JavaScript"],
     tagLine: "JavaScript",
     categories: ["fe"],
@@ -81,7 +81,7 @@ export const projects: Project[] = [
   {
     slug: "corning-investor-relations",
     number: "03",
-    title: "Corning — Investor Relations",
+    title: "Corning Investor Relations",
     description:
       "Investor relations website for Corning, built front-end on the company's in-house CMS.",
     summary:
@@ -126,9 +126,9 @@ export const projects: Project[] = [
     number: "06",
     title: "Accessible Component Library",
     description:
-      "Components, tokens and docs — accessible by default, in Storybook.",
+      "Components, tokens and docs, accessible by default and documented in Storybook.",
     summary:
-      "Components, tokens and docs for a design system — accessible by default and documented in Storybook.",
+      "Components, tokens and docs for a design system, accessible by default and documented in Storybook.",
     kicker: "Work · Design system",
     tags: ["Design systems", "WCAG 2.2", "Storybook"],
     tagLine: "Design systems · Storybook",
@@ -176,7 +176,7 @@ export const projects: Project[] = [
     description:
       "A university timetable with roles and an approval workflow.",
     summary:
-      "A timetable manager for a university department — four roles, an approval workflow and PDF export. Designed and built end to end.",
+      "A timetable manager for a university department, with four roles, an approval workflow and PDF export. Designed and built end to end.",
     kicker: "Side project · Product",
     tags: ["Product design", "Next.js", "Prisma"],
     tagLine: "Product · Full-stack · 2025–2026",
@@ -194,7 +194,7 @@ export const projects: Project[] = [
     description:
       "A multi-tenant learning platform with live collaboration and gamification.",
     summary:
-      "A white-label learning platform — courses, quizzes, certificates and gamification, with instructors editing lessons together in real time.",
+      "A white-label learning platform for courses, quizzes, certificates and gamification, where instructors edit lessons together in real time.",
     kicker: "Side project · Product",
     tags: ["Product design", "Next.js", "Real-time"],
     tagLine: "Product · Full-stack · 2026",
@@ -212,7 +212,7 @@ export const projects: Project[] = [
     description:
       "Digital wedding and christening invitations with a full visual editor.",
     summary:
-      "Digital invitations you can edit completely — a template marketplace, a visual editor, RSVPs and seating plans. Live and in active development.",
+      "Digital invitations you can edit completely, with a template marketplace, a visual editor, RSVPs and seating plans. Live and in active development.",
     kicker: "Product · Live",
     tags: ["Product design", "Next.js", "Stripe"],
     tagLine: "Product · Full-stack · Live",
@@ -228,9 +228,9 @@ export const projects: Project[] = [
     number: "12",
     title: "Aion",
     description:
-      "A browser-based 3D editor for furniture — brand and design system.",
+      "A browser-based 3D editor for furniture. Brand and design system.",
     summary:
-      "A 3D editor for furniture — modelling, animation, textures and rendering in one place. The case study covers the brand and the design system behind it.",
+      "A 3D editor for furniture, with modelling, animation, textures and rendering in one place. The case study covers the brand and the design system behind it.",
     kicker: "Product & brand",
     tags: ["Product design", "Brand", "Design system"],
     tagLine: "Product & brand · 2026",
@@ -245,7 +245,7 @@ export const projects: Project[] = [
     number: "13",
     title: "Strategy game",
     description:
-      "Designing my own strategy game — systems, UI and all. In progress.",
+      "Designing my own strategy game, from the systems to the UI. In progress.",
     tags: ["Game design"],
     tagLine: "Game design · In progress",
     categories: ["side"],

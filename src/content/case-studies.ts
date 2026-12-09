@@ -80,7 +80,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "invitello",
     title: "Invitello",
     kind: "product",
-    subtitle: "Product design & full-stack — 2026",
+    subtitle: "Product design & full-stack · 2026",
     accent: "#7C6CF6",
     live: { label: "invitello.vercel.app", href: "https://invitello.vercel.app" },
     meta: [
@@ -90,15 +90,15 @@ export const caseStudies: Record<string, CaseStudy> = {
       { label: "Deliverables", value: "Product, editor, creator studio, payments" },
     ],
     overview: [
-      "Invitello is a Romanian platform for digital wedding and christening invitations: you pick a template, change anything you see, and send a single link on WhatsApp.",
-      "Guests confirm from the link with one tap, and the couple gets the list — plus a seating plan they can print.",
-      "Most invitation sites only let you change the names and the date. The goal here was a real editor, simple enough for someone who has never used a design tool.",
+      "Invitello is a Romanian platform for digital wedding and christening invitations. You pick a template, edit any part of it and send it to your guests as a single link on WhatsApp.",
+      "Guests confirm with one tap from that link. The couple gets the guest list and a seating plan they can print.",
+      "Most invitation sites only let you change the names and the date. I wanted a real editor that stays simple enough for someone who has never used a design tool.",
     ],
     highlight:
-      "From template to RSVPs in three steps — choose a model, make it yours, send one link.",
+      "From template to RSVPs in three steps: choose a model, make it yours, send one link.",
     figures: [
-      { src: "/projects/invitello-home.jpg", alt: "Invitello landing page with the invitation editor preview", n: "0.1", caption: "Landing page — the editor is the hero.", tag: "Live" },
-      { src: "/projects/invitello-catalog.jpg", alt: "Invitello catalogue with 22 wedding and christening templates", n: "0.2", caption: "Catalogue — 22 templates, filtered by event and style.", tag: "Live" },
+      { src: "/projects/invitello-home.jpg", alt: "Invitello landing page with the invitation editor preview", n: "0.1", caption: "Landing page with the editor as the hero.", tag: "Live" },
+      { src: "/projects/invitello-catalog.jpg", alt: "Invitello catalogue with 22 wedding and christening templates", n: "0.2", caption: "Catalogue of 22 templates, filtered by event and style.", tag: "Live" },
     ],
     brief: {
       title: "Audience and goals.",
@@ -106,12 +106,12 @@ export const caseStudies: Record<string, CaseStudy> = {
         "Couples planning a wedding who want an invitation that feels like theirs",
         "Parents organising a christening",
         "Designers who sell their own templates through the creator studio",
-        "Guests who just want to confirm — on a phone, in seconds",
+        "Guests who want to confirm from their phone in a few seconds",
       ],
       goals: [
-        { title: "Edit everything.", text: "Background, fonts, colours, animations, music and layout — not just two text fields." },
-        { title: "No account to start.", text: "Open a template straight in the editor; pay only when you publish." },
-        { title: "One link.", text: "WhatsApp or Messenger, with RSVP, map, schedule and countdown built in." },
+        { title: "Edit everything.", text: "Background, fonts, colours, animations, music and layout can all be changed." },
+        { title: "No account to start.", text: "Any template opens straight in the editor. You pay only when you publish." },
+        { title: "One link.", text: "Shared on WhatsApp or Messenger, with RSVP, map, schedule and countdown included." },
       ],
     },
     flow: {
@@ -120,7 +120,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       steps: [
         { title: "Creator studio", text: "Designers build templates, submit them for review, track analytics and get paid through Stripe Connect." },
         { title: "Buyer dashboard", text: "Customise a purchase, manage the guest list, plan the seating and print it." },
-        { title: "Guest invite", text: "A fast, animated page on a short link — confirm attendance in one tap." },
+        { title: "Guest invite", text: "A fast, animated page on a short link, where guests confirm in one tap." },
       ],
     },
     features: [
@@ -147,7 +147,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { metric: "[Metric].", text: "[e.g. share of guests who confirm from the link.]" },
     ],
     reflection:
-      "[A short reflection — what worked, what you would do differently, and what you took into the next project.]",
+      "[A short reflection: what worked, what you would do differently, and what you took into the next project.]",
     next: { title: "Elmido", href: "/work/elmido" },
   },
 
@@ -155,7 +155,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "elmido",
     title: "Elmido",
     kind: "product",
-    subtitle: "Product design & full-stack — 2026",
+    subtitle: "Product design & full-stack · 2026",
     accent: "#6D28D9",
     live: { label: "elmido.vercel.app", href: "https://elmido.vercel.app" },
     meta: [
@@ -165,14 +165,14 @@ export const caseStudies: Record<string, CaseStudy> = {
       { label: "Deliverables", value: "Learner app, admin, theming, gamification" },
     ],
     overview: [
-      "Elmido is a learning platform for courses, quizzes and certificates — one product that any school or company can run under its own brand.",
-      "Learners follow structured paths, earn XP and badges, and get certificates. Instructors build lessons together in real time.",
-      "It builds on years of working on learning products, rebuilt from scratch with the features I always wanted them to have.",
+      "Elmido is a learning platform for courses, quizzes and certificates. Any school or company can run it under its own brand.",
+      "Learners follow structured paths, earn XP and badges, and receive certificates. Instructors can edit the same lesson together in real time.",
+      "It draws on years of work on learning products. I started from scratch and built the features I always wanted those products to have.",
     ],
     highlight:
-      "A complete learning ecosystem — courses, quizzes, certificates and gamification, white-labelled for every tenant.",
+      "Courses, quizzes, certificates and gamification in one platform, branded separately for every tenant.",
     figures: [
-      { src: "/projects/elmido-home.jpg", width: 2880, height: 1360, alt: "Elmido landing page with course, certificate, streak and quiz cards", n: "0.1", caption: "Landing page — progress made visible.", tag: "Live" },
+      { src: "/projects/elmido-home.jpg", width: 2880, height: 1360, alt: "Elmido landing page with course, certificate, streak and quiz cards", n: "0.1", caption: "Landing page with course, certificate, streak and quiz cards.", tag: "Live" },
     ],
     brief: {
       title: "Audience and goals.",
@@ -184,7 +184,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       ],
       goals: [
         { title: "Structure.", text: "Modules, lessons and prerequisite quizzes that gate the next section." },
-        { title: "Motivation.", text: "XP, streaks, skills, badges and certificates — progress you can see." },
+        { title: "Motivation.", text: "XP, streaks, skills, badges and certificates make progress visible." },
         { title: "Ownership.", text: "Every tenant sets its own theme, pages, plans and notifications." },
       ],
     },
@@ -202,7 +202,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     },
     features: [
       { title: "Course builder", text: "Modules, lessons, attachments and templates, with a block editor." },
-      { title: "Live collaboration", text: "Instructors edit the same lesson together, powered by Liveblocks and Yjs." },
+      { title: "Live collaboration", text: "Instructors edit the same lesson together, built on Liveblocks and Yjs." },
       { title: "Quizzes & analytics", text: "Question banks, attempts and per-quiz analytics." },
       { title: "Certificates", text: "Designed certificates generated as PDF when a course is completed." },
       { title: "Messaging", text: "Conversations and notifications between learners and instructors." },
@@ -224,7 +224,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { metric: "[Metric].", text: "[e.g. time to launch a new academy.]" },
     ],
     reflection:
-      "[A short reflection — what worked, what you would do differently, and what you took into the next project.]",
+      "[A short reflection: what worked, what you would do differently, and what you took into the next project.]",
     next: { title: "Orar Universitate", href: "/work/orar-universitate" },
   },
 
@@ -232,7 +232,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: "orar-universitate",
     title: "Orar Universitate",
     kind: "product",
-    subtitle: "Product design & full-stack — 2025–2026",
+    subtitle: "Product design & full-stack · 2025–2026",
     accent: "#5752FF",
     live: { label: "orar-universitate.vercel.app", href: "https://orar-universitate.vercel.app" },
     meta: [
@@ -242,14 +242,14 @@ export const caseStudies: Record<string, CaseStudy> = {
       { label: "Deliverables", value: "Timetable, approval workflow, admin, API" },
     ],
     overview: [
-      "Orar Universitate is a timetable manager for a university department: classes, rooms, groups and teachers in one schedule that everyone can trust.",
-      "Teachers propose changes, the secretariat approves them, and students only see what has been published.",
-      "The hard part was not the calendar — it was the rules around who can change what, and when.",
+      "Orar Universitate is a timetable manager for a university department. Classes, rooms, groups and teachers share one schedule that everyone can rely on.",
+      "Teachers propose changes, the secretariat approves them, and students see only what has been published.",
+      "The calendar was the easy part. Most of the work went into the rules about who can change what, and when.",
     ],
     highlight:
-      "One timetable, four roles — every change goes through a clear approval workflow before students see it.",
+      "One timetable for four roles. Every change is approved before students see it.",
     figures: [
-      { src: "/projects/orar-login.jpg", width: 2880, height: 1800, alt: "Manager Orar sign-in screen", n: "0.1", caption: "Sign-in — role-based access from the first screen.", tag: "Live" },
+      { src: "/projects/orar-login.jpg", width: 2880, height: 1800, alt: "Manager Orar sign-in screen", n: "0.1", caption: "Sign-in screen with role-based access.", tag: "Live" },
     ],
     brief: {
       title: "Audience and goals.",
@@ -261,7 +261,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       ],
       goals: [
         { title: "Trust.", text: "Nothing reaches students until it has been approved and published." },
-        { title: "Clarity.", text: "Every role sees exactly what it can act on — no more, no less." },
+        { title: "Clarity.", text: "Each role sees only what it can act on." },
         { title: "Portability.", text: "Export the timetable as PDF, or use it through a documented API." },
       ],
     },
@@ -299,7 +299,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { metric: "[Metric].", text: "[e.g. schedule conflicts caught before publishing.]" },
     ],
     reflection:
-      "[A short reflection — what worked, what you would do differently, and what you took into the next project.]",
+      "[A short reflection: what worked, what you would do differently, and what you took into the next project.]",
     next: { title: "Aion", href: "/work/aion" },
   },
 }

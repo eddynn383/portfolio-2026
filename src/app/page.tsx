@@ -40,7 +40,7 @@ export default function HomePage() {
         id="experience"
         className="screen flex scroll-mt-10 flex-col gap-12 py-20 md:gap-[72px] lg:py-24"
       >
-        <Eyebrow>01 — Experience &amp; skills</Eyebrow>
+        <Eyebrow>01 / Experience &amp; skills</Eyebrow>
 
         <div className="flex flex-col gap-10 lg:flex-row lg:gap-20">
           <div className="flex shrink-0 items-end gap-4 text-fg sm:gap-6 lg:flex-col lg:items-start lg:gap-0">
@@ -58,9 +58,9 @@ export default function HomePage() {
           <div className="flex flex-1 flex-col gap-10 lg:gap-12 lg:pt-10">
             <Reveal>
               <p className="text-[22px] leading-[1.4] tracking-[-0.01em] text-fg md:text-[26px] lg:text-[30px]">
-                From my first lines of HTML to accessibility work in a design
-                system — nine years of turning complex problems into clear,
-                inclusive interfaces.
+                Nine years of turning complex problems into clear, inclusive
+                interfaces, from my first lines of HTML to accessibility work
+                in a design system.
               </p>
             </Reveal>
             <div className="grid gap-3 sm:grid-cols-3 lg:gap-4 lg:pt-2">
@@ -111,13 +111,13 @@ export default function HomePage() {
       {/* 03 Projects — zig-zag timeline */}
       <Section className="screen flex flex-col items-center gap-16 py-20 md:gap-24 lg:py-24">
         <div className="flex flex-col items-center gap-5 text-center">
-          <Eyebrow>02 — Projects</Eyebrow>
+          <Eyebrow>02 / Projects</Eyebrow>
           <DisplayHeading size="xl" serif="so far.">
             The path
           </DisplayHeading>
           <p className="text-[16px] text-dim md:text-[18px]">
-            Latest first — <span className="lg:hidden">swipe</span>
-            <span className="hidden lg:inline">scroll</span> to travel back in time.
+            Latest first. <span className="lg:hidden">Swipe</span>
+            <span className="hidden lg:inline">Scroll</span> to travel back in time.
           </p>
         </div>
         {/* Swiper reads the clock on render: keep it out of the prerender */}
@@ -135,7 +135,7 @@ export default function HomePage() {
 
       {/* 04 About */}
       <Section className="screen flex flex-col gap-12 py-20 md:gap-[72px] lg:py-24">
-        <Eyebrow>03 — About</Eyebrow>
+        <Eyebrow>03 / About</Eyebrow>
         <DisplayHeading size="xl" serif="about me.">
           A bit more
         </DisplayHeading>
@@ -209,7 +209,7 @@ export default function HomePage() {
         id="contact"
         className="screen flex flex-col items-center gap-10 py-20 text-center md:gap-12"
       >
-        <Eyebrow>04 — Contact</Eyebrow>
+        <Eyebrow>04 / Contact</Eyebrow>
         <h2 className="text-[clamp(44px,7.78vw,112px)] leading-none font-medium tracking-[-0.04em] text-fg [text-shadow:0_0_48px_rgba(255,255,255,0.35)]">
           Let&apos;s make something
           <br />

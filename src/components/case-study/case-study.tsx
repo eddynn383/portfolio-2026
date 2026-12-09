@@ -15,28 +15,26 @@ import { type CaseStudy, type Shot } from "@/content/case-studies"
 import { cn } from "@/lib/utils"
 
 
-/** Screenshot or video still, or a placeholder until there is one */
+/** Screenshot or video still. Figures without an image yet are left out. */
 function ShotFigure({ f, className }: { f: Shot; className?: string }) {
+  if (!f.src) return null
   return (
     <Figure n={f.n} caption={f.caption} tag={f.tag} className={className}>
-      {f.src ? (
-        <div className="group relative aspect-video overflow-hidden">
-          <Image
-            src={f.src}
-            alt={f.alt}
-            fill
-            sizes="(min-width: 1280px) 1040px, 100vw"
-            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.015]"
-          />
-        </div>
-      ) : (
-        <div className="flex aspect-video items-center justify-center text-[14px] text-dim">
-          Add product screenshot / video loop
-        </div>
-      )}
+      <div className="group relative aspect-video overflow-hidden">
+        <Image
+          src={f.src}
+          alt={f.alt}
+          fill
+          sizes="(min-width: 1280px) 1040px, 100vw"
+          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+        />
+      </div>
     </Figure>
   )
 }
+
+/** Text in [brackets] is a note for the author, never shown on the page */
+const isDraft = (t?: string) => !t || t.trim().startsWith("[")
 
 /** A numbered chapter of either view; `body` gets its number for figure labels */
 export type ChapterDef = { id: string; label: string; title: string; body: (n: number) => ReactNode }
@@ -197,7 +195,7 @@ export function CaseStudyPage({
             </ol>
           ) : null}
           {cs.stack?.length ? (
-            <Figure n={`${n}.0`} caption="By the numbers — from the repository." tag="Data" className="p-6 md:p-12">
+            <Figure n={`${n}.0`} caption="Numbers from the repository." tag="Data" className="p-6 md:p-12">
               <div className="flex flex-col gap-10">
                 {cs.numbers?.length ? (
                   <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
@@ -284,7 +282,7 @@ export function CaseStudyPage({
         {cs.features?.length ? (
           <>
             <SplitRow title="Features.">
-              <p>What a user can actually do — each one designed and shipped end to end.</p>
+              <p>What users can do. I designed and built each one end to end.</p>
             </SplitRow>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {cs.features.map((f, i) => (
@@ -325,25 +323,33 @@ export function CaseStudyPage({
     })
   }
 
-  story.push({
-    id: "outcome",
-    label: "Outcome",
-    title: "What it changed.",
-    body: () => (
-      <>
-        <SplitRow title="Results.">
-          {cs.results.map((r, i) => (
-            <p key={i}>
-              <span className="font-medium text-fg">{r.metric}</span> {r.text}
-            </p>
-          ))}
-        </SplitRow>
-        <SplitRow title="Reflection.">
-          <p>{cs.reflection}</p>
-        </SplitRow>
-      </>
-    ),
-  })
+  const results = cs.results.filter((r) => !isDraft(r.metric) && !isDraft(r.text))
+  const reflection = isDraft(cs.reflection) ? undefined : cs.reflection
+  if (results.length || reflection) {
+    story.push({
+      id: "outcome",
+      label: "Outcome",
+      title: "What it changed.",
+      body: () => (
+        <>
+          {results.length ? (
+            <SplitRow title="Results.">
+              {results.map((r, i) => (
+                <p key={i}>
+                  <span className="font-medium text-fg">{r.metric}</span> {r.text}
+                </p>
+              ))}
+            </SplitRow>
+          ) : null}
+          {reflection ? (
+            <SplitRow title="Reflection.">
+              <p>{reflection}</p>
+            </SplitRow>
+          ) : null}
+        </>
+      ),
+    })
+  }
 
   const designChapters = design ? designSystemChapters(design) : undefined
 

@@ -23,7 +23,7 @@ export default function WorkPage() {
             className="text-[clamp(56px,12.2vw,176px)] leading-[0.95] tracking-[-0.05em] glow-lg"
           />
         }
-        lead="Every project from nine years of work experience — from the very first one to the latest."
+        lead="Every project from nine years of work, from the very first one to the latest."
       />
       <Section className="screen flex flex-col items-center gap-7 py-20 text-center">
         <Image src="/figma/cta-dot.svg" alt="" width={68} height={68} unoptimized className="-my-6 animate-pulse" />

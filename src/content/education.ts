@@ -12,18 +12,18 @@ export const milestones = [
 export const studies = [
   {
     kicker: "University",
-    period: "[Start] — [End]",
+    period: "[Start] – [End]",
     school: "[University name]",
     degree: "[Degree] · [Field of study]",
-    text: "Placeholder — what you studied, a project or thesis you are proud of, and what it taught you.",
+    text: "Placeholder: what you studied, a project or thesis you are proud of, and what it taught you.",
     chips: ["[Course]", "[Course]", "[Thesis]"],
   },
   {
     kicker: "Before",
-    period: "[Start] — [End]",
+    period: "[Start] – [End]",
     school: "[High school / college]",
     degree: "[Profile · Specialisation]",
-    text: "Placeholder — the place where your interest in computers and design began.",
+    text: "Placeholder: the place where your interest in computers and design began.",
     chips: ["[Subject]", "[Olympiad / project]"],
   },
 ]

@@ -21,7 +21,7 @@ export default function HobbiesPage() {
         title={
           <AnimatedTitle text="Life" serif="off-screen." className={headingSizes.hero} />
         }
-        description={<p>What I do when I&apos;m not designing components — and, secretly, why it makes me better at it.</p>}
+        description={<p>What I do when I&apos;m not designing components, and why it quietly makes me better at it.</p>}
         scrollTo="bento"
         scrollLabel="Scroll to see what keeps me busy"
       />
@@ -41,7 +41,7 @@ export default function HobbiesPage() {
                     Game design
                   </h2>
                   <p className="text-[16px] leading-[1.55] text-dim md:text-[17px]">
-                    Designing my own strategy game — systems, balancing and UI,
+                    Designing my own strategy game: systems, balancing and UI,
                     one rule at a time. A design system, but for a whole world.
                   </p>
                 </div>
@@ -141,7 +141,7 @@ export default function HobbiesPage() {
           “Every hobby is a design problem in disguise.”
         </blockquote>
         <p className="text-[15px] text-dim md:text-[16px]">
-          — Me, probably while designing a game menu
+          Me, probably while designing a game menu
         </p>
       </Section>
     </>
