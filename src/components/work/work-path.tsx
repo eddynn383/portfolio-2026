@@ -108,7 +108,7 @@ export function WorkPath({ title, lead }: { title?: ReactNode; lead: string }) {
               key={c.id}
               aria-labelledby={`chapter-${c.id}`}
               data-chapter
-              className="relative z-10 flex min-h-svh flex-col justify-center gap-5 py-12 md:py-16 lg:flex-row lg:items-center lg:gap-10"
+              className="relative z-10 flex flex-col md:min-h-svh justify-center gap-5 py-12 md:py-16 lg:flex-row lg:items-center lg:gap-10"
             >
               <div className="lg:w-[380px] lg:shrink-0">
                 <p className="text-[13px] font-medium text-dim">Chapter {c.number}</p>

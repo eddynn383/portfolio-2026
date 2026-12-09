@@ -182,8 +182,12 @@
 @media (min-width: 768px) { :root { --nav-h: 92px; } }
 @media (min-width: 1024px) { :root { --nav-h: 112px; } }
 
+/* Phones: sections size to their content; only the first one (PageHero /
+   screen-first) fills the screen. */
 @utility screen {
-  min-height: 100svh;
+  @media (min-width: 768px) {
+    min-height: 100svh;
+  }
   display: flex;
   flex-direction: column;
   justify-content: center;
