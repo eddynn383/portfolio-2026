@@ -268,28 +268,26 @@ export function CaseStudyPage({
             <SplitRow title={cs.flow.title}>
               <p>{cs.flow.caption}</p>
             </SplitRow>
-            <Figure n={`${n}.1`} caption="How the pieces fit." tag="Flow" className="p-6 md:p-12">
-              <ol
-                className={cn(
-                  "grid gap-4",
-                  cs.flow.steps.length === 3 && "md:grid-cols-3",
-                  cs.flow.steps.length === 4 && "sm:grid-cols-2 lg:grid-cols-4",
-                  cs.flow.steps.length >= 5 && "sm:grid-cols-2 lg:grid-cols-3"
-                )}
-              >
-                {cs.flow.steps.map((s, i) => (
-                  <li key={s.title} className="h-full">
-                    <Reveal delay={i * 0.08} className="group relative flex h-full flex-col gap-3 rounded-[18px] border border-white/8 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-[color-mix(in_srgb,var(--accent)_60%,transparent)] md:p-6">
-                      <span className="flex size-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_22%,transparent)] font-mono text-[13px] font-medium text-fg ring-1 ring-[color-mix(in_srgb,var(--accent)_55%,transparent)] transition-shadow duration-300 group-hover:shadow-[0_0_18px_var(--accent)]">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="text-[17px] font-medium text-fg">{s.title}</span>
-                      <span className="text-[14px] leading-[1.55] text-dim">{s.text}</span>
-                    </Reveal>
-                  </li>
-                ))}
-              </ol>
-            </Figure>
+            <ol
+              className={cn(
+                "grid gap-4",
+                cs.flow.steps.length === 3 && "md:grid-cols-3",
+                cs.flow.steps.length === 4 && "sm:grid-cols-2 lg:grid-cols-4",
+                cs.flow.steps.length >= 5 && "sm:grid-cols-2 lg:grid-cols-3"
+              )}
+            >
+              {cs.flow.steps.map((s, i) => (
+                <li key={s.title} className="h-full">
+                  <Reveal delay={i * 0.08} className="panel group flex h-full flex-col gap-3 rounded-[20px] p-6">
+                    <span className="flex size-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent)_22%,transparent)] font-mono text-[13px] font-medium text-fg ring-1 ring-[color-mix(in_srgb,var(--accent)_55%,transparent)] transition-shadow duration-300 group-hover:shadow-[0_0_18px_var(--accent)]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[17px] font-medium text-fg">{s.title}</span>
+                    <span className="text-[14px] leading-[1.55] text-dim">{s.text}</span>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
           </>
         ) : null}
 
