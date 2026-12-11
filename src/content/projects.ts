@@ -1,5 +1,6 @@
 // All projects, oldest → newest. Text in [brackets] is a placeholder to replace.
-// `featured` projects show on the Home timeline (latest first).
+// `featured` projects show on the Home timeline (latest first): only the 3–5 most
+// complex ones — the full path lives on /work.
 // `caseStudy` links a project to /work/[slug].
 
 export type ProjectCategory = "ux" | "fe" | "side"
@@ -65,7 +66,6 @@ export const projects: Project[] = [
     categories: ["fe"],
     chapter: "beginnings",
     tint: ["rgb(51,51,51)", "rgb(20,20,20)"],
-    featured: { node: "Start" },
   },
   {
     slug: "early-js-project",
@@ -119,7 +119,6 @@ export const projects: Project[] = [
     categories: ["ux", "fe"],
     chapter: "ux-systems",
     tint: ["rgb(36,54,61)", "rgb(13,20,22)"],
-    featured: {},
   },
   {
     slug: "accessible-component-library",
@@ -151,7 +150,6 @@ export const projects: Project[] = [
     categories: ["side"],
     chapter: "ux-systems",
     tint: ["rgb(61,46,36)", "rgb(20,15,12)"],
-    featured: {},
   },
   {
     slug: "life-balance",
@@ -167,7 +165,6 @@ export const projects: Project[] = [
     categories: ["side", "ux"],
     chapter: "now",
     tint: ["rgb(43,58,46)", "rgb(18,22,18)"],
-    featured: {},
   },
   {
     slug: "orar-universitate",

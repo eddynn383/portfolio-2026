@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react"
 import Link from "next/link"
-import { useRef } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
 import { Chip, GlassCard } from "@/components/site/primitives"
 import { type Project, projectHref } from "@/content/projects"
 import { cn } from "@/lib/utils"
@@ -90,13 +90,41 @@ export function ProjectTimeline({ items }: { items: Project[] }) {
   })
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
+  // The line runs only between the first and the last dot: measure their centres
+  // (the dots are opaque, so the line seems to start and end at their edges).
+  const dots = useRef<(HTMLSpanElement | null)[]>([])
+  const [span, setSpan] = useState<{ top: number; bottom: number } | null>(null)
+  useLayoutEffect(() => {
+    const box = ref.current
+    if (!box) return
+    const measure = () => {
+      const first = dots.current[0]
+      const last = dots.current[items.length - 1]
+      if (!first || !last || first.offsetParent === null) return setSpan(null)
+      const b = box.getBoundingClientRect()
+      const f = first.getBoundingClientRect()
+      const l = last.getBoundingClientRect()
+      setSpan({
+        top: f.top + f.height / 2 - b.top,
+        bottom: b.bottom - (l.top + l.height / 2),
+      })
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(box)
+    return () => ro.disconnect()
+  }, [items.length])
+  const lineStyle = span ?? { top: 0, bottom: 0, opacity: 0 }
+
   return (
     <div ref={ref} className="relative hidden w-full lg:block">
       {/* Ink band under the line: hides the background grid around it, fading out sideways and at both ends */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -top-10 -bottom-10 -translate-x-1/2 lg:left-1/2 lg:w-[160px]"
+        className="pointer-events-none absolute -translate-x-1/2 lg:left-1/2 lg:w-[160px]"
         style={{
+          top: span ? span.top - 40 : 0,
+          bottom: span ? span.bottom - 40 : 0,
           background:
             "linear-gradient(90deg, transparent, var(--color-ink) 30%, var(--color-ink) 70%, transparent)",
           maskImage: "linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent)",
@@ -106,12 +134,13 @@ export function ProjectTimeline({ items }: { items: Project[] }) {
       {/* Track + drawn line */}
       <span
         aria-hidden
-        className="absolute top-0 bottom-0 w-[2px] bg-gradient-to-b from-white/20 to-white/[0.02] lg:left-1/2 lg:-translate-x-1/2"
+        className="absolute w-[2px] bg-gradient-to-b from-white/20 to-white/10 lg:left-1/2 lg:-translate-x-1/2"
+        style={lineStyle}
       />
       <motion.span
         aria-hidden
-        className="absolute top-0 bottom-0 w-[2px] origin-top bg-gradient-to-b from-white/60 to-white/[0.02] lg:left-1/2 lg:-translate-x-1/2"
-        style={{ scaleY: reduce ? 1 : scaleY }}
+        className="absolute w-[2px] origin-top bg-gradient-to-b from-white/60 to-white/25 lg:left-1/2 lg:-translate-x-1/2"
+        style={{ ...lineStyle, scaleY: reduce ? 1 : scaleY }}
       />
 
       <ol className="flex flex-col gap-10 lg:gap-0">
@@ -142,9 +171,12 @@ export function ProjectTimeline({ items }: { items: Project[] }) {
               </div>
 
               {/* Node */}
-              <div className="absolute top-[52px] left-0 flex w-[18px] flex-col items-center gap-2.5 lg:static lg:w-[120px] lg:shrink-0 lg:pt-[60px]">
+              <div className="absolute top-[52px] left-0 flex w-[18px] flex-col items-center lg:relative lg:top-auto lg:left-auto lg:w-[120px] lg:shrink-0 lg:pt-[60px]">
                 {/* Off: dim ring. Lights up when the node reaches the drawn line (≈ 55% of the viewport), dims again if you scroll back. */}
                 <motion.span
+                  ref={(el) => {
+                    dots.current[i] = el
+                  }}
                   className="relative size-[18px]"
                   initial={reduce ? "on" : "off"}
                   whileInView="on"
@@ -160,8 +192,9 @@ export function ProjectTimeline({ items }: { items: Project[] }) {
                     transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                   />
                 </motion.span>
+                {/* Label above its dot (absolute, so the dot keeps its place next to the card) */}
                 {p.featured?.node ? (
-                  <span className="hidden text-[12px] font-medium uppercase tracking-[0.08em] text-dim lg:block">
+                  <span className="absolute bottom-[calc(100%-60px+10px)] left-1/2 hidden -translate-x-1/2 whitespace-nowrap text-[12px] font-medium uppercase tracking-[0.08em] text-dim lg:block">
                     {p.featured.node}
                   </span>
                 ) : null}
