@@ -1,30 +1,50 @@
 // Education page content. Text in [brackets] is a placeholder to replace.
 
 export const milestones = [
-  { title: "School", detail: "[High school]" },
-  { title: "University", detail: "[Degree · Field]" },
+  { title: "School", detail: "Tourism technician" },
+  { title: "University", detail: "Computer Science · Craiova" },
   { title: "First job", detail: "[First role in IT]" },
   { title: "Front-end", detail: "Inside media communication" },
   { title: "UX & accessibility", detail: "Scheer IMC" },
   { title: "Now", detail: "Still learning ↗", current: true },
 ]
 
-export const studies = [
+export const studies: {
+  kicker: string
+  period: string
+  field: string
+  degree: string
+  school: string
+  text?: string
+}[] = [
   {
-    kicker: "University",
-    period: "[Start] — [End]",
-    school: "[University name]",
-    degree: "[Degree] · [Field of study]",
-    text: "Placeholder — what you studied, a project or thesis you are proud of, and what it taught you.",
-    chips: ["[Course]", "[Course]", "[Thesis]"],
+    kicker: "Master's",
+    period: "Oct 2025 — Present",
+    field: "Artificial Intelligence",
+    degree: "Master's · Computer Science",
+    school: "Faculty of Sciences, University of Craiova",
   },
   {
-    kicker: "Before",
-    period: "[Start] — [End]",
-    school: "[High school / college]",
-    degree: "[Profile · Specialisation]",
-    text: "Placeholder — the place where your interest in computers and design began.",
-    chips: ["[Subject]", "[Olympiad / project]"],
+    kicker: "University",
+    period: "Oct 2023 — Jun 2025",
+    field: "Computer Science",
+    degree: "Bachelor's · Computer Science",
+    school: "Faculty of Sciences, University of Craiova",
+  },
+  {
+    kicker: "University",
+    period: "Oct 2017 — Jun 2019",
+    field: "Computer Science",
+    degree: "Bachelor's · Computer Science",
+    school: "Faculty of Sciences, University of Craiova",
+    text: "I had to pause my studies for personal reasons — and came back to them in 2023.",
+  },
+  {
+    kicker: "High school",
+    period: "2009 — 2013",
+    field: "Tourism",
+    degree: "Vocational · Tourism services technician",
+    school: "“Constantin Brâncuși” Technical College of Arts and Crafts, Craiova",
   },
 ]
 
