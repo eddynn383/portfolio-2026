@@ -2,25 +2,25 @@ import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 import type React from "react"
 import Link from "next/link"
-import { projects } from "@/content/projects"
 import { cn } from "@/lib/utils"
 
 /** "Work / Case study 10": the way back, above the title */
-export function WorkCrumb({ slug }: { slug: string }) {
-  const p = projects.find((x) => x.slug === slug)
+export function Crumb({ href, parent, here }: { href: string; parent: string; here: string }) {
   return (
     <nav aria-label="Breadcrumb">
       <ol className="flex items-center gap-2 text-[16px] leading-[1.5] text-dim md:text-[17px]">
         <li>
           <Link
-            href="/work"
+            href={href}
             className="rounded text-fg underline decoration-white/30 underline-offset-4 transition-colors outline-none hover:decoration-white focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Work
+            {parent}
           </Link>
         </li>
         <li aria-hidden>/</li>
-        <li aria-current="page">Case study{p ? ` ${p.number}` : ""}</li>
+        <li aria-current="page" className="min-w-0 truncate">
+          {here}
+        </li>
       </ol>
     </nav>
   )
@@ -28,7 +28,7 @@ export function WorkCrumb({ slug }: { slug: string }) {
 
 /** Cover under the title: a screenshot in browser chrome, or the project's tint. */
 export function CaseCover({
-  slug,
+  tint,
   src,
   width = 2880,
   height = 1560,
@@ -38,7 +38,7 @@ export function CaseCover({
   children,
   href,
 }: {
-  slug: string
+  tint: [string, string]
   src?: string
   width?: number
   height?: number
@@ -50,7 +50,6 @@ export function CaseCover({
   /** Live site: the whole cover becomes the link */
   href?: string
 }) {
-  const p = projects.find((x) => x.slug === slug)
   const body = (
     <>
       {/* Browser bar only when the cover opens the live site */}
@@ -91,7 +90,7 @@ export function CaseCover({
         <div
           className="flex aspect-[16/8] items-center justify-center"
           style={{
-            backgroundImage: p ? `linear-gradient(146deg, ${p.tint[0]} 0%, ${p.tint[1]} 71%)` : undefined,
+            backgroundImage: `linear-gradient(146deg, ${tint[0]} 0%, ${tint[1]} 71%)`,
           }}
         >
           {children}

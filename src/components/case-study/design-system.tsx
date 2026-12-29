@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 export type DesignViewProps = {
   ds: DesignSystem
   /** Live components in the product's own theme */
-  components: ReactNode
+  components?: ReactNode
   /** Extra chapters: `afterPrinciples` (e.g. Logo) and `end` (e.g. Voice, Structure) */
   afterPrinciples?: ChapterDef[]
   end?: ChapterDef[]
@@ -22,7 +22,14 @@ export type DesignViewProps = {
  * Principles · Colour · Typography · Components · Accessibility.
  */
 export function designSystemChapters({ ds, components, afterPrinciples = [], end = [] }: DesignViewProps): ChapterDef[] {
-  return [
+  const has: Record<string, boolean> = {
+    principles: ds.principles.items.length > 0,
+    colour: ds.colour.palette.length > 0,
+    typography: ds.type.families.length > 0,
+    components: Boolean(components),
+    accessibility: ds.contrast.length > 0,
+  }
+  const chapters: ChapterDef[] = [
     {
       id: "principles",
       label: "Principles",
@@ -198,4 +205,6 @@ export function designSystemChapters({ ds, components, afterPrinciples = [], end
     },
     ...end,
   ]
+  // Chapters without content are left out
+  return chapters.filter((c) => has[c.id] ?? true)
 }
