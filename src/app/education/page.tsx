@@ -54,24 +54,22 @@ export default function EducationPage() {
         </DisplayHeading>
         <div className="grid gap-4 md:gap-6 lg:grid-cols-2">
           {studies.map((s, i) => (
-            <Reveal key={s.school} delay={i * 0.08} className="h-full">
+            <Reveal key={s.period} delay={(i % 2) * 0.08} className="h-full">
               <GlassCard className="flex h-full flex-col gap-4 rounded-[24px] p-6 md:gap-5 md:rounded-[28px] md:p-9">
                 <div className="flex items-start justify-between gap-4 text-dim">
                   <Eyebrow>{s.kicker}</Eyebrow>
                   <p className="text-[13px] md:text-[14px]">{s.period}</p>
                 </div>
                 <p className="font-display-serif text-[36px] leading-[1.05] text-fg md:text-[52px]">
-                  {s.school}
+                  {s.field}
                 </p>
-                <p className="text-[18px] font-medium text-fg md:text-[20px]">{s.degree}</p>
-                <p className="text-[15px] leading-[1.55] text-dim md:text-[16px]">{s.text}</p>
-                <div className="flex flex-wrap gap-2">
-                  {s.chips.map((c, j) => (
-                    <Reveal key={j} delay={0.2 + j * 0.08} y={8}>
-                      <Chip>{c}</Chip>
-                    </Reveal>
-                  ))}
+                <div className="flex flex-col gap-1">
+                  <p className="text-[18px] font-medium text-fg md:text-[20px]">{s.degree}</p>
+                  <p className="text-[15px] leading-[1.55] text-dim md:text-[16px]">{s.school}</p>
                 </div>
+                {s.text && (
+                  <p className="text-[15px] leading-[1.55] text-dim md:text-[16px]">{s.text}</p>
+                )}
               </GlassCard>
             </Reveal>
           ))}
