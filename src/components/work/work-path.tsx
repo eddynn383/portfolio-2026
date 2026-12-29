@@ -20,6 +20,8 @@ function Thumb({ p, className }: { p: Project; className?: string }) {
           : `linear-gradient(146deg, ${p.tint[0]} 0%, ${p.tint[1]} 71%)`,
         backgroundSize: "cover",
         backgroundPosition: "top center",
+        // Without this the image repeats under the border as a thin line
+        backgroundOrigin: "border-box",
       }}
     />
   )
