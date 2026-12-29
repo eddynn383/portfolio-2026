@@ -37,7 +37,7 @@ export const studies: {
     field: "Computer Science",
     degree: "Bachelor's · Computer Science",
     school: "Faculty of Sciences, University of Craiova",
-    text: "I had to pause my studies for personal reasons — and came back to them in 2023.",
+    text: "I had to pause my studies for personal reasons.",
   },
   {
     kicker: "High school",
