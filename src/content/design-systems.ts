@@ -37,9 +37,9 @@ export const designSystems: Record<string, DesignSystem> = {
     principles: {
       title: "Calm, precise, for anyone.",
       items: [
-        { title: "Precision.", text: "Every millimetre counts, from the first dimension to the cut list." },
+        { title: "Precision.", text: "Every length can be typed, and the cut list is read from the model." },
         { title: "Clarity.", text: "A calm, dark interface that keeps attention on the 3D object." },
-        { title: "Freedom.", text: "Five modes in one flow, from idea to render, with nothing to export in between." },
+        { title: "Freedom.", text: "Five modes in one file, from idea to render, with nothing to export in between." },
       ],
       personality: [
         { left: "Technical", right: "Friendly", value: 42.3 },
@@ -52,13 +52,18 @@ export const designSystems: Record<string, DesignSystem> = {
       title: "One blue for every action.",
       text: [
         "A near-black canvas keeps the focus on the model. A single blue marks selection, focus and primary actions.",
-        "Red, green and blue are reserved for the X, Y and Z axes.",
+        "Red, green and blue mark the X, Y and Z axes. Cyan and magenta appear only while snapping.",
+        "Every colour is a token with a dark and a light value. The accent is blue 500 in the dark theme and 600 in the light one.",
       ],
       palette: [
         { name: "Ink", hex: "#0A0A0B", role: "Background" },
-        { name: "Panel", hex: "#1C1C1F", role: "Surfaces" },
+        { name: "Panel", hex: "#141416", role: "Side panels" },
+        { name: "Raised", hex: "#1C1C1F", role: "Menus & dialogs" },
         { name: "Aion Blue", hex: "#3B82F6", role: "Accent & focus" },
         { name: "Text", hex: "#EDEDED", role: "Primary text" },
+        { name: "Axis X", hex: "#EF4444", role: "X axis" },
+        { name: "Axis Y", hex: "#22C55E", role: "Y axis" },
+        { name: "Snap cyan", hex: "#06B6D4", role: "Midpoint snap" },
       ],
       scale: {
         name: "Accent",
@@ -81,24 +86,27 @@ export const designSystems: Record<string, DesignSystem> = {
       title: "Millimetres always line up.",
       text: [
         "Inter for headings and the interface, Geist Mono for dimensions and values.",
-        "A tight scale keeps panels dense but readable.",
+        "A tight scale, from 11 to 15 px, keeps panels dense but readable.",
       ],
       families: [
         { name: "Inter", role: "Headings & UI" },
         { name: "Geist Mono", role: "Dimensions & values", className: "font-mono" },
       ],
       scale: [
-        { label: "Display", size: "64 px", className: "text-[clamp(34px,4vw,56px)] leading-[1.05] font-semibold tracking-[-0.03em]" },
-        { label: "Heading 1", size: "32 px", className: "text-[clamp(24px,2.2vw,32px)] font-semibold tracking-[-0.02em]" },
-        { label: "Heading 2", size: "18 px", className: "text-[18px] font-semibold" },
-        { label: "Body", size: "15 px", className: "text-[15px]" },
+        { label: "Title", size: "15 px", className: "text-[15px] font-semibold" },
+        { label: "Body", size: "13 px", className: "text-[13px]" },
+        { label: "Label", size: "12 px", className: "text-[12px]" },
+        { label: "Caption", size: "11 px", className: "text-[11px]" },
         { label: "Mono value", size: "13 px", className: "font-mono text-[13px]" },
       ],
-      sample: "Shape your dreams",
+      sample: "Shape what lasts.",
     },
     components: {
       title: "Designed in every state.",
-      text: ["Each component is designed in every state: default, hover, focus, error and disabled. Developers never have to guess."],
+      text: [
+        "41 reusable components, from buttons and number fields to data tables. They take every colour, radius and spacing from the same tokens.",
+        "A built-in storybook shows them in the dark and light themes.",
+      ],
     },
     contrast: [
       { pair: "Text on Ink", bg: "#0A0A0B", fg: "#EDEDED" },

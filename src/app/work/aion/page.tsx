@@ -12,14 +12,13 @@ import { cn } from "@/lib/utils"
 export const metadata: Metadata = {
   title: aion.title,
   description:
-    "Aion, a browser-based 3D editor for furniture. A case study on its brand and design system.",
+    "Aion, a native 3D modeller for fitted furniture on macOS. A case study on the product, its brand and its design system.",
 }
 
 export default function AionPage() {
   return (
     <CaseStudyPage
       cs={aionCase}
-      cover={<Image src="/figma/aion-logo.svg" alt="Aion logo" width={254} height={96} unoptimized className="h-auto w-[44%]" />}
       design={{
         ds: designSystems.aion,
         components: <AionComponents />,
@@ -43,7 +42,7 @@ const logo: ChapterDef = {
           The symbol is a 3D axis gizmo: X, Y and Z meeting at one point. It is the same tool users grab a
           hundred times a day.
         </p>
-        <p>It works on dark, light and brand backgrounds, and scales down to a 16 px favicon.</p>
+        <p>It works on dark and light backgrounds. The app icon has a simplified drawing for 16 and 32 px.</p>
       </SplitRow>
             <Figure n={`${n}.0`} caption="Primary lockup." tag="Image">
               <div className="flex h-[240px] items-center justify-center p-8 md:h-[440px]">
@@ -135,11 +134,11 @@ const voice: ChapterDef = {
 const structure: ChapterDef = {
   id: "structure",
   label: "Structure",
-  title: "One area per mode of work.",
+  title: "A start screen and five modes.",
   body: (n) => (
     <>
       <SplitRow title="The sitemap.">
-        <p>Six areas, one for each mode of work. The structure follows the way people build furniture.</p>
+        <p>A document opens from the start screen, then moves between five modes. Each one shows only its own tools and panels.</p>
       </SplitRow>
             <Figure n={`${n}.0`} caption="Sitemap." tag="Image" className="p-6 md:p-16">
               <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 md:gap-y-12">
@@ -190,7 +189,7 @@ function AionComponents() {
                   </div>
                 ))}
               </div>
-              <ModeChips modes={["Modelling", "Animation", "Interaction", "Textures", "Rendering"]} />
+              <ModeChips modes={["Model", "Animate", "Interact", "Textures", "Rendering"]} />
     </div>
   )
 }
