@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { Inter, Instrument_Serif, Geist_Mono } from "next/font/google"
 import { LuminousGrid } from "@/components/site/luminous-grid"
-import { SiteFooter } from "@/components/site/site-footer"
-import { SiteNav } from "@/components/site/site-nav"
 import "./globals.css"
 
 const inter = Inter({
@@ -46,9 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LuminousGrid />
         {/* Site container: everything but the background grid is capped at 1440px */}
         <div className="relative mx-auto w-full max-w-[1440px]">
-          <SiteNav />
-          <main>{children}</main>
-          <SiteFooter />
+          {children}
         </div>
       </body>
     </html>

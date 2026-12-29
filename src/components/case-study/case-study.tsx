@@ -2,7 +2,7 @@ import Image from "next/image"
 import type { ReactNode } from "react"
 import { Figure, SplitRow } from "@/components/case-study/blocks"
 import { type DesignViewProps, designSystemChapters } from "@/components/case-study/design-system"
-import { CaseCover, WorkCrumb } from "@/components/case-study/hero-bits"
+import { CaseCover, Crumb } from "@/components/case-study/hero-bits"
 import { BeforeAfter, CaseStudyShell, Chapter } from "@/components/case-study/interactive"
 import { ScreenGallery } from "@/components/case-study/screen-gallery"
 import { AnimatedTitle } from "@/components/site/animated-title"
@@ -12,7 +12,7 @@ import { List } from "@/components/site/list"
 import { ProjectCard } from "@/components/work/project-card"
 import { SwapIcon } from "@/components/site/swap-icon"
 import { type CaseStudy, type Shot } from "@/content/case-studies"
-import { projects } from "@/content/projects"
+import type { Project } from "@/content/projects"
 import { cn } from "@/lib/utils"
 
 
@@ -116,10 +116,15 @@ const titleSize = (t: string) =>
  */
 export function CaseStudyPage({
   cs,
+  project,
+  next,
   cover,
   design,
 }: {
   cs: CaseStudy
+  project: Project
+  /** Shown at the end of the page */
+  next?: Project
   /** Drawn on the cover when there's no screenshot (e.g. a logo) */
   cover?: ReactNode
   design?: DesignViewProps
@@ -132,7 +137,7 @@ export function CaseStudyPage({
 
   const hero = (
     <header className="pt-4 md:pt-6">
-      <WorkCrumb slug={cs.slug} />
+      <Crumb href="/work" parent="Work" here={`Case study ${project.number}`} />
       <div className="mt-6 flex flex-col gap-4 lg:mt-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
         <AnimatedTitle text={cs.title} className={cn("tracking-[-0.05em] glow-lg lg:-ml-1.5", titleSize(cs.title))} />
         {cs.highlight ? (
@@ -143,7 +148,7 @@ export function CaseStudyPage({
       </div>
       <CaseCover
         className="mt-8 md:mt-14"
-        slug={cs.slug}
+        tint={project.tint}
         src={cover ? undefined : first?.src}
         width={first?.width}
         height={first?.height}
@@ -154,9 +159,11 @@ export function CaseStudyPage({
         {cover}
       </CaseCover>
       <section id="overview" aria-label="Overview" className="scroll-mt-10 pt-8 md:pt-18">
-        <p className="max-w-[1000px] text-[21px] leading-[1.42] tracking-[-0.01em] md:text-[26px] xl:text-[30px]">
-          {cs.overview[0]}
-        </p>
+        {cs.overview[0] ? (
+          <p className="max-w-[1000px] text-[21px] leading-[1.42] tracking-[-0.01em] md:text-[26px] xl:text-[30px]">
+            {cs.overview[0]}
+          </p>
+        ) : null}
         <div className="mt-5 flex max-w-[680px] flex-col gap-4 text-[16px] leading-[1.55] text-dim md:mt-8 md:text-[17px]">
           {cs.overview.slice(1).map((t) => (
             <p key={t}>{t}</p>
@@ -174,11 +181,13 @@ export function CaseStudyPage({
     </header>
   )
 
-  const story: ChapterDef[] = [
-    {
+  const story: ChapterDef[] = []
+  const b = cs.brief
+  if (b.text?.length || b.audience?.length || b.goals?.length || b.before?.length) {
+    story.push({
       id: "context",
       label: "Context",
-      title: cs.brief.title,
+      title: cs.brief.title || "Where it started.",
       body: () => (
         <>
           {cs.brief.text?.length ? (
@@ -211,14 +220,14 @@ export function CaseStudyPage({
           {cs.brief.before?.map((f) => <ShotFigure key={f.n} f={f} />)}
         </>
       ),
-    },
-  ]
+    })
+  }
 
   if (cs.approach || cs.stack?.length) {
     story.push({
       id: "approach",
       label: "Approach",
-      title: cs.approach?.title ?? "How it was built.",
+      title: cs.approach?.title || "How it was built.",
       body: (n) => (
         <>
           {cs.approach ? (
@@ -264,40 +273,42 @@ export function CaseStudyPage({
     })
   }
 
-  story.push({
-    id: "solution",
-    label: "Solution",
-    title: "What I designed and built.",
-    body: (n) => (
-      <>
-        {cs.beforeAfter?.before.src && cs.beforeAfter.after.src ? (
-          <Figure n={`${n}.0`} caption={cs.beforeAfter.caption} tag="Before / after">
-            <BeforeAfter
-              before={{ ...cs.beforeAfter.before, src: cs.beforeAfter.before.src }}
-              after={{ ...cs.beforeAfter.after, src: cs.beforeAfter.after.src }}
-            />
-          </Figure>
-        ) : null}
+  if (gallery.length || cs.flow || cs.features?.length || cs.beforeAfter) {
+    story.push({
+      id: "solution",
+      label: "Solution",
+      title: "What I designed and built.",
+      body: (n) => (
+        <>
+          {cs.beforeAfter?.before.src && cs.beforeAfter.after.src ? (
+            <Figure n={`${n}.0`} caption={cs.beforeAfter.caption} tag="Before / after">
+              <BeforeAfter
+                before={{ ...cs.beforeAfter.before, src: cs.beforeAfter.before.src }}
+                after={{ ...cs.beforeAfter.after, src: cs.beforeAfter.after.src }}
+              />
+            </Figure>
+          ) : null}
 
-        {gallery.length > 1 ? (
-          <Reveal className="min-w-0">
-            <ScreenGallery shots={gallery} title={cs.title} />
-          </Reveal>
-        ) : (
-          gallery.map((f) => <ShotFigure key={f.n} f={f} />)
-        )}
-        {cs.flow ? <Cards title={cs.flow.title.replace(/\.$/, "")} items={cs.flow.steps} /> : null}
-        {cs.features?.length ? <Cards title="What people can do" items={cs.features} /> : null}
-      </>
-    ),
-  })
+          {gallery.length > 1 ? (
+            <Reveal className="min-w-0">
+              <ScreenGallery shots={gallery} title={cs.title} />
+            </Reveal>
+          ) : (
+            gallery.map((f) => <ShotFigure key={f.n} f={f} />)
+          )}
+          {cs.flow ? <Cards title={cs.flow.title.replace(/\.$/, "")} items={cs.flow.steps} /> : null}
+          {cs.features?.length ? <Cards title="What people can do" items={cs.features} /> : null}
+        </>
+      ),
+    })
+  }
 
   if (cs.constraints) {
     const c = cs.constraints
     story.push({
       id: "constraints",
       label: "Constraints",
-      title: c.title,
+      title: c.title || "What shaped it.",
       body: () => (
         <SplitRow title="What shaped it.">
           <List
@@ -345,8 +356,9 @@ export function CaseStudyPage({
 
   const designChapters = design ? designSystemChapters(design) : undefined
 
-  const next = projects.find((p) => cs.next.href === `/work/${p.slug}`)
-  const after = (
+  const after = !next ? (
+    <div className="h-28" />
+  ) : (
     <section className="flex flex-col gap-5 pt-28 pb-18 md:pt-50 md:pb-32 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pb-40">
       <div className="contents lg:flex lg:flex-col lg:items-start lg:gap-8">
         <DisplayHeading serif="case study." serifClassName="lg:block" className="max-md:text-[34px]">
@@ -357,9 +369,7 @@ export function CaseStudyPage({
           <SwapIcon />
         </PillLink>
       </div>
-      {next ? (
-        <ProjectCard p={next} sizes="(min-width: 1024px) 720px, 100vw" className="lg:w-[54%] lg:max-w-[720px]" />
-      ) : null}
+      <ProjectCard p={next} sizes="(min-width: 1024px) 720px, 100vw" className="lg:w-[54%] lg:max-w-[720px]" />
     </section>
   )
 
@@ -367,8 +377,8 @@ export function CaseStudyPage({
     <CaseStudyShell
       accent={cs.accent}
       hero={hero}
-      story={<Chapters items={story} open="solution" />}
-      design={designChapters ? <Chapters items={designChapters} open="colour" /> : undefined}
+      story={story.length ? <Chapters items={story} open="solution" /> : null}
+      design={designChapters?.length ? <Chapters items={designChapters} open="colour" /> : undefined}
       storyIds={idsOf(story)}
       designIds={designChapters ? idsOf(designChapters) : []}
       after={after}

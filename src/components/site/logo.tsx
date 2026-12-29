@@ -12,10 +12,13 @@ export function Logo({
   height = 72,
   className,
   href = "/",
+  label = "Eduard Nicolae Boboc, home",
 }: {
   height?: number
   className?: string
   href?: string | null
+  /** What the link says to screen readers */
+  label?: string
 }) {
   const fontSize = height * 0.7
 
@@ -54,7 +57,7 @@ export function Logo({
   return (
     <Link
       href={href}
-      aria-label="Eduard Nicolae Boboc, home"
+      aria-label={label}
       className="rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {mark}

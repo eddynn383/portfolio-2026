@@ -9,28 +9,36 @@ export const milestones = [
   { title: "Now", detail: "Still learning ↗", current: true },
 ]
 
-/** Latest first */
-export const studies: { period: string; field: string; detail: string; note?: string }[] = [
+/** Latest first. An empty `end` means it's still going. */
+export const studies: { field: string; level: string; school: string; start: string; end: string; note?: string }[] = [
   {
-    period: "2025 to present",
     field: "Artificial Intelligence",
-    detail: "Master’s, Faculty of Sciences, University of Craiova",
+    level: "Master’s",
+    school: "Faculty of Sciences, University of Craiova",
+    start: "2025",
+    end: "",
   },
   {
-    period: "2023 to 2025",
     field: "Computer Science",
-    detail: "Bachelor’s, Faculty of Sciences, University of Craiova",
+    level: "Bachelor’s",
+    school: "Faculty of Sciences, University of Craiova",
+    start: "2023",
+    end: "2025",
   },
   {
-    period: "2017 to 2019",
     field: "Computer Science",
-    detail: "Bachelor’s, first years, University of Craiova",
+    level: "Bachelor’s, first years",
+    school: "University of Craiova",
+    start: "2017",
+    end: "2019",
     note: "I had to pause my studies for personal reasons.",
   },
   {
-    period: "2009 to 2013",
     field: "Tourism",
-    detail: "Tourism services technician, “Constantin Brâncuși” Technical College, Craiova",
+    level: "Tourism services technician",
+    school: "“Constantin Brâncuși” Technical College, Craiova",
+    start: "2009",
+    end: "2013",
   },
 ]
 
