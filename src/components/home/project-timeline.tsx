@@ -49,6 +49,8 @@ export function TimelineCard({
               : `linear-gradient(150deg, ${p.tint[0]} 0%, ${p.tint[1]} 71%)`,
             backgroundSize: "cover",
             backgroundPosition: "top center",
+            // Without this the image repeats under the border as a thin line
+            backgroundOrigin: "border-box",
           }}
         />
         <div className="flex flex-col gap-3 px-2 md:px-3">
