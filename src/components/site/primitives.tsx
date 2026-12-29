@@ -88,7 +88,7 @@ export const pillVariants = {
     "border-transparent bg-fg text-[#0a0a0a] before:-translate-x-full before:skew-x-[-20deg] before:bg-[linear-gradient(90deg,transparent,rgba(0,0,0,0.16),transparent)] hover:shadow-[0_0_28px_rgba(255,255,255,0.35)] hover:before:translate-x-full before:duration-0 hover:before:duration-700",
   // White rises from the bottom edge
   ghost:
-    "border-chip-border bg-chip text-fg before:translate-y-[102%] before:bg-fg before:duration-[400ms] hover:border-fg hover:text-[#0a0a0a] hover:before:translate-y-0",
+    "border-chip-border bg-chip text-fg before:translate-y-[102%] before:bg-fg before:duration-[400ms] hover:border-fg hover:text-[#0a0a0a] hover:shadow-[inset_0_0_0_2px_#f5f5f5] hover:before:translate-y-0",
 } as const
 
 /** Control heights used site-wide: S 28, M 36, L 44 */
