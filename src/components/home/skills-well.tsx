@@ -1,6 +1,5 @@
 "use client"
 
-import { ArrowDown } from "lucide-react"
 import {
   motion,
   useMotionValueEvent,
@@ -27,7 +26,7 @@ export function SkillChip({
   return (
     <span
       className={cn(
-        "inline-flex items-center whitespace-nowrap rounded-full px-4 py-2.5 text-[14px] font-medium md:px-6 md:py-[15px] md:text-[18px]",
+        "inline-flex items-center whitespace-nowrap rounded-full h-9 px-4 text-[14px] font-medium lg:h-11 lg:px-5 lg:text-[16px]",
         skill.group === "ux"
           ? "bg-fg text-[#0a0a0a]"
           : "border border-chip-border bg-chip text-fg",
@@ -66,21 +65,16 @@ export function SkillsWell({ rows }: { rows: Skill[][] }) {
   return (
     <div
       ref={ref}
-      className="glass relative w-full rounded-[24px] shadow-[0_30px_70px_rgba(0,0,0,0.55)] md:h-[640px] md:rounded-[32px]"
+      className="glass relative w-full rounded-[24px]"
     >
-      <span aria-hidden className="etched pointer-events-none absolute inset-0 -z-10" />
+      <span aria-hidden className="reeded pointer-events-none absolute inset-0 -z-10" />
       <span aria-hidden className="sheen pointer-events-none absolute inset-0 -z-10" />
-      <p className="px-5 pt-5 text-[13px] text-dim md:absolute md:top-[27px] md:left-[31px] md:right-4 md:p-0 md:text-[14px]">
-        <ArrowDown aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" /> Keep scrolling and the skills drop in, row by row.
-        <span className="hidden md:inline"> You can drag them around.</span>
-      </p>
-
       <ul
         aria-label="Skills"
-        className="flex flex-col-reverse items-center gap-2 px-3 pt-6 pb-5 md:absolute md:inset-x-7 md:bottom-4 md:gap-0 md:p-0"
+        className="flex flex-col-reverse items-center gap-2.5 px-2.5 pt-7 pb-6 md:px-10 md:pt-30 md:pb-7"
       >
         {rows.map((row, r) => (
-          <li key={r} className="flex flex-wrap justify-center gap-x-1.5 gap-y-2 md:-mb-2 md:gap-0">
+          <li key={r} className="flex flex-wrap justify-center gap-x-1.5 gap-y-2.5 md:gap-x-2">
             {row.map((skill, i) => {
               const down = r < landed
               return (
@@ -89,12 +83,13 @@ export function SkillsWell({ rows }: { rows: Skill[][] }) {
                   drag={canDrag}
                   dragConstraints={ref}
                   dragElastic={0.15}
+                  whileHover={canDrag ? { scale: 1.05 } : undefined}
                   whileDrag={{ scale: 1.06, zIndex: 30, cursor: "grabbing" }}
                   initial={false}
                   animate={
                     down
                       ? { y: 0, opacity: 1, rotate: tilt(r, i) * tiltScale }
-                      : { y: -720, opacity: 0, rotate: tilt(r, i) * 3 * tiltScale }
+                      : { y: -420, opacity: 0, rotate: tilt(r, i) * 3 * tiltScale }
                   }
                   transition={
                     down
@@ -107,7 +102,7 @@ export function SkillsWell({ rows }: { rows: Skill[][] }) {
                         }
                       : { duration: 0 }
                   }
-                  className="inline-block select-none md:mx-0.5 md:cursor-grab"
+                  className="inline-block select-none md:cursor-grab"
                 >
                   <SkillChip skill={skill} />
                 </motion.span>

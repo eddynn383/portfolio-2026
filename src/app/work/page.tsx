@@ -1,39 +1,94 @@
-import { ArrowRight } from "lucide-react"
 import type { Metadata } from "next"
-import Image from "next/image"
 import { AnimatedTitle } from "@/components/site/animated-title"
-import { PillLink, Section } from "@/components/site/primitives"
-import { WorkPath } from "@/components/work/work-path"
-import { profile } from "@/content/profile"
+import { PageHero } from "@/components/site/page-hero"
+import { Closing, headingSizes, PathDot, PillLink, Section } from "@/components/site/primitives"
+import { ProjectCard, ProjectRow } from "@/components/work/project-card"
+import { Ribbon } from "@/components/work/ribbon"
+import { SwapIcon } from "@/components/site/swap-icon"
+import { chapters, projectCount, projects } from "@/content/projects"
+import { cn } from "@/lib/utils"
+
+const lead = `${projectCount[0].toUpperCase()}${projectCount.slice(1)} projects from nine years of work, latest first.`
 
 export const metadata: Metadata = {
   title: "Work path",
-  description: "Every project from nine years of work experience.",
+  description: lead,
 }
 
+/** Projects shown as large cards on phones; the rest become rows there */
+const LARGE_ON_PHONES = 5
+
 export default function WorkPage() {
+  const latest = projects.toReversed()
   return (
     <>
-      <WorkPath
-        title={
-          <AnimatedTitle
-            text="Work"
-            serif="path."
-            serifClassName="text-[1.11em]"
-            className="text-[clamp(56px,12.2vw,176px)] leading-[0.95] tracking-[-0.05em] glow-lg"
-          />
-        }
-        lead="Every project from nine years of work, from the very first one to the latest."
+      <PageHero
+        // Phones: leaves room for the latest project in the first screen
+        className="min-h-[calc(100svh-var(--nav-h)-430px)] justify-start pt-6 pb-10 md:pb-0"
+        title={<AnimatedTitle text="Work" serif="path." className={headingSizes.hero} />}
+        description={<p>{lead}</p>}
       />
-      <Section className="screen flex flex-col items-center gap-7 py-20 text-center">
-        <Image src="/figma/cta-dot.svg" alt="" width={68} height={68} unoptimized className="-my-6 animate-pulse" />
-        <h2 className="text-[clamp(42px,6.66vw,96px)] leading-none font-medium tracking-[-0.04em] text-fg glow">
-          The next chapter
-          <br />
-          <span className="font-display-serif text-[1.125em] tracking-[-0.02em]">could be yours.</span>
-        </h2>
-        <PillLink href={`mailto:${profile.email}`}>Start a project<ArrowRight aria-hidden className="size-[1.1em]" /></PillLink>
+
+      <Section className="md:pt-16">
+        <Ribbon>
+          {chapters.toReversed().map((c, n) => {
+            const items = latest.filter((p) => p.chapter === c.id)
+            const shown = items.filter((p) => p.image)
+            const rest = items.filter((p) => !p.image)
+            if (!items.length) return null
+            return (
+              <section
+                key={c.id}
+                aria-labelledby={`chapter-${c.id}`}
+                className={cn("relative flex flex-col gap-6 lg:flex-row lg:gap-15 xl:gap-20", n > 0 && "pt-22 lg:pt-30")}
+              >
+                <div data-head className="flex flex-col lg:w-60 lg:shrink-0 lg:self-start lg:pt-4 xl:w-80">
+                  <div className="flex items-center gap-4 lg:contents">
+                    <span data-dot className="h-fit w-fit lg:-ml-[8.5px]">
+                      <PathDot on={n === 0} />
+                    </span>
+                    <h2
+                      id={`chapter-${c.id}`}
+                      className="text-[34px] leading-[1.13] font-medium tracking-[-0.03em] lg:mt-6 lg:text-[36px] xl:text-[44px]"
+                    >
+                      {c.title}
+                    </h2>
+                  </div>
+                  <p className="mt-2 max-w-[290px] text-[16px] leading-[1.5] text-dim md:max-w-none md:text-[17px] lg:mt-2.5 lg:max-w-[290px]">
+                    {c.lead}
+                  </p>
+                </div>
+
+                <ul className="grid min-w-0 flex-1 gap-3 md:grid-cols-2 md:gap-5">
+                  {shown.map((p, i) => (
+                    <li key={p.slug} className={cn(i === 0 && "md:col-span-2")}>
+                      <ProjectCard
+                        p={p}
+                        eager={i === 0}
+                        sizes={i === 0 ? "(min-width: 1024px) 960px, 100vw" : "(min-width: 768px) 470px, 100vw"}
+                        className={cn("h-full", i >= LARGE_ON_PHONES && "max-md:hidden")}
+                      />
+                      {i >= LARGE_ON_PHONES ? <ProjectRow p={p} className="md:hidden" /> : null}
+                    </li>
+                  ))}
+                  {rest.map((p) => (
+                    <li key={p.slug} className="md:col-span-2">
+                      <ProjectRow p={p} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          })}
+        </Ribbon>
       </Section>
+
+      <Closing title="The next chapter" serif="could be yours.">
+        <PillLink href="/#contact">
+          Get in touch
+          <SwapIcon />
+        </PillLink>
+      </Closing>
     </>
   )
 }

@@ -1,6 +1,4 @@
-import { ArrowRight } from "lucide-react"
 import Image from "next/image"
-import Link from "next/link"
 import type { ReactNode } from "react"
 import { Figure, SplitRow } from "@/components/case-study/blocks"
 import { type DesignViewProps, designSystemChapters } from "@/components/case-study/design-system"
@@ -8,11 +6,13 @@ import { CaseCover, WorkCrumb } from "@/components/case-study/hero-bits"
 import { BeforeAfter, CaseStudyShell, Chapter } from "@/components/case-study/interactive"
 import { ScreenGallery } from "@/components/case-study/screen-gallery"
 import { AnimatedTitle } from "@/components/site/animated-title"
-import { PageHero } from "@/components/site/page-hero"
-import { headingSizes } from "@/components/site/primitives"
+import { DisplayHeading, GlassCard, PillLink } from "@/components/site/primitives"
 import { Reveal } from "@/components/site/reveal"
 import { List } from "@/components/site/list"
+import { ProjectCard } from "@/components/work/project-card"
+import { SwapIcon } from "@/components/site/swap-icon"
 import { type CaseStudy, type Shot } from "@/content/case-studies"
+import { projects } from "@/content/projects"
 import { cn } from "@/lib/utils"
 
 
@@ -26,7 +26,7 @@ function ShotFigure({ f, className }: { f: Shot; className?: string }) {
           src={f.src}
           alt={f.alt}
           fill
-          sizes="(min-width: 1280px) 1040px, 100vw"
+          sizes="(min-width: 1440px) 1360px, 100vw"
           className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.015]"
         />
       </div>
@@ -40,24 +40,26 @@ const isDraft = (t?: string) => !t || t.trim().startsWith("[")
 /** A numbered chapter of either view; `body` gets its number for figure labels */
 export type ChapterDef = { id: string; label: string; title: string; body: (n: number) => ReactNode }
 
-/** Renders chapters as accordions — title, a short description, + / − — the first one open */
-function Chapters({ items }: { items: ChapterDef[] }) {
+/** Renders chapters as accordions: title, a short description, + / −; `open` starts expanded */
+function Chapters({ items, open }: { items: ChapterDef[]; open: string }) {
   return (
-    <div className="relative isolate border-b border-white/10">
-      {/* Solid ground under the accordion: hides the page grid, fades out at the edges.
-          One mask only (vertical); the side fade is a gradient — mask-composite isn't reliable on Android. */}
+    <div className="relative isolate border-b border-white/14">
+      {/* Solid ground behind the accordion, as wide as the window: the page grid
+          fades out above it and comes back below, so its lines never meet the
+          accordion's. A plain gradient, no mask (unreliable on Android). */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-x-5 -inset-y-20 -z-10 md:-inset-x-24 md:-inset-y-28"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, transparent, #0c0c0c var(--fade-x), #0c0c0c calc(100% - var(--fade-x)), transparent)",
-          maskImage: "linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent)",
-          WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 96px, #000 calc(100% - 96px), transparent)",
-        }}
+        className="pointer-events-none absolute -inset-y-28 left-1/2 -z-10 w-screen -translate-x-1/2 bg-[linear-gradient(180deg,rgba(12,12,12,0),#0c0c0c_100px,#0c0c0c_calc(100%-100px),rgba(12,12,12,0))]"
       />
       {items.map((c, i) => (
-        <Chapter key={c.id} id={c.id} group={items[0].id} title={c.label} description={c.title} defaultOpen={i === 0}>
+        <Chapter
+          key={c.id}
+          id={c.id}
+          group={items[0].id}
+          title={c.label}
+          description={c.title}
+          defaultOpen={c.id === open}
+        >
           {c.body(i + 1)}
         </Chapter>
       ))}
@@ -65,13 +67,52 @@ function Chapters({ items }: { items: ChapterDef[] }) {
   )
 }
 
-const tocOf = (items: ChapterDef[]) => items.map((c) => ({ id: c.id, label: c.label }))
+/** Title + text cards under one heading */
+function Cards({ title, items }: { title: string; items: { title: string; text: string }[] }) {
+  return (
+    <div className="flex flex-col gap-5 md:gap-7">
+      <Reveal>
+        <h3 className="text-[34px] leading-[1.13] font-medium tracking-[-0.03em] md:text-[44px]">{title}</h3>
+      </Reveal>
+      <ul
+        className={cn(
+          "grid gap-3 md:grid-cols-2 md:gap-5",
+          items.length % 2 === 0 && items.length % 3 !== 0 ? "xl:grid-cols-4" : "lg:grid-cols-3",
+          items.length === 2 && "xl:grid-cols-2",
+          items.length === 5 && "xl:grid-cols-5"
+        )}
+      >
+        {items.map((s, i) => (
+          <li key={s.title}>
+            <Reveal delay={(i % 3) * 0.06} className="h-full">
+              <GlassCard tilt={false} className="flex h-full flex-col gap-1.5 rounded-[18px] px-[22px] pt-5 pb-6">
+                <p className="text-[20px] leading-[1.3] font-medium tracking-[-0.015em] md:text-[22px]">{s.title}</p>
+                <p className="text-[16px] leading-[1.5] text-dim md:text-[17px]">{s.text}</p>
+              </GlassCard>
+            </Reveal>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+const idsOf = (items: ChapterDef[]) => items.map((c) => c.id)
+
+/** Longer names get a smaller size, so they stay on one or two lines */
+const titleSize = (t: string) =>
+  t.length <= 5
+    ? "text-[clamp(88px,13.9vw,200px)] leading-[0.92]"
+    : t.length <= 10
+      ? "text-[clamp(60px,10vw,144px)] leading-[0.95]"
+      : "text-[clamp(52px,8.4vw,120px)] leading-[0.95]"
 
 /**
  * Case study page — one template for products, new features, UX fixes and
- * facelifts: Overview · Context · Approach · Solution · Constraints · Outcome.
- * Empty chapters are left out. With `design`, a "Case study / Design system"
- * switch shows under the cover; both views use the same numbered chapters.
+ * facelifts. In plain view: title, one line, cover, overview and role. Then the
+ * chapters: Context · Approach · Solution · Constraints · Outcome. Empty
+ * chapters are left out. With `design`, a "Case study / Design system"
+ * switch shows under the cover; both views use the same chapters.
  */
 export function CaseStudyPage({
   cs,
@@ -86,58 +127,54 @@ export function CaseStudyPage({
   const first = cs.figures[0]
   const shots = cs.figures.filter((f): f is Shot & { src: string } => Boolean(f.src))
 
+  // The cover isn't repeated in the gallery
+  const gallery = cover ? shots : shots.filter((f) => f !== first)
+
   const hero = (
-    <PageHero
-      className="min-h-0 px-0 md:min-h-[calc(100svh-var(--nav-h))] md:px-0"
-      top={<WorkCrumb slug={cs.slug} />}
-      visual={
-        <CaseCover
-          slug={cs.slug}
-          src={cover ? undefined : first?.src}
-          width={first?.width}
-          height={first?.height}
-          alt={first?.alt}
-          label={cs.live?.label}
-          href={cs.live?.href}
-        >
-          {cover}
-        </CaseCover>
-      }
-      scrollCueClassName="hidden md:flex"
-      title={<AnimatedTitle text={cs.title} className={headingSizes.hero} />}
-      scrollTo="overview"
-      scrollLabel="Scroll to read the story"
-    />
+    <header className="pt-4 md:pt-6">
+      <WorkCrumb slug={cs.slug} />
+      <div className="mt-6 flex flex-col gap-4 lg:mt-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+        <AnimatedTitle text={cs.title} className={cn("tracking-[-0.05em] glow-lg lg:-ml-1.5", titleSize(cs.title))} />
+        {cs.highlight ? (
+          <p className="text-[21px] leading-[1.42] tracking-[-0.01em] md:text-[26px] lg:w-[41%] lg:shrink-0 lg:pb-4 xl:text-[30px]">
+            {cs.highlight}
+          </p>
+        ) : null}
+      </div>
+      <CaseCover
+        className="mt-8 md:mt-14"
+        slug={cs.slug}
+        src={cover ? undefined : first?.src}
+        width={first?.width}
+        height={first?.height}
+        alt={first?.alt}
+        label={cs.live?.label}
+        href={cs.live?.href}
+      >
+        {cover}
+      </CaseCover>
+      <section id="overview" aria-label="Overview" className="scroll-mt-10 pt-8 md:pt-18">
+        <p className="max-w-[1000px] text-[21px] leading-[1.42] tracking-[-0.01em] md:text-[26px] xl:text-[30px]">
+          {cs.overview[0]}
+        </p>
+        <div className="mt-5 flex max-w-[680px] flex-col gap-4 text-[16px] leading-[1.55] text-dim md:mt-8 md:text-[17px]">
+          {cs.overview.slice(1).map((t) => (
+            <p key={t}>{t}</p>
+          ))}
+        </div>
+        <dl className="mt-8 grid gap-[18px] text-[16px] leading-[1.5] md:mt-16 md:grid-cols-2 md:gap-x-5 md:gap-y-8 md:text-[17px] lg:grid-cols-4">
+          {cs.meta.map((m) => (
+            <div key={m.label} className="flex flex-col gap-1 md:pr-8">
+              <dt className="font-medium">{m.label}</dt>
+              <dd className="text-dim">{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </header>
   )
 
   const story: ChapterDef[] = [
-    {
-      id: "overview",
-      label: "Overview",
-      title: "At a glance.",
-      body: () => (
-        <Reveal>
-          <div className="flex flex-col-reverse gap-12 md:flex-row md:gap-16">
-            <dl className="grid grid-cols-1 gap-7 sm:grid-cols-2 md:flex md:w-[220px] md:shrink-0 md:flex-col md:gap-8 lg:w-[300px]">
-              {cs.meta.map((m) => (
-                <div key={m.label} className="flex flex-col gap-2 text-[15px]">
-                  <dt className="font-medium text-fg">{m.label}</dt>
-                  <dd className="leading-[1.6] text-dim">{m.value}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="flex min-w-0 flex-1 flex-col gap-6">
-              <div className="flex max-w-[676px] flex-col gap-5 text-[16px] leading-[1.65] text-dim md:text-[17px]">
-                {cs.highlight ? <p className="font-medium text-fg">{cs.highlight}</p> : null}
-                {cs.overview.map((t) => (
-                  <p key={t}>{t}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      ),
-    },
     {
       id: "context",
       label: "Context",
@@ -185,16 +222,7 @@ export function CaseStudyPage({
       body: (n) => (
         <>
           {cs.approach ? (
-            <ol className="grid gap-4 md:grid-cols-2">
-              {cs.approach.steps.map((s, i) => (
-                <li key={s.title} className="h-full">
-                  <Reveal delay={(i % 2) * 0.06} className="panel flex h-full flex-col gap-2.5 rounded-[20px] p-6">
-                    <span className="text-[18px] font-medium text-fg">{s.title}</span>
-                    <span className="text-[15px] leading-[1.55] text-dim">{s.text}</span>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
+            <Cards title="Step by step" items={cs.approach.steps} />
           ) : null}
           {cs.stack?.length ? (
             <Figure n={`${n}.0`} caption="Numbers from the repository." tag="Data" className="p-6 md:p-12">
@@ -251,57 +279,15 @@ export function CaseStudyPage({
           </Figure>
         ) : null}
 
-        {/* Every screen with an image, the cover's included, so the gallery is complete */}
-        {shots.length > 1 ? (
+        {gallery.length > 1 ? (
           <Reveal className="min-w-0">
-            <ScreenGallery shots={shots} title={cs.title} />
+            <ScreenGallery shots={gallery} title={cs.title} />
           </Reveal>
-        ) : cover ? (
-          shots.map((f) => <ShotFigure key={f.n} f={f} />)
-        ) : null}
-
-        {cs.flow ? (
-          <>
-            <SplitRow title={cs.flow.title}>
-              <p>{cs.flow.caption}</p>
-            </SplitRow>
-            <ol
-              className={cn(
-                "grid gap-4",
-                cs.flow.steps.length === 3 && "md:grid-cols-3",
-                cs.flow.steps.length === 4 && "sm:grid-cols-2 lg:grid-cols-4",
-                cs.flow.steps.length >= 5 && "sm:grid-cols-2 lg:grid-cols-3"
-              )}
-            >
-              {cs.flow.steps.map((s, i) => (
-                <li key={s.title} className="h-full">
-                  <Reveal delay={i * 0.08} className="panel flex h-full flex-col gap-2.5 rounded-[20px] p-6">
-                    <span className="text-[18px] font-medium text-fg">{s.title}</span>
-                    <span className="text-[15px] leading-[1.55] text-dim">{s.text}</span>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
-          </>
-        ) : null}
-
-        {cs.features?.length ? (
-          <>
-            <SplitRow title="Features.">
-              <p>What users can do. I designed and built each one end to end.</p>
-            </SplitRow>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {cs.features.map((f, i) => (
-                <Reveal key={f.title} delay={(i % 3) * 0.06} className="h-full">
-                  <div className="panel flex h-full flex-col gap-2.5 rounded-[20px] p-6">
-                    <p className="text-[18px] font-medium text-fg">{f.title}</p>
-                    <p className="text-[15px] leading-[1.55] text-dim">{f.text}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </>
-        ) : null}
+        ) : (
+          gallery.map((f) => <ShotFigure key={f.n} f={f} />)
+        )}
+        {cs.flow ? <Cards title={cs.flow.title.replace(/\.$/, "")} items={cs.flow.steps} /> : null}
+        {cs.features?.length ? <Cards title="What people can do" items={cs.features} /> : null}
       </>
     ),
   })
@@ -359,18 +345,21 @@ export function CaseStudyPage({
 
   const designChapters = design ? designSystemChapters(design) : undefined
 
+  const next = projects.find((p) => cs.next.href === `/work/${p.slug}`)
   const after = (
-    <section className="screen items-center gap-4 py-16 text-center md:py-24">
-      <p className="text-[12px] font-medium tracking-[0.1em] text-dim uppercase">Next case study</p>
-      <Link
-        href={cs.next.href}
-        className="group text-[clamp(44px,6.7vw,96px)] leading-[1.2] font-medium tracking-[-0.04em] text-balance text-fg glow transition-[text-shadow] hover:[text-shadow:0_0_50px_rgba(255,255,255,0.5)]"
-      >
-        {cs.next.title}{" "}
-        <span className="inline-block transition-transform duration-300 group-hover:translate-x-3">
-          <ArrowRight aria-hidden className="inline-block size-[1em] shrink-0 align-[-0.125em]" />
-        </span>
-      </Link>
+    <section className="flex flex-col gap-5 pt-28 pb-18 md:pt-50 md:pb-32 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pb-40">
+      <div className="contents lg:flex lg:flex-col lg:items-start lg:gap-8">
+        <DisplayHeading serif="case study." serifClassName="lg:block" className="max-md:text-[34px]">
+          Next
+        </DisplayHeading>
+        <PillLink href="/#contact" className="max-lg:order-last md:max-lg:w-fit">
+          Get in touch
+          <SwapIcon />
+        </PillLink>
+      </div>
+      {next ? (
+        <ProjectCard p={next} sizes="(min-width: 1024px) 720px, 100vw" className="lg:w-[54%] lg:max-w-[720px]" />
+      ) : null}
     </section>
   )
 
@@ -378,10 +367,10 @@ export function CaseStudyPage({
     <CaseStudyShell
       accent={cs.accent}
       hero={hero}
-      story={<Chapters items={story} />}
-      design={designChapters ? <Chapters items={designChapters} /> : undefined}
-      storyToc={tocOf(story)}
-      designToc={designChapters ? tocOf(designChapters) : undefined}
+      story={<Chapters items={story} open="solution" />}
+      design={designChapters ? <Chapters items={designChapters} open="colour" /> : undefined}
+      storyIds={idsOf(story)}
+      designIds={designChapters ? idsOf(designChapters) : []}
       after={after}
     />
   )

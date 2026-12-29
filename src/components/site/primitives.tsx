@@ -3,35 +3,13 @@ import type { ComponentProps, ReactNode } from "react"
 import { TiltSurface } from "@/components/site/tilt-surface"
 import { cn } from "@/lib/utils"
 
-/* Small uppercase label above sections — "01 — Studies" */
-export function Eyebrow({
-  className,
-  ...props
-}: ComponentProps<"p">) {
-  return (
-    <p
-      className={cn(
-        "text-[12px] font-medium uppercase tracking-[0.08em] text-dim md:text-[13px]",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
 export const headingSizes = {
   /* Page titles: "Always learning." 160/180 */
-  hero: "text-[clamp(52px,11.1vw,160px)] leading-[0.95] tracking-[-0.05em] glow-lg",
-  /* "The path so far." / "A bit more about me." 104/116 */
-  xl: "text-[clamp(46px,7.2vw,104px)] leading-[1.02] tracking-[-0.04em] glow",
-  /* CTA headings 96/108 */
-  cta: "text-[clamp(42px,6.66vw,96px)] leading-none tracking-[-0.04em] glow",
-  /* Section titles "Where it all started." 88/98 */
-  lg: "text-[clamp(40px,6.1vw,88px)] leading-[1.05] tracking-[-0.04em] glow-sm",
-  /* "Skills that fall into place." 72/80 */
-  md: "text-[clamp(36px,5vw,72px)] leading-[1.05] tracking-[-0.03em] glow-sm",
+  hero: "text-[clamp(60px,11.1vw,160px)] leading-[0.97] tracking-[-0.05em] glow-lg",
+  /* Section titles "From tourism to AI." 88/92 */
+  lg: "text-[clamp(42px,6.1vw,88px)] leading-[1.045] tracking-[-0.04em]",
   /* Card titles "On my desk right now." 44/50 */
-  sm: "text-[clamp(30px,3.06vw,44px)] leading-[1.1] tracking-[-0.03em]",
+  sm: "text-[clamp(32px,3.06vw,44px)] leading-[1.1] tracking-[-0.03em]",
 } as const
 
 /**
@@ -45,7 +23,7 @@ export function DisplayHeading({
   children,
   className,
   serifClassName,
-  breakBeforeSerif,
+  stack,
 }: {
   as?: "h1" | "h2" | "h3" | "p"
   size?: keyof typeof headingSizes
@@ -53,7 +31,8 @@ export function DisplayHeading({
   children?: ReactNode
   className?: string
   serifClassName?: string
-  breakBeforeSerif?: boolean
+  /** The serif part always starts its own line */
+  stack?: boolean
 }) {
   return (
     <Tag
@@ -64,12 +43,12 @@ export function DisplayHeading({
       )}
     >
       {children}
-      {children && serif && !breakBeforeSerif ? " " : null}
-      {breakBeforeSerif ? <br /> : null}
+      {children && serif ? " " : null}
       {serif ? (
         <span
           className={cn(
             "font-display-serif text-[1.12em] tracking-[-0.02em]",
+            stack && "block",
             serifClassName
           )}
         >
@@ -103,38 +82,55 @@ export function GlassCard({
   )
 }
 
-/* Pill chip */
-export function Chip({
-  className,
-  variant = "glass",
-  ...props
-}: ComponentProps<"span"> & { variant?: "glass" | "tag" | "solid" }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center whitespace-nowrap rounded-full font-medium text-fg",
-        variant === "glass" &&
-          "border border-white/14 bg-white/5 px-4 py-[9px] text-[14px] backdrop-blur-[6px]",
-        variant === "tag" &&
-          "border border-[#2e2e2e] bg-[rgba(46,46,46,0.5)] px-3.5 py-[7px] text-[13px] backdrop-blur-[2px]",
-        variant === "solid" && "bg-fg px-4 py-[9px] text-[14px] text-[#0a0a0a]",
-        className
-      )}
-      {...props}
-    />
+export const pillVariants = {
+  // A glint crosses the button
+  primary:
+    "border-transparent bg-fg text-[#0a0a0a] before:-translate-x-full before:skew-x-[-20deg] before:bg-[linear-gradient(90deg,transparent,rgba(0,0,0,0.16),transparent)] hover:shadow-[0_0_28px_rgba(255,255,255,0.35)] hover:before:translate-x-full before:duration-0 hover:before:duration-700",
+  // White rises from the bottom edge
+  ghost:
+    "border-chip-border bg-chip text-fg before:translate-y-[102%] before:bg-fg before:duration-[400ms] hover:border-fg hover:text-[#0a0a0a] hover:before:translate-y-0",
+} as const
+
+/** Control heights used site-wide: S 28, M 36, L 44 */
+export const pillSizes = {
+  S: "h-7 px-3 text-[13px]",
+  M: "h-9 px-4 text-[14px]",
+  L: "h-11 px-5 text-[16px]",
+} as const
+
+export function pillClass(
+  variant: keyof typeof pillVariants = "primary",
+  size: keyof typeof pillSizes = "L",
+  className?: string
+) {
+  return cn(
+    "group/pill relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full border font-medium transition-[color,border-color,box-shadow,scale] duration-300 outline-none before:absolute before:inset-0 before:-z-10 before:transition-transform before:ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.96] active:duration-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ink [&_svg]:size-4",
+    pillVariants[variant],
+    pillSizes[size],
+    className
   )
 }
 
-const pillVariants = {
-  primary: "bg-fg text-[#0a0a0a] hover:bg-white hover:shadow-[0_0_30px_rgba(255,255,255,0.35)]",
-  ghost:
-    "border border-white/12 bg-[rgba(46,46,46,0.5)] text-fg backdrop-blur-[2px] hover:bg-white/12",
-} as const
+/** The square caret of the logo, blinking at the end of a button's label on hover */
+export function CaretLabel({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <span className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/pill:-translate-x-[5px]">
+        {children}
+      </span>
+      <span
+        aria-hidden
+        className="absolute right-[9px] size-[7px] scale-0 bg-current transition-[scale] duration-300 group-hover/pill:scale-100 group-hover/pill:animate-[caret-blink_1s_steps(1)_0.4s_infinite]"
+      />
+    </>
+  )
+}
 
-/* Large rounded call-to-action link */
+/* Rounded call-to-action link */
 export function PillLink({
   href,
   variant = "primary",
+  size = "L",
   className,
   children,
   external,
@@ -142,13 +138,10 @@ export function PillLink({
 }: Omit<ComponentProps<typeof Link>, "href"> & {
   href: string
   variant?: keyof typeof pillVariants
+  size?: keyof typeof pillSizes
   external?: boolean
 }) {
-  const cls = cn(
-    "inline-flex items-center justify-center gap-2 whitespace-pre rounded-full px-7 py-4 text-[16px] font-medium transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-[30px] md:py-[18px] md:text-[17px]",
-    pillVariants[variant],
-    className
-  )
+  const cls = pillClass(variant, size, className)
   if (external || href.startsWith("mailto:") || href.startsWith("http")) {
     return (
       <a
@@ -165,6 +158,36 @@ export function PillLink({
     <Link href={href} className={cls} {...props}>
       {children}
     </Link>
+  )
+}
+
+/** Closing section of a page: a statement on the left, what to do next on the right */
+export function Closing({ title, serif, children }: { title: string; serif: string; children: ReactNode }) {
+  return (
+    <Section className="flex flex-col gap-7 pt-28 pb-18 md:pt-40 md:pb-32 lg:flex-row lg:items-end lg:justify-between lg:pt-50 lg:pb-40">
+      <DisplayHeading serif={serif} stack>
+        {title}
+      </DisplayHeading>
+      <div className="flex flex-col gap-3 sm:flex-row lg:pb-4">{children}</div>
+    </Section>
+  )
+}
+
+/** Round icon button (arrows of the carousels, + / − of the accordion) */
+export const roundButton =
+  "flex size-11 shrink-0 items-center justify-center rounded-full border border-chip-border bg-chip cursor-pointer text-fg transition-[color,background-color,border-color,scale] outline-none hover:border-fg hover:bg-fg hover:text-[#0a0a0a] active:scale-90 focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40"
+
+/** Dot of a path or timeline. `on` = the latest step. */
+export function PathDot({ on, className }: { on?: boolean; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "relative block size-[18px] shrink-0 rounded-full",
+        on ? "bg-fg shadow-[0_0_20px_rgba(255,255,255,0.8)]" : "border border-white/45 bg-ink",
+        className
+      )}
+    />
   )
 }
 

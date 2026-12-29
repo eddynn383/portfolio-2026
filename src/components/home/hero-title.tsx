@@ -74,7 +74,7 @@ export function HeroTitle() {
     <h1 className="text-[clamp(32px,calc((100vw-40px)/8.6),64px)] leading-[1.02] font-medium tracking-[-0.04em] text-fg glow md:text-[min(104px,calc((min(100vw,1440px)-80px)/13.8))]">
       <span className="block">
         {Word({ text: "Hi," })}
-        {Word({ text: "I'm" })}
+        {Word({ text: "I’m" })}
         {Word({ text: "Eduard." })}
       </span>
       <span className="block md:whitespace-nowrap">

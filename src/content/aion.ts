@@ -61,8 +61,8 @@ export const aionCase: CaseStudy = {
     "A furniture studio in one app, with five modes that take you from the first line to the final render.",
   figures: [
     shot("model", "0.1", "Aion in Model mode: a kitchen with one base unit selected and its dimensions in the Inspector"),
-    shot("cutlist", "0.2", "Cut list with boards, raw sheets and hardware counted from the kitchen cabinets"),
-    shot("animate", "0.3", "Animate mode: a timeline that opens the kitchen doors one after another"),
+    shot("animate", "0.2", "Animate mode: a timeline that opens the kitchen doors one after another"),
+    shot("cutlist", "0.3", "Cut list with boards, raw sheets and hardware counted from the kitchen cabinets"),
     shot("interact", "0.4", "Interaction editor with rules built from blocks, such as When I click, Play animation"),
     shot("render", "0.5", "Rendering mode: a furnished two-storey house in daylight"),
     shot("final", "0.6", "Final image of the kitchen, rendered in Aion with the precise engine", 1920, 1080),

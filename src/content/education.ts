@@ -9,63 +9,49 @@ export const milestones = [
   { title: "Now", detail: "Still learning ↗", current: true },
 ]
 
-export const studies: {
-  kicker: string
-  period: string
-  field: string
-  degree: string
-  school: string
-  text?: string
-}[] = [
+/** Latest first */
+export const studies: { period: string; field: string; detail: string; note?: string }[] = [
   {
-    kicker: "Master's",
-    period: "Oct 2025 — Present",
+    period: "2025 to present",
     field: "Artificial Intelligence",
-    degree: "Master's · Computer Science",
-    school: "Faculty of Sciences, University of Craiova",
+    detail: "Master’s, Faculty of Sciences, University of Craiova",
   },
   {
-    kicker: "University",
-    period: "Oct 2023 — Jun 2025",
+    period: "2023 to 2025",
     field: "Computer Science",
-    degree: "Bachelor's · Computer Science",
-    school: "Faculty of Sciences, University of Craiova",
+    detail: "Bachelor’s, Faculty of Sciences, University of Craiova",
   },
   {
-    kicker: "University",
-    period: "Oct 2017 — Jun 2019",
+    period: "2017 to 2019",
     field: "Computer Science",
-    degree: "Bachelor's · Computer Science",
-    school: "Faculty of Sciences, University of Craiova",
-    text: "I had to pause my studies for personal reasons.",
+    detail: "Bachelor’s, first years, University of Craiova",
+    note: "I had to pause my studies for personal reasons.",
   },
   {
-    kicker: "High school",
-    period: "2009 — 2013",
+    period: "2009 to 2013",
     field: "Tourism",
-    degree: "Vocational · Tourism services technician",
-    school: "“Constantin Brâncuși” Technical College of Arts and Crafts, Craiova",
+    detail: "Tourism services technician, “Constantin Brâncuși” Technical College, Craiova",
   },
 ]
 
-export const certifications = [
-  { area: "Accessibility", title: "[e.g. IAAP CPACC]", meta: "[Issuer] · [Year]", href: "#" },
-  { area: "UX", title: "[e.g. UX design certificate]", meta: "[Issuer] · [Year]", href: "#" },
-  { area: "Front-end", title: "[e.g. React / Next.js course]", meta: "[Issuer] · [Year]", href: "#" },
-  { area: "Research", title: "[e.g. Usability testing course]", meta: "[Issuer] · [Year]", href: "#" },
-  { area: "Design systems", title: "[e.g. Design tokens workshop]", meta: "[Issuer] · [Year]", href: "#" },
-  { area: "Other", title: "[Certification]", meta: "[Issuer] · [Year]", href: "#" },
+/** `href` (optional) opens the credential */
+export type Entry = { title: string; meta?: string; href?: string }
+
+export const certifications: Entry[] = [
+  { title: "[e.g. IAAP CPACC]", meta: "[Issuer], [Year]" },
+  { title: "[e.g. UX design certificate]", meta: "[Issuer], [Year]" },
+  { title: "[e.g. React / Next.js course]", meta: "[Issuer], [Year]" },
+  { title: "[e.g. Usability testing course]", meta: "[Issuer], [Year]" },
 ]
 
-export const currentlyLearning = [
-  "[Advanced Next.js patterns]",
-  "[Motion with GSAP]",
-  "[Inclusive research]",
-  "[Topic]",
+export const currentlyLearning: Entry[] = [
+  { title: "[Advanced Next.js patterns]" },
+  { title: "[Motion with GSAP]" },
+  { title: "[Inclusive research]" },
 ]
 
-export const resources = [
-  { title: "[Book title]", source: "[Author]" },
-  { title: "[Talk / conference]", source: "[Speaker · Event]" },
-  { title: "[Course / newsletter]", source: "[Source]" },
+export const resources: Entry[] = [
+  { title: "[Book title]", meta: "[Author]" },
+  { title: "[Talk or conference]", meta: "[Speaker, event]" },
+  { title: "[Course or newsletter]", meta: "[Source]" },
 ]

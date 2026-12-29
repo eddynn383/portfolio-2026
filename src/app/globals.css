@@ -21,7 +21,7 @@
   --font-serif: var(--font-instrument-serif);
   --color-ink: #080808;
   --color-fg: #f5f5f5;
-  --color-dim: #8c8c8c;
+  --color-dim: #9a9a9a;
   --color-line: #222222;
   --color-chip: #1c1c1c;
   --color-chip-border: #3a3a3a;
@@ -110,7 +110,7 @@
   --secondary: rgba(46, 46, 46, 0.5);
   --secondary-foreground: #f5f5f5;
   --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: #8c8c8c;
+  --muted-foreground: #9a9a9a;
   --accent: rgba(255, 255, 255, 0.12);
   --accent-foreground: #f5f5f5;
   --destructive: oklch(0.704 0.191 22.216);
@@ -176,39 +176,30 @@
   text-shadow: 0 0 48px rgba(255, 255, 255, 0.3);
 }
 
-/* Opaque reeded glass card */
-/* Full-viewport sections: at least one screen tall, content centred vertically */
-:root { --nav-h: 84px; }
-@media (min-width: 768px) { :root { --nav-h: 92px; } }
-@media (min-width: 1024px) { :root { --nav-h: 112px; } }
-
-/* Phones: sections size to their content; only the first one (PageHero /
-   screen-first) fills the screen. */
-@utility screen {
-  @media (min-width: 768px) {
-    min-height: 100svh;
+/* --cell: one square of the page grid; --gutter: page margin. The grid starts at
+   the gutter, so content edges, dots and paths land exactly on its lines.
+   Phones fit five squares between the gutters, whatever their width. */
+:root {
+  --nav-h: 72px;
+  --gutter: 20px;
+  --cell: calc((100vw - 2 * var(--gutter)) / 5);
+}
+@media (min-width: 768px) {
+  :root {
+    --nav-h: 88px;
+    --gutter: 40px;
+    --cell: 80px;
   }
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
-/* First section sits under the in-flow nav */
-@utility screen-first {
-  min-height: calc(100svh - var(--nav-h));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
+/* Opaque glass: the page grid never shows through a card, and there is no
+   backdrop blur to repaint while scrolling. */
 @utility glass {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: rgba(21, 21, 21, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  /* Blur what's behind (the background grid) so text stays readable */
-  @apply backdrop-blur-[18px];
+  background-color: #131313;
+  border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow: 0 24px 60px 0 rgba(0, 0, 0, 0.5);
 }
 
@@ -218,15 +209,6 @@
     90deg,
     transparent 0 6px,
     rgba(255, 255, 255, 0.055) 6px 7px
-  );
-}
-
-/* Etched diagonal pattern: 45deg lines every ~10px */
-@utility etched {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0 9px,
-    rgba(255, 255, 255, 0.05) 9px 10px
   );
 }
 
@@ -241,22 +223,13 @@
 }
 
 @utility panel {
-  background-color: rgba(17, 17, 17, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  @apply backdrop-blur-[18px];
+  background-color: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 @keyframes soft-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.55; transform: scale(0.85); }
-}
-@keyframes dash-flow {
-  to { stroke-dashoffset: -24; }
-}
-@keyframes drift {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  33% { transform: translate(2px, -4px) rotate(-0.6deg); }
-  66% { transform: translate(-2px, 3px) rotate(0.6deg); }
 }
 @keyframes soft-glow {
   0%, 100% { box-shadow: 0 0 18px rgba(255, 255, 255, 0.7); }
@@ -281,12 +254,31 @@
   50% { opacity: 0; }
 }
 
-/* Side fade of the ground under case-study accordions: none on phones */
-:root {
-  --fade-x: 0px;
+/* ---------- Pictograms made of grid squares ---------- */
+@keyframes px-in {
+  from { opacity: 0; }
 }
-@media (min-width: 768px) {
-  :root {
-    --fade-x: 72px;
+@keyframes px-wave {
+  40% { opacity: 0.25; }
+}
+.px-cell {
+  animation: px-in 0.25s var(--d, 0ms) both;
+}
+.pixel-glyph[data-state="off"] rect {
+  opacity: 0;
+}
+.pixel-glyph[data-state="drawing"] rect {
+  animation: px-in 0.25s var(--d) both;
+}
+@media (hover: hover) {
+  .group\/tilt:hover .pixel-glyph[data-state="on"] rect {
+    animation: px-wave 0.5s var(--w) ease-in-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .px-cell,
+  .pixel-glyph rect {
+    animation: none !important;
+    opacity: 1 !important;
   }
 }

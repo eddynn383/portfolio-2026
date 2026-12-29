@@ -39,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`dark ${inter.variable} ${instrumentSerif.variable} ${geistMono.variable} antialiased`}
     >
       <body className="relative min-h-dvh overflow-x-clip bg-ink font-sans text-fg">
