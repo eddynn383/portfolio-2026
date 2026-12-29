@@ -91,8 +91,8 @@ export function ElmidoComponents() {
       <div className="flex flex-col gap-3">
         {[
           { title: "Advanced React Patterns", sub: "by Alex Johnson · 4.9", chip: "Enrolled", Icon: BookOpen },
-          { title: "Your Learning Streak", sub: "14 days in a row — keep it up!", chip: "+120 XP", Icon: Flame },
-          { title: "Quiz Score", sub: "Data Science Basics — Module 3", chip: "92%", Icon: Target },
+          { title: "Your Learning Streak", sub: "14 days in a row. Keep it up!", chip: "+120 XP", Icon: Flame },
+          { title: "Quiz Score", sub: "Data Science Basics · Module 3", chip: "92%", Icon: Target },
         ].map((c) => (
           <div key={c.title} className="flex items-center gap-4 rounded-[16px] border border-white/25 bg-white/10 p-4 transition hover:bg-white/15">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-white/20 text-white">

@@ -124,7 +124,10 @@ export function designSystemChapters({ ds, components, afterPrinciples = [], end
                     <span className={cn("text-[88px] leading-none font-semibold tracking-[-0.04em] text-fg md:text-[120px]", f.className)}>
                       Aa
                     </span>
-                    <span className="text-[18px] font-medium text-fg md:text-[20px]">{f.name}</span>
+                    {/* A name in [brackets] still needs confirming: show only the role */}
+                    {f.name.startsWith("[") ? null : (
+                      <span className="text-[18px] font-medium text-fg md:text-[20px]">{f.name}</span>
+                    )}
                     <span className="text-[13px] text-dim">{f.role}</span>
                   </div>
                 ))}
@@ -170,7 +173,7 @@ export function designSystemChapters({ ds, components, afterPrinciples = [], end
       body: (n) => (
         <>
           <SplitRow title="How it’s checked.">
-            <p>Every key colour pair against WCAG 2.2 — the ratios below are computed from the tokens, not guessed.</p>
+            <p>Key colour pairs checked against WCAG 2.2. The ratios are calculated from the tokens.</p>
           </SplitRow>
           <Figure n={`${n}.0`} caption="Contrast checks." tag="Computed" className="p-6 md:p-16">
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

@@ -24,8 +24,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Eduard Boboc — UX designer & front-end developer",
-    template: "%s — Eduard Boboc",
+    default: "Eduard Boboc · UX designer & front-end developer",
+    template: "%s · Eduard Boboc",
   },
   description:
     "UX designer & front-end developer with 9 years of experience. Accessible design systems, React & Next.js. Available for freelance projects.",
@@ -39,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`dark ${inter.variable} ${instrumentSerif.variable} ${geistMono.variable} antialiased`}
     >
       <body className="relative min-h-dvh overflow-x-clip bg-ink font-sans text-fg">

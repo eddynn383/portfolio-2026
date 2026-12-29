@@ -1,32 +1,25 @@
-import { profile } from "@/content/profile"
+import { externalLinks, profile } from "@/content/profile"
 
 export function SiteFooter() {
-  const year = profile.copyrightYear
-  const links = [
-    { label: "LinkedIn", href: profile.links.linkedin },
-    { label: "GitHub", href: profile.links.github },
-    { label: "Résumé", href: profile.links.resume },
-  ]
   return (
-    <footer className="flex flex-col-reverse items-center gap-3 px-5 py-8 text-[13px] text-dim md:flex-row md:justify-between md:px-10">
+    <footer className="flex flex-col gap-3 px-5 pt-8 pb-10 text-[15px] leading-[22px] text-dim md:flex-row md:justify-between md:px-10">
       <p>
-        © {year} {profile.firstName} {profile.lastName}. All rights reserved.
+        © {profile.copyrightYear} {profile.firstName} {profile.lastName}
       </p>
-      <p>
-        {links.map((l, i) => (
-          <span key={l.label}>
+      <ul className="-my-2.5 flex gap-6">
+        {externalLinks.map((l) => (
+          <li key={l.label}>
             <a
               href={l.href}
-              target={l.href.startsWith("http") ? "_blank" : undefined}
+              target="_blank"
               rel="noreferrer"
-              className="text-[14px] transition-colors hover:text-fg md:text-[13px]"
+              className="block rounded py-2.5 text-fg underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
             >
               {l.label}
             </a>
-            {i < links.length - 1 ? " · " : ""}
-          </span>
+          </li>
         ))}
-      </p>
+      </ul>
     </footer>
   )
 }

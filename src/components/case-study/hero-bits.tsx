@@ -5,12 +5,12 @@ import Link from "next/link"
 import { projects } from "@/content/projects"
 import { cn } from "@/lib/utils"
 
-/** "Work / Project 10" — the way back, folded into the eyebrow above the title. */
+/** "Work / Case study 10": the way back, above the title */
 export function WorkCrumb({ slug }: { slug: string }) {
   const p = projects.find((x) => x.slug === slug)
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex items-center gap-2 text-[13px] font-medium tracking-[0.08em] text-dim uppercase">
+      <ol className="flex items-center gap-2 text-[16px] leading-[1.5] text-dim md:text-[17px]">
         <li>
           <Link
             href="/work"
@@ -82,8 +82,9 @@ export function CaseCover({
           alt={alt}
           width={width}
           height={height}
-          priority
-          sizes="(min-width: 1280px) 1040px, 100vw"
+          loading="eager"
+          fetchPriority="high"
+          sizes="(min-width: 1440px) 1360px, 100vw"
           className="h-auto w-full transition-transform duration-700 ease-out group-hover/cover:scale-[1.015]"
         />
       ) : (
@@ -99,7 +100,7 @@ export function CaseCover({
     </>
   )
   const frame = cn(
-    "group/cover block overflow-hidden rounded-[18px] border border-white/12 bg-[#151515] shadow-[0_30px_80px_rgba(0,0,0,0.6)] md:rounded-[24px]",
+    "group/cover block overflow-hidden rounded-[16px] border border-white/12 bg-[#151515] shadow-[0_30px_80px_rgba(0,0,0,0.6)] md:rounded-[24px]",
     href && "transition-colors outline-none hover:border-white/25 focus-visible:ring-2 focus-visible:ring-ring",
     className
   )

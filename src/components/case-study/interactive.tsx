@@ -8,7 +8,6 @@ import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 
 /* ── Chapter — a numbered section that opens and closes (accordion) ── */
-const OPEN_EVENT = "chapter:open"
 /** Fired when a chapter opens, so the others in its group close (one open at a time) */
 const OPENED_EVENT = "chapter:opened"
 const DURATION = 500
@@ -21,13 +20,6 @@ function settleInView(id: string) {
     const top = el.getBoundingClientRect().top
     if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: "smooth" })
   }, DURATION + 40)
-}
-
-/** Opens the chapter with this id, then scrolls to it */
-export function openChapter(id: string) {
-  window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: id }))
-  requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }))
-  settleInView(id)
 }
 
 export function Chapter({
@@ -56,9 +48,6 @@ export function Chapter({
       setOpen(true)
       window.dispatchEvent(new CustomEvent(OPENED_EVENT, { detail: { id, group } }))
     }
-    const onOpen = (e: Event) => {
-      if ((e as CustomEvent<string>).detail === id) show()
-    }
     const onOpened = (e: Event) => {
       const d = (e as CustomEvent<{ id: string; group: string }>).detail
       if (d.group === group && d.id !== id) {
@@ -72,11 +61,9 @@ export function Chapter({
       if (window.location.hash.slice(1) === id) show()
     }
     onHash()
-    window.addEventListener(OPEN_EVENT, onOpen)
     window.addEventListener(OPENED_EVENT, onOpened)
     window.addEventListener("hashchange", onHash)
     return () => {
-      window.removeEventListener(OPEN_EVENT, onOpen)
       window.removeEventListener(OPENED_EVENT, onOpened)
       window.removeEventListener("hashchange", onHash)
     }
@@ -96,15 +83,18 @@ export function Chapter({
             window.dispatchEvent(new CustomEvent(OPENED_EVENT, { detail: { id, group } }))
             settleInView(id)
           }}
-          className="group flex w-full items-center gap-5 py-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring md:py-7"
+          className="group flex w-full items-center gap-5 py-[22px] text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <span className="flex min-w-0 flex-1 flex-col gap-1">
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="text-[20px] leading-[1.3] font-medium tracking-[-0.01em] text-fg md:text-[22px]">{title}</span>
-            <span className="text-[14px] leading-[1.5] text-dim md:text-[15px]">{description}</span>
+            <span className="text-[16px] leading-[1.5] text-dim md:text-[17px]">{description}</span>
           </span>
           <span
             aria-hidden
-            className="relative flex size-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-fg transition-colors duration-300 group-hover:border-white/30 group-hover:bg-white/6"
+            className={cn(
+              "relative flex size-11 shrink-0 items-center justify-center rounded-full border transition-[color,background-color,border-color,scale] duration-300",
+              open ? "border-transparent bg-fg text-[#0a0a0a]" : "border-chip-border bg-chip text-fg group-hover:border-fg group-hover:bg-fg group-hover:text-[#0a0a0a] group-active:scale-90"
+            )}
           >
             <Plus
               className={cn(
@@ -128,97 +118,15 @@ export function Chapter({
           if (e.target === e.currentTarget) setMoving(false)
         }}
         className={cn(
-          "grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "grid grid-cols-[minmax(0,1fr)] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         )}
       >
-        <div className={cn("min-h-0", (!open || moving) && "overflow-hidden")}>
-          <div className="flex flex-col gap-12 pt-4 pb-14 md:gap-20 md:pt-6 md:pb-20">{children}</div>
+        <div className={cn("min-h-0 min-w-0", (!open || moving) && "overflow-hidden")}>
+          <div className="flex flex-col gap-12 pb-10 md:gap-20 md:pb-16">{children}</div>
         </div>
       </div>
     </section>
-  )
-}
-
-/* ── "On this page" — sticky, highlights the section in view ── */
-export function SectionNav({
-  items,
-}: {
-  items: { id: string; label: string; sub?: boolean }[]
-}) {
-  const [active, setActive] = useState(items[0]?.id)
-
-  useEffect(() => {
-    // Active = the last section whose top has passed 30% of the viewport
-    let raf = 0
-    const update = () => {
-      raf = 0
-      const line = window.innerHeight * 0.3
-      let current = items[0]?.id
-      for (const i of items) {
-        const el = document.getElementById(i.id)
-        if (el && el.getBoundingClientRect().top <= line) current = i.id
-      }
-      setActive(current)
-    }
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    window.addEventListener("resize", onScroll)
-    return () => {
-      window.removeEventListener("scroll", onScroll)
-      window.removeEventListener("resize", onScroll)
-      if (raf) cancelAnimationFrame(raf)
-    }
-  }, [items])
-
-  return (
-    <nav
-      aria-label="On this page"
-      className="flex flex-col gap-0.5 rounded-[20px] border border-white/22 bg-[rgba(20,20,20,0.6)] px-[18px] py-5 backdrop-blur-[12px]"
-    >
-      <p className="pb-2.5 text-[12px] font-medium tracking-[0.1em] text-dim uppercase">
-        On this page
-      </p>
-      {items.map((item) => {
-        const on = item.id === active
-        return (
-          <a
-            key={item.id}
-            href={`#${item.id}`}
-            onClick={(e) => {
-              e.preventDefault()
-              openChapter(item.id)
-              history.replaceState(null, "", `#${item.id}`)
-            }}
-            aria-current={on ? "location" : undefined}
-            className={cn(
-              "relative flex items-center gap-2.5 rounded-[10px] py-2 pr-2 text-[14px] leading-4 transition-colors duration-300 outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              item.sub ? "pl-4" : "pl-2",
-              on ? "font-medium text-fg" : "text-dim hover:text-fg"
-            )}
-          >
-            {on ? (
-              <motion.span
-                layoutId="toc-active"
-                className="absolute inset-0 -z-10 rounded-[10px] bg-white/8"
-                transition={{ type: "spring", stiffness: 400, damping: 35 }}
-              />
-            ) : null}
-            <span
-              aria-hidden
-              className={cn(
-                "size-1.5 shrink-0 rounded-full transition-all duration-300",
-                on ? "bg-fg shadow-[0_0_8px_rgba(255,255,255,0.9)]" : "bg-white/25"
-              )}
-            />
-            {item.label}
-          </a>
-        )
-      })}
-    </nav>
   )
 }
 
@@ -332,30 +240,29 @@ export function Swatch({
       <span className="flex flex-col gap-1.5">
         <span className="text-[16px] font-medium text-fg">{name}</span>
         <span className="text-[13px] text-dim">
-          {hex} — {role}
+          {hex} · {role}
         </span>
       </span>
     </button>
   )
 }
 
-/* ── Case study page shell: "Case study / Design system" switch + "On this page" ── */
-type TocItem = { id: string; label: string; sub?: boolean }
-
+/* ── Case study page shell: "Case study / Design system" switch ── */
 export function CaseStudyShell({
   hero,
   story,
   design,
-  storyToc,
-  designToc = [],
+  storyIds,
+  designIds,
   after,
   accent,
 }: {
   hero: React.ReactNode
   story: React.ReactNode
   design?: React.ReactNode
-  storyToc: TocItem[]
-  designToc?: TocItem[]
+  /** Chapter ids of each view, for deep links */
+  storyIds: string[]
+  designIds: string[]
   after: React.ReactNode
   accent?: string
 }) {
@@ -367,13 +274,13 @@ export function CaseStudyShell({
     if (!design) return
     const sync = () => {
       const id = window.location.hash.slice(1)
-      if (id === "design" || designToc.some((t) => t.id === id)) setView("design")
-      else if (storyToc.some((t) => t.id === id)) setView("story")
+      if (id === "design" || designIds.includes(id)) setView("design")
+      else if (storyIds.includes(id)) setView("story")
     }
     sync()
     window.addEventListener("hashchange", sync)
     return () => window.removeEventListener("hashchange", sync)
-  }, [design, designToc, storyToc])
+  }, [design, designIds, storyIds])
 
   const choose = (v: "story" | "design") => {
     if (v === view) return
@@ -387,17 +294,17 @@ export function CaseStudyShell({
 
   return (
     <div
-      className="relative mx-auto flex max-w-[1440px] gap-14 px-5 md:px-10 xl:pl-[120px]"
+      className="relative px-5 md:px-10"
       style={accent ? ({ "--accent": accent } as React.CSSProperties) : undefined}
     >
-      <article className="min-w-0 flex-1 xl:max-w-[1040px]">
+      <article>
         {hero}
         {design ? (
-          <div className="sticky top-3 z-30 flex pt-2 pb-6 md:top-5 md:pb-8">
+          <div className="sticky top-3 z-30 mt-12 flex pb-8 md:top-5 md:mt-28 md:pb-10">
             <div
               role="tablist"
               aria-label="View"
-              className="flex w-full gap-1 rounded-full border border-white/12 bg-[#141414] p-1 shadow-[0_12px_40px_rgba(0,0,0,0.5)] md:w-fit"
+              className="flex w-full rounded-full border border-white/14 bg-[#141414] p-[5px] shadow-[0_12px_40px_rgba(0,0,0,0.5)] md:w-fit"
             >
               {(
                 [
@@ -414,7 +321,7 @@ export function CaseStudyShell({
                   aria-controls={`panel-${v}`}
                   onClick={() => choose(v)}
                   className={cn(
-                    "relative isolate flex-1 rounded-full px-4 py-2.5 text-center text-[14px] md:flex-none md:py-2 font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring md:px-5",
+                    "relative isolate h-11 flex-1 rounded-full px-4 text-center text-[16px] font-medium md:h-9 md:w-35 md:flex-none md:text-[14px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     view === v ? "text-[#0a0a0a]" : "text-dim hover:text-fg"
                   )}
                 >
@@ -448,12 +355,6 @@ export function CaseStudyShell({
         </div>
         {after}
       </article>
-
-      <aside className="hidden w-[184px] shrink-0 xl:block">
-        <div className="sticky top-6 mt-6">
-          <SectionNav key={view} items={view === "design" ? designToc : storyToc} />
-        </div>
-      </aside>
     </div>
   )
 }
@@ -474,7 +375,7 @@ export function BeforeAfter({
         alt={after.alt}
         width={after.width ?? 2880}
         height={after.height ?? 1560}
-        sizes="(min-width: 1280px) 1040px, 100vw"
+        sizes="(min-width: 1440px) 1360px, 100vw"
         className="h-auto w-full"
       />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
@@ -483,7 +384,7 @@ export function BeforeAfter({
           alt={before.alt}
           width={before.width ?? 2880}
           height={before.height ?? 1560}
-          sizes="(min-width: 1280px) 1040px, 100vw"
+          sizes="(min-width: 1440px) 1360px, 100vw"
           className="h-full w-full object-cover"
         />
       </div>

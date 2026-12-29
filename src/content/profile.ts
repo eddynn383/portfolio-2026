@@ -17,36 +17,36 @@ export const profile = {
   },
   quickFacts: [
     { label: "Based in", value: "Romania" },
-    { label: "Languages", value: "Romanian (native), English, Italian" },
-    { label: "Focus", value: "Accessibility & design systems" },
+    { label: "Languages", value: "Romanian, English, Italian" },
+    { label: "Focus", value: "Accessibility and design systems" },
     { label: "Open to", value: "Freelance projects" },
   ],
   bio: {
-    lead: "I'm Eduard — a UX designer who never stopped coding. I spent my first years building front-ends; then I moved closer to the people using them: research, interaction design and, lately, accessible design systems.",
-    body: "Today I work on a component library with a small design team. My job is to make sure what we design is exactly what gets shipped — for everyone.",
+    lead: "I'm Eduard, a UX designer who never stopped coding. I spent my first years building front-ends, then moved closer to the people using them.",
+    body: "Today I work on a component library with a small design team. My job is to make sure what we design is exactly what gets shipped, and that it works for everyone.",
   },
   roles: [
     {
-      when: "Now",
       title: "UX Designer",
       company: "Scheer IMC",
-      skills: "Design systems · Accessibility · Handoff",
       current: true,
     },
     {
-      when: "Before",
       title: "Front-end Developer",
       company: "Inside media communication",
-      skills: "HTML · CSS · JavaScript · React",
     },
     {
-      when: "Where it started",
       title: "Data-entry",
       company: "Inside media communication",
-      skills: "HTML",
     },
   ],
 } as const
+
+export const externalLinks = [
+  { label: "LinkedIn", href: profile.links.linkedin },
+  { label: "GitHub", href: profile.links.github },
+  { label: "Résumé", href: profile.links.resume },
+]
 
 export const navItems = [
   { href: "/", label: "Home" },
