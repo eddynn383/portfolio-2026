@@ -1,5 +1,6 @@
 // All projects, oldest → newest. Text in [brackets] is a placeholder to replace.
-// `featured` projects show on the Home timeline (latest first).
+// `featured` projects show on the Home timeline (latest first): only the 3–5 most
+// complex ones — the full path lives on /work.
 // `caseStudy` links a project to /work/[slug].
 
 export type ProjectCategory = "ux" | "fe" | "side"
@@ -65,7 +66,6 @@ export const projects: Project[] = [
     categories: ["fe"],
     chapter: "beginnings",
     tint: ["rgb(51,51,51)", "rgb(20,20,20)"],
-    featured: { node: "Start" },
   },
   {
     slug: "early-js-project",
@@ -119,7 +119,6 @@ export const projects: Project[] = [
     categories: ["ux", "fe"],
     chapter: "ux-systems",
     tint: ["rgb(36,54,61)", "rgb(13,20,22)"],
-    featured: {},
   },
   {
     slug: "accessible-component-library",
@@ -152,7 +151,6 @@ export const projects: Project[] = [
     categories: ["side", "ux"],
     chapter: "now",
     tint: ["rgb(43,58,46)", "rgb(18,22,18)"],
-    featured: {},
   },
   {
     slug: "orar-universitate",
@@ -292,15 +290,16 @@ export const projects: Project[] = [
     number: "16",
     title: "Aion",
     description:
-      "A browser-based 3D editor for furniture. Brand and design system.",
+      "A native 3D modeller for fitted furniture, from first line to final render.",
     summary:
-      "A 3D editor for furniture, with modelling, animation, textures and rendering in one place. The case study covers the brand and the design system behind it.",
-    kicker: "Product & brand",
-    tags: ["Product design", "Brand", "Design system"],
-    tagLine: "Product & brand · 2026",
+      "A native Mac app for designing fitted furniture, with modelling, cut lists, animation, textures and rendering in one place. A tablet version is in progress.",
+    kicker: "Product · Desktop app",
+    tags: ["Product design", "Brand", "Design system", "C++ / Qt"],
+    tagLine: "Desktop app · 2026",
     categories: ["ux"],
     chapter: "now",
     tint: ["rgb(30,58,138)", "rgb(10,10,11)"],
+    image: "/projects/aion-model.jpg",
     featured: { node: "Now" },
     caseStudy: true,
   },
